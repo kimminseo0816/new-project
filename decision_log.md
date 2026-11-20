@@ -90,9 +90,9 @@ Asked directly whether the proposal is novel and suited for research. Answer: ye
 - Server slower than assumed → ELBO K = 128 on a subset (200 pairs per paradigm) only.
 
 **PENDING**
-- [ ] User: check the server's GPU model, memory, and whether jobs queue (`nvidia-smi`).
+- [x] User: check the server's GPU model, memory, and whether jobs queue (`nvidia-smi`). → Done 2026-11-17: Slurm cluster, 80 GB H100 cards. See Session 2.
 - [x] User: approve or reject the exhaustive-order addition. → Approved, see below.
-- [ ] Step 3 remaining checks: BLiMP token-length distribution, share of same-token-count pairs. (Chain-Rule Deviation full text: done, see below.)
+- [x] Step 3 remaining checks: BLiMP token-length distribution, share of same-token-count pairs. (Chain-Rule Deviation full text: done, see below.) → Done 2026-11-17 with the Qwen tokenizer. See Session 2.
 
 ### Exhaustive-order analysis (DECIDED)
 - **DECIDED: include it.** The user approved the exhaustive-order analysis. It is now RQ1d in `proposal.md` (Tier 2).
@@ -116,7 +116,7 @@ Asked directly whether the proposal is novel and suited for research. Answer: ye
 **NOT DONE: large checkpoints were not downloaded.** Reported to the user instead, because downloading 46.5 GB to a machine that cannot run them would nearly fill the disk for no use.
 
 **PENDING**
-- [ ] User: decide where the large checkpoints go (recommended: download directly on the GPU server).
+- [x] User: decide where the large checkpoints go (recommended: download directly on the GPU server). → On the server, downloaded 2026-11-17. See Session 2.
 - [ ] User: decide whether to download GPT-2 and RoBERTa-base to the Mac for local code development (about 1 GB).
 
 ### Plan for 2026-11-17 (DECIDED)
@@ -136,3 +136,421 @@ Asked directly whether the proposal is novel and suited for research. Answer: ye
 **PENDING**
 - [ ] Results of T1–T6 from the server.
 - [ ] Step 4 (week-by-week timeline) is not written yet. It depends on the T6 speed numbers, but a provisional version can be drafted before them.
+
+---
+
+## 2026-11-17 · Session 2: Server setup, downloads, plan review
+
+### Server (FINDING)
+- The project was cloned from GitHub to `/mnt/home/minseo/new-project` on the lab cluster (this replaces the rsync in T0).
+- The cluster uses Slurm. GPU nodes: DGX H100 (8 × 80 GB per node) in partition `h100`, plus an A100 partition. CPU-only jobs are allowed. NVIDIA driver 580.
+- Compute nodes can reach Hugging Face and PyPI. Nothing is downloaded on the login node.
+- `HF_HOME` is the shared lab cache `/mnt/cepheid/cache/huggingface` (38 TB free on 2026-11-17).
+- There is no conda. Environments are built with `uv` (Python 3.11).
+
+### T2 and T3 (DONE)
+- Slurm job 389162 (`scripts/slurm/download.sbatch`, CPU-only, 6 min 58 s, exit code 0) built `~/envs/dream` (torch 2.5.1+cu124, transformers 4.46.2) and `~/envs/llada` (torch 2.5.1+cu124, transformers 4.38.2), then ran `download.py`.
+- Size check PASS for all five: gpt2 0.55 GB, roberta 0.50 GB, qwen 15.24 GB, dream 15.24 GB, llada 16.04 GB. Qwen2.5-7B was already in the shared cache. No incomplete files and no broken links in the cache.
+- Not checked: `torch.cuda.is_available()` (the job had no GPU; T5 covers it), and file checksums (the check compares sizes).
+- BLiMP was not re-downloaded. It is in git under `data/blimp`, and a re-download would add an untracked `data/blimp/.cache` folder.
+
+### BLiMP measurements (FINDING)
+Qwen2.5 tokenizer, no special tokens, all 67,000 pairs. Dream and LLaDA tokenizers are still to run (T4).
+
+| Measurement | Result |
+| --- | --- |
+| Tokens per sentence | min 3, median 9, mean 9.59, 90th percentile 15, 99th percentile 20, max 30 |
+| Pairs with equal token count | 86.6% |
+| Paradigms under 50% equal token count | `drop_argument` 42%, `intransitive` 46%, `expletive_it_object_raising` 31%, `principle_A_domain_3` 42% |
+| Pairs with both sentences ≤ 6 / 7 / 8 / 9 / 10 / 12 / 14 tokens | 16.0% / 29.9% / 43.9% / 57.6% / 68.5% / 82.1% / 89.2% |
+| Pairs that differ by exactly one word | 65.2% |
+| Pairs that differ by word order only | 4.4% (3 paradigms) |
+| Pairs that differ in the first word | 11.9% (8 paradigms, nearly every pair) |
+| Equal-length pairs with exactly one differing token position | 68.5% |
+| Paradigms flagged `one_prefix_method` / `two_prefix_method` | 20 / 20 of 67 |
+
+### Plan review: six design weak points and their fixes (DECIDED, approved by the user)
+All are written into `proposal.md` Draft 2 (§4, §5, §9).
+
+1. **The noise baseline only covered ELBO.** PLL and DUEL are deterministic, so seed noise says nothing about a PLL-vs-DUEL flip, and the ELBO seed-flip rate shrinks as K grows. → Three numbers are reported separately: seed noise (ELBO, as a curve over K), numeric noise, and cross-method flips. Every pair and method saves its margin score(good) − score(bad). A flip counts as real only when both margins exceed the noise floor of their method. K = 32 and K = 128 count as one method at two noise levels, so there are five methods, not six.
+2. **BF16 rounding may create flips.** BF16 keeps about 8 significant bits, so logits of size 8–32 are rounded in steps of about 0.06–0.125. This is arithmetic, not a measurement. → The pilot scores the same pairs in BF16 and float32, and at two batch sizes. If that flip rate is not small next to cross-method flips, runs use float32 (about 30 GB, fits the 80 GB cards). Ties count as wrong and are reported.
+3. **"Critical token by diffing" does not work for all paradigms, and BLiMP has no licensor annotation.** → RQ1b runs on the one-word-difference pairs (65.2%). Licensor distance is limited to determiner–noun, subject–verb, anaphor and NPI paradigms. Direction is tested with the `_1`/`_2` twin paradigms. The expectation that left-to-right and any-order scores diverge most there is a hypothesis.
+4. **Restricting to equal-token-count pairs is a selection effect.** Milder than feared (86.6% remain), but four paradigms lose more than half their pairs. → Accuracy is reported on all pairs. Pair-level flips are reported on equal-length pairs with a per-paradigm coverage table, and on all pairs as a check. Unequal-length pairs use independent ELBO masks and are marked.
+5. **First token and padding were undecided.** 11.9% of pairs differ in the first word, and the Qwen tokenizer has no BOS token. → One fixed start token for every model, every sentence token scored, the start token never masked or scored. Batches hold only sentences of the same token length, so there is no padding.
+6. **No correctness test for the diffusion scores.** → The mean of the DUEL likelihood over all orders must equal the exact ELBO (tested on a synthetic table without a GPU). PLL and DUEL must match the conditional table on short sentences. Monte Carlo ELBO must converge to the exact value. Our ELBO is compared with LLaDA's official script, and our DUEL with the reference code on LLaDA.
+
+### Conditional table (DECIDED)
+- For a sentence of n tokens, compute the model output under all 2^n mask patterns once. PLL, DUEL under any order, the exact ELBO, and Monte Carlo ELBO at any K and any number of seeds are all read from it.
+- **DECIDED:** the table for pairs with both sentences ≤ 8 tokens (43.9% of pairs, at most 256 passes per sentence) moves to Tier 1. The 9–12 token range stays in Tier 2 and is decided after the speed test.
+- To confirm in the pilot: Dream's shifted outputs are valid under arbitrary mask patterns. The smoke test checks one pattern only.
+
+### Scope fixes (DECIDED)
+- RQ1c: a method is recommended only if its ranking holds across BLiMP's phenomenon groups (`linguistics_term`) and on both diffusion models. Otherwise the result is "no clear winner" with the cost table.
+- Output format is fixed before any full run: token ids and start token per sentence; the full table for short sentences; per-token log-probabilities, ELBO mask patterns and DUEL order for longer ones; the other sentence's token log-probability at differing positions; model, precision, batch size, seed and code commit per run.
+
+### Start tokens (FINDING, read from the downloaded files)
+
+| Model | Tokenizer BOS | Config `bos_token_id` | Note |
+| --- | --- | --- | --- |
+| Dream | `<|beginoftext|>` (151665) | 151643 (`<|endoftext|>`) | The two disagree. Default tokenization adds neither. The smoke test tries both. |
+| LLaDA | `<|startoftext|>` (126080) | none | Default tokenization adds no start token (checked with the tokenizer). The smoke test tries none and `<|startoftext|>`. |
+| Qwen2.5-7B | none | 151643 (`<|endoftext|>`) | |
+| GPT-2 | not in the tokenizer config | 50256 | |
+
+Correction to the review: `smoke_test.py` would not have crashed for Dream, because its tokenizer defines a BOS token. The real issue is the disagreement above.
+
+### Script changes (DONE, not yet run on a GPU)
+- `scripts/common.py`: new `start_token_candidates()`.
+- `scripts/smoke_test.py`: the Dream test tries each start-token candidate; the LLaDA test tries no start token and `<|startoftext|>`; the causal test puts a start token in front and scores the first sentence token (the old comment "token 1 is identical within a pair" was wrong).
+- `scripts/slurm/download.sbatch`: new.
+
+### Known gaps, not fixed today
+- The test plan's T4–T6 commands are written for a single server. On this cluster they ran through `scripts/slurm/day1_tests.sbatch` instead; the commands in the test plan were left as written.
+- The citations and what the cited papers contain were not re-checked in this session.
+
+### T4–T6 results (FINDING)
+Slurm job 389233 (`scripts/slurm/day1_tests.sbatch`), 16 min 34 s on one NVIDIA A100 80GB (node A100-Zebra; the H100 partition was full). All ten steps exited with code 0. Full log: `logs/day1-389233.log`. The results table in `test_plan_2026-11-17.md` is filled in.
+
+T4, token statistics (`results/token_stats_*.json`):
+
+| Tokenizer | Median / mean / max tokens | Equal-length pairs | Both ≤ 8 | Both ≤ 10 | Both ≤ 12 |
+| --- | --- | --- | --- | --- | --- |
+| Qwen | 9 / 9.59 / 30 | 86.6% | 43.9% | 68.5% | 82.1% |
+| Dream | 9 / 9.59 / 30 | 86.6% | 43.9% | 68.5% | 82.1% |
+| LLaDA | 9 / 9.43 / 30 | 87.5% | 46.0% | 70.0% | 82.8% |
+
+Qwen and Dream are identical, as expected.
+
+T5, smoke tests:
+
+| Model | Result | Peak GPU memory | Load time |
+| --- | --- | --- | --- |
+| GPT-2 | PASS | 0.5 GB | 17 s |
+| Qwen2.5-7B | PASS | 15.3 GB | 200 s |
+| Dream | PASS | 15.3 GB | 199 s |
+| LLaDA | PASS | 16.0 GB | 223 s |
+
+- Dream's one-position shift is confirmed on the real model: with the shift the masked position gives " Paris" (0.999); without it the top token is the next one, "," (0.988).
+- Both envs report `torch.cuda.is_available()` = True.
+- The start-token question is not settled by this test. Both Dream candidates give the same top-5, and LLaDA gives " Paris" (1.0) with and without `<|startoftext|>`. One sentence cannot separate them.
+
+T6, speed (12-token inputs, BF16, A100 80GB):
+
+| Model | Sentences/s at batch 32 / 128 / 512 / 2048 | Estimate, full BLiMP, 200 passes per sentence |
+| --- | --- | --- |
+| Qwen2.5-7B | 810 / 989 / 1,071 / 1,096 | not estimated (one pass per sentence) |
+| Dream | 804 / 975 / 1,053 / 1,086 | about 7 GPU-hours |
+| LLaDA | 758 / 875 / 917 / 944 | about 8 GPU-hours |
+
+- **DECIDED (by the threshold set on 2026-11-16):** both estimates are under 48 GPU-hours, so the plan is full BLiMP for everything, with no subset.
+- The estimate does not include the conditional table or seed reruns, and it was measured on an A100, not an H100.
+- `throughput.py` now also tries batch 2048. It is about 3% faster than 512.
+
+### Scoring harness and conditional table: code and validation (DONE)
+New files: `scripts/table.py` (reads PLL, DUEL under any order, exact ELBO and Monte Carlo ELBO from a conditional table; numpy only), `scripts/scoring.py` (runs the models: same-length batches, start token, float32 log-probabilities), `scripts/score_blimp.py` (command-line scorer with the fixed output format), `scripts/published.py` (reference numbers), `tests/test_table.py` (9 unit tests, no GPU), `scripts/slurm/validate.sbatch`. GPT-2 medium was added to `common.py` and downloaded (1.52 GB), because the published GPT-2 number is for the 345M model.
+
+Slurm job 389700, 7 min 25 s on one H100 80GB, all steps exit code 0. Log: `logs/validate-389700.log`. Outputs: `results/runs/`.
+
+**FINDING: the harness reproduces the published numbers.** Full BLiMP, overall accuracy = mean over the 67 paradigms.
+
+| Model and score | Ours | Published | Largest gap in a category |
+| --- | --- | --- | --- |
+| GPT-2 medium, left-to-right, start token, no end token | 82.59% | 82.6% (Salazar et al. 2020) | 0.1 |
+| GPT-2 medium, same with an end token scored | 82.21% | 82.6% | 1.6 |
+| RoBERTa-base, PLL original | 85.48% | 85.4% (Salazar et al. 2020) | 0.4 |
+| RoBERTa-base, PLL word-l2r | 86.66% | 86.7% (Kauf & Ivanova 2023) | 0.3 |
+| GPT-2 (124M), left-to-right | 82.51% | no reference found | |
+
+- The published GPT-2 number matches our rule (start token, no end token) in all 12 categories, and does not match when the end token is scored. This supports the start-token rule for causal models.
+- The published numbers were read from the ar5iv HTML pages through an automatic page reader. Check them against the PDFs before quoting them.
+- The 9 unit tests pass, including: the mean over all orders equals the exact ELBO; for a toy model with known probabilities every order and the exact ELBO return the true log-probability; the model code rebuilds the toy table exactly.
+
+**Note added after the review below:** the "No start token" column is affected by a position symmetry in LLaDA (all positions get identical predictions when everything is masked). Its confidence-first numbers are not meaningful.
+
+**FINDING (preliminary): first conditional tables on LLaDA.** 300 equal-length pairs of at most 8 tokens (random sample, seed 0, out of 26,643 eligible under the LLaDA tokenizer), BF16, 81,736 table rows in about 30 s. A sample of 300 gives about ±4.5 points on an accuracy, so none of this is a result yet.
+
+| | No start token | With `<|startoftext|>` |
+| --- | --- | --- |
+| Accuracy: PLL | 87.3% | 86.3% |
+| Accuracy: exact ELBO | 81.7% | 84.0% |
+| Accuracy: DUEL left-to-right | 79.7% | 80.3% |
+| Accuracy: DUEL confidence-first | 80.3% | 76.7% |
+| Flip rate between the four scores above (range over the six pairs of scores) | 8.0–13.0% | 9.0–19.0% |
+| Seed-flip rate of Monte Carlo ELBO, K = 32 / K = 128 | 11.1% / 5.5% | 12.2% / 6.8% |
+| Monte Carlo ELBO vs exact ELBO, K = 32 / K = 128 | 8.0% / 4.0% | 8.9% / 5.1% |
+| Pairs where every unmasking order picks the same winner | 16.0% | 7.7% |
+| Mean share of orders in which the grammatical sentence wins | 79.8% | 79.5% |
+| Spread of the log-likelihood across orders (median standard deviation per sentence) | 1.97 nats | 2.56 nats |
+| Same score computed in batches of a different size: largest difference | 0.36 nats | 1.25 nats |
+| Judgment flips caused by that difference (PLL, left-to-right) | 0 | 0 |
+
+- Seed noise at K = 128 (about 5–7%) is close to the smallest cross-method flip rates (8–9%). This is the situation weak point 1 warned about: without the exact ELBO or a margin filter, the two cannot be separated.
+- The order spread is large: for most pairs, some orders prefer the ungrammatical sentence.
+- **Open problem: numeric noise.** PLL and left-to-right scores change by up to 0.36–1.25 nats when the same patterns are run in different batch sizes. The unit tests and a float32 RoBERTa dry run agree to 0.0001, so BF16 rounding is the likely cause, but this is not confirmed until the same sample is run in float32.
+- The start token is not settled by this sample: it helps the exact ELBO, hurts confidence-first, and increases the numeric differences.
+- Cost: the full short-sentence table for LLaDA (26,643 pairs) would be about 7.3M rows, under an hour on one H100 at the measured rate in BF16.
+
+**PENDING**
+- [x] Rerun the same 300-pair sample in float32 to confirm or rule out BF16 as the cause of the numeric differences. → Confirmed, see "Float32 rerun" below.
+- [ ] Direct ELBO, PLL and DUEL code checked against LLaDA's official script and the DUEL reference code; then the Dream wrapper.
+- [x] T4, T5, T6. → Done, see above.
+- [ ] Choose the start token for Dream and for LLaDA. The T5 output does not separate the candidates, so this goes to the pilot.
+- [ ] Step 4 (week-by-week timeline). Not touched in this session.
+
+### Float32 rerun of the 300-pair LLaDA sample (FINDING)
+Slurm job 389735 (`scripts/slurm/gpu.sbatch`, new: runs one scoring command on one GPU), 21 min 40 s on an A100 80GB, exit code 0. Outputs: `results/runs/table_llada_sample300_fp32__start-*`. Peak GPU memory 40.6 GB.
+
+**BF16 rounding is confirmed as the cause of the numeric differences.** In float32 the same scores computed in different batch sizes agree to 0.00015 nats (BF16: 0.36 and 1.25 nats).
+
+BF16 against float32, same 300 pairs:
+
+| Score | Sentence score difference, median / max (no start token) | Judgments that flip, no start token | Judgments that flip, with `<|startoftext|>` |
+| --- | --- | --- | --- |
+| PLL | 0.08 / 1.54 nats | 2 of 300 | 2 of 300 |
+| DUEL left-to-right | 0.08 / 1.19 nats | 3 of 300 | 4 of 300 |
+| Exact ELBO | 0.02 / 0.24 nats | 0 of 300 | 2 of 300 |
+| DUEL confidence-first | 1.53 / 10.67 nats | 30 of 300 | 12 of 300 |
+
+- For PLL, left-to-right and the exact ELBO, BF16 flips about 1% of judgments. Cross-method flip rates in float32 are 7.7–17%, so numeric noise is roughly a tenth of the signal for these three.
+- Confidence-first is the exception: BF16 flips 4–10% of its judgments. The order is chosen by the largest confidence, so small rounding differences change the whole path. In BF16 this score is not reliable.
+- Float32 accuracies on the sample (no start token / with start token): PLL 86.7 / 86.3, exact ELBO 81.7 / 84.7, left-to-right 79.3 / 79.7, confidence-first 79.0 / 78.0. Seed-flip rates are unchanged (K = 128: 5.6% / 6.6%). The order statistics are unchanged (all orders agree on 15.7% / 7.3% of pairs).
+- The start token is still not settled.
+- Cost: the float32 run took 591–672 s per start-token setting against 27–30 s in BF16. The two runs were on different cards (A100 for float32, H100 for BF16), so this is not a clean speed ratio. A same-card measurement is needed before choosing.
+
+### Precision for the full runs (PROVISIONAL since the review below; was DECIDED)
+**Correction, same day:** the confidence-first evidence in this entry is confounded by the start token. See "Review of the day's work" below. The BF16 choice for the other scores stands; the float32 choice for confidence-first is to be re-tested once the start token is fixed.
+
+Float32 everywhere was rejected as not worth the cost. The first rough figure of 100 GPU-hours or more per model was a guess from the cross-card comparison above, not a measurement.
+
+| Part | Precision | Why | Rough cost per model |
+| --- | --- | --- | --- |
+| ELBO (Monte Carlo), both PLL variants, DUEL left-to-right | BF16 | BF16 flips about 1% of judgments or fewer, against cross-method flips of 8–17%. ELBO is about 80% of the compute and its seed noise (5–7% at K = 128) is far larger than its numeric noise (0–2 of 300). | about 7–8 GPU-hours (measured, T6) |
+| Conditional table for short sentences | BF16 | The exact ELBO and the all-orders statistics barely moved between BF16 and float32. This replaces the earlier suggestion to run the table in float32. | about 1 GPU-hour (measured rate) |
+| DUEL confidence-first | float32 | BF16 flips 4–10% of its judgments. It is cheap: about 10 of the 200 passes per sentence. | a few GPU-hours; under about 8 even if float32 is 20 times slower |
+
+- The margin filter stays: a flip counts as real only when both margins exceed the numeric noise floor of their method.
+- The 300-pair float32 sample is kept and reported as the measured numeric noise floor.
+- Confidence-first values read from a BF16 table are not used as results. The float32 run is the result.
+
+Limits of the evidence:
+- One sample of 300 pairs, all of at most 8 tokens.
+- LLaDA only. Dream has not been tested and may be more or less sensitive.
+- The float32 slowdown has not been measured on a single card. It only affects the confidence-first cost, and is measured when that run happens.
+
+**PENDING**
+- [ ] Repeat the BF16-against-float32 check on Dream in the pilot.
+- [ ] Measure the float32 slowdown on one card when confidence-first is run.
+
+### Review of the day's work (FINDING)
+The user asked whether the results are sound and whether we are moving too fast. A check of the saved tables found one decision resting on a confounded comparison, and several weak spots.
+
+**1. Without a start token, LLaDA cannot tell positions apart when everything is masked.**
+Evidence, from the saved 300-pair tables:
+
+| | No start token | With `<|startoftext|>` |
+| --- | --- | --- |
+| All tokens masked: range of the model's confidence across positions (float32, median) | 0.00001 nats | 1.17 nats |
+| First token visible: same range (float32, median) | 1.24 nats | 1.13 nats |
+| Sentences whose confidence-first path hits an exact tie (BF16) | 69.3% | 0% |
+| Sentences with the same confidence-first order in BF16 and float32 | 1.3% | 85.2% |
+| Sentences with a top-2 confidence gap under 0.01 nats somewhere on the path (float32) | 100% | 5.8% |
+
+- With every token masked and nothing in front, the input looks the same from every position, so the predictions are identical at every position. The first token that confidence-first reveals is then chosen by rounding. This is consistent with LLaDA using relative position encoding; that architectural reason was not checked in the model code, only the behaviour was measured.
+- It also affects the other scores: the all-masked row of the table carries no position information without a start token.
+- LLaDA's official `get_log_likelihood.py` (read today) never scores a bare sequence. It scores an answer given a visible prompt, and tokenizes with the tokenizer's defaults, which add no start token.
+
+**2. Consequence for the precision decision.** The figure "BF16 flips 4–10% of confidence-first judgments" mixed two things. The 10% (30 of 300) is the no-start-token run, where the order is decided by rounding. With a start token it is 4% (12 of 300), with the same order in 85% of sentences. Float32 for confidence-first may still be right, but it has to be re-tested with the start token fixed. Even in float32 with a start token, 32% of sentences have a top-2 confidence gap under 0.05 nats somewhere on the path, so confidence-first is sensitive to small changes by its nature.
+
+**3. Start token (RECOMMENDED, not yet confirmed by the user).** Use a start token for LLaDA (`<|startoftext|>`), on the ground of finding 1, not on accuracy. Choosing the start token by which gives the higher BLiMP accuracy would be tuning on the test data. For Dream a start token is required anyway; which of its two candidates is still open and must also be chosen on a ground other than accuracy.
+
+**4. Other weak spots found in the review**
+- Seed noise: the 5–7% seed-flip rate at K = 128 comes from our sampler, which draws the number of masked tokens independently per sample. LLaDA's official script spreads the mask counts evenly over each batch of 16 (stratified), which should have lower variance. Our figure probably overstates the noise of the official estimator.
+- The 300-pair sample is narrow: 50 of 67 paradigms, sentences of at most 8 tokens, 4 pairs in one phenomenon group.
+- LLaDA's scores are not validated. The harness was validated with GPT-2 and RoBERTa only. Our ELBO has not been compared with the official script.
+- Dream is untested beyond one smoke-test sentence.
+- Two rules in the proposal cannot be applied as written: "the margin exceeds the noise floor" has no number, and the RQ1c rule (ranking must hold in every phenomenon group and both models) would almost always give "no clear winner".
+- Design choices (precision, start token) were made while looking at BLiMP results. A fixed development subset and a written analysis plan are needed before the full runs.
+- The cost estimate of 10–17 GPU-hours per model excludes seed reruns for sentences too long for the table, which could double or triple it.
+- The novelty claims and the cited papers' contents were taken from the 2026-11-16 notes and not re-verified. The published BLiMP numbers were read through an automatic page reader and not checked against the PDFs.
+- Nothing from 2026-11-17 is committed.
+
+**What stands**
+- The harness reproduces three published BLiMP numbers (overall within 0.1 points).
+- The table arithmetic is unit-tested.
+- BF16 rounding causes the batch-size differences (float32 agrees to 0.00015 nats).
+- For PLL, left-to-right and the exact ELBO, BF16 flips 0–4 of 300 judgments, in both start-token settings.
+
+**PENDING**
+- [ ] User: confirm the start token for LLaDA.
+- [ ] Re-test confidence-first in BF16 against float32 with the start token fixed.
+- [ ] Compare our LLaDA ELBO with the official script, and add its stratified sampler.
+- [ ] Set aside a development subset of BLiMP and write the analysis plan with concrete thresholds (noise floor, RQ1c criterion).
+- [ ] Choose Dream's start token on a ground other than accuracy.
+
+### Start and end options for LLaDA: all ten combinations (FINDING)
+The user asked to try every option and report all of them, rather than fix one in advance.
+
+Setup: development subset (`data/splits/dev_pairs.csv`, new: 100 pairs per paradigm, seed 20261117, 6,700 pairs; the other 60,300 are held out). Of these, the 2,671 equal-length pairs of at most 8 tokens under the LLaDA tokenizer (56 paradigms). Conditional table, BF16. Slurm job 390707, 2 h 18 min on one A100 80GB, exit code 0. Runs: `results/runs/startopts_llada_dev__*`. Comparison: `scripts/compare_runs.py` (new) → `results/compare_startopts_llada_dev.json`. The prompt text is `Here is a sentence:` followed by a newline, an arbitrary choice.
+
+Accuracy (%). One accuracy has a standard error of about 0.7 points.
+
+| Before the sentence | After | PLL | Exact ELBO | DUEL left-to-right | DUEL confidence-first | All masked: confidence range across positions (nats) |
+| --- | --- | --- | --- | --- | --- | --- |
+| nothing | nothing | 87.6 | 84.2 | 80.6 | 80.2 | 0.00 |
+| nothing | `<|endoftext|>` | 89.5 | 86.8 | 82.0 | 82.5 | 0.37 |
+| `<|startoftext|>` | nothing | 87.3 | 84.6 | 81.9 | 80.9 | 1.18 |
+| `<|startoftext|>` | `<|endoftext|>` | 89.4 | 86.9 | 83.0 | 81.8 | 1.24 |
+| `<|endoftext|>` | nothing | 89.7 | 87.1 | 82.6 | 83.1 | 0.77 |
+| `<|endoftext|>` | `<|endoftext|>` | 90.6 | 88.1 | 84.1 | 85.5 | 0.67 |
+| prompt | nothing | 89.3 | 88.1 | 84.1 | 83.6 | 2.36 |
+| prompt | `<|endoftext|>` | 90.2 | 88.2 | 84.1 | 85.1 | 2.67 |
+| `<|startoftext|>` + prompt | nothing | 88.7 | 87.7 | 83.8 | 83.3 | 2.12 |
+| `<|startoftext|>` + prompt | `<|endoftext|>` | 89.5 | 88.0 | 84.2 | 85.3 | 3.23 |
+
+Judgments that flip between two options (range over the 45 pairs of options), and pairs judged the same way under all ten:
+
+| Score | Flips between two options | Same in all ten |
+| --- | --- | --- |
+| Exact ELBO | 2.5–8.6% | 85.6% |
+| PLL | 4.2–9.8% | 81.5% |
+| DUEL left-to-right | 7.1–16.1% | 66.3% |
+| DUEL confidence-first | 9.2–17.5% | 58.9% |
+
+- The ranking of the scores is the same under all ten options: PLL > exact ELBO > left-to-right ≈ confidence-first.
+- An end token raises accuracy in almost every case (by 0 to 3 points).
+- Highest accuracies: `<|endoftext|>` on both sides, prompt + end token, `<|startoftext|>` + prompt + end token. The differences among these three are within the error.
+- Lowest: nothing at all, and `<|startoftext|>` alone. The option recommended earlier on principle (`<|startoftext|>`, no end token) is among the worst on accuracy. It does remove the position symmetry (range 1.18 against 0.00), but so does every other option.
+- The choice of start and end changes judgments about as often as the choice of score does (cross-method flips were 8–17% on the 300-pair sample). This is a second source of variation that the project did not plan for.
+- Monte Carlo ELBO seed-flip rate at K = 128: 4.4–5.7% across the options (our sampler, not the official stratified one).
+- With an end token, confidence-first almost never follows the left-to-right order (0.0–0.3% of sentences); without one it does for 6–29%.
+
+Limits: BF16 only, so the confidence-first column is unreliable (see the precision review); sentences of at most 8 tokens; 56 of 67 paradigms; development subset. No option has been run in float32 on this subset.
+
+**DECIDED (2026-11-20, by the user's go-ahead): the primary setting for LLaDA is `<|endoftext|>` before and after the sentence.** Grounds: it is in the top accuracy group, it needs no arbitrary prompt text, and GPT-2 and Qwen use the same token as their start token. All ten options stay in the report as a robustness table. The choice was made on the development subset, so final numbers come from the held-out pairs.
+
+---
+
+## 2026-11-20 · Session 3: Interim analysis and validation runs
+
+The user asked to run whatever can be run now, with interim analysis alongside.
+
+### Qwen2.5-7B baseline (FINDING)
+Slurm job 399303, full BLiMP, left-to-right, start token `<|endoftext|>`, BF16. **Overall 82.05%** (7 ties). Run: `results/runs/ar_qwen`. No published number was checked against it. For scale: GPT-2 medium scored 82.59% with the same harness.
+
+### Interim analysis of the ten LLaDA settings (FINDING, exploratory)
+`scripts/analyze_dev.py` (new), CPU job 399312, 33 s. Report and CSV files: `results/analysis_startopts_llada_dev/`. Data: 2,671 development pairs (equal length, at most 8 tokens), BF16. Unless stated, numbers are for the primary setting.
+
+**Where the scores disagree**
+
+| Phenomenon | Pairs | PLL | Exact ELBO | Left-to-right | PLL vs left-to-right flips |
+| --- | --- | --- | --- | --- | --- |
+| anaphor agreement | 199 | 99.5 | 100.0 | 99.0 | 1.5% |
+| determiner–noun agreement | 587 | 99.0 | 97.3 | 94.7 | 5.3% |
+| subject–verb agreement | 312 | 96.8 | 95.2 | 91.0 | 7.7% |
+| argument structure | 379 | 87.9 | 83.9 | 83.6 | 12.7% |
+| island effects | 265 | 92.8 | 86.8 | 82.6 | 13.2% |
+| quantifiers | 158 | 67.1 | 65.8 | 54.4 | 16.5% |
+| NPI licensing | 326 | 84.0 | 78.8 | 75.8 | 16.9% |
+| control / raising | 69 | 76.8 | 71.0 | 78.3 | 18.8% |
+| irregular forms | 188 | 98.4 | 98.4 | 80.3 | 20.2% |
+| binding | 168 | 76.2 | 79.2 | 73.2 | 24.4% |
+| all | 2,671 | 90.6 | 88.1 | 84.1 | 11.9% |
+
+- Agreement phenomena barely depend on the score. Binding, irregular forms, control/raising, NPI licensing and quantifiers do.
+- **Position of the differing token predicts the flips.** PLL vs left-to-right flips: 15.9% when the first differing token is in the first third of the sentence, 12.5% in the middle, 5.7% in the last third. Left-to-right accuracy is 76.9% / 85.9% / 91.4% in the three positions; PLL is 88.9% / 88.4% / 95.5%. A reading consistent with this: left-to-right must score the critical token before it has seen the words to its right. This is a hypothesis; no test of the mechanism was run.
+- Pairs that differ in one token position flip less (9.8%) than pairs that differ in two (25.7%) or more (18.9%).
+- Sentence length (3–8 tokens) makes little difference.
+
+**Margins.** Median |margin|: PLL 7.4 nats, exact ELBO 3.5, left-to-right 3.4. Flips that survive a threshold on both margins:
+
+| Scores | All flips | Both margins > 0.5 nats | Both > 1 nat |
+| --- | --- | --- | --- |
+| PLL vs exact ELBO | 6.5% | 3.4% | 1.6% |
+| PLL vs left-to-right | 11.9% | 7.7% | 5.7% |
+| Exact ELBO vs left-to-right | 8.9% | 4.4% | 2.6% |
+
+Numeric (BF16) differences were typically 0.02–0.1 nats per sentence, so a 0.5-nat threshold is well above them. A sizeable share of the flips is not borderline.
+
+**Cross-score flips are stable across the ten settings:** PLL vs exact ELBO 6.5–8.2%, PLL vs left-to-right 10.7–14.6%, exact ELBO vs left-to-right 8.9–11.8%.
+
+**Seed noise of Monte Carlo ELBO (read from the tables, 20 seeds, shared masks within a pair)**
+
+| K | Seed-flip rate, independent sampler | Seed-flip rate, official sampler | Flips against the exact ELBO, official sampler |
+| --- | --- | --- | --- |
+| 16 | 12.8% | 12.1% | 8.5% |
+| 32 | 8.8% | 8.4% | 5.9% |
+| 64 | 6.3% | 6.0% | 4.3% |
+| 128 | 4.4% | 4.1% | 3.0% |
+| 256 | 3.0% | 2.9% | 2.2% |
+| 512 | 2.0% | 1.9% | 1.5% |
+
+- The official sampler is only slightly less noisy than ours. The earlier worry that our figure overstated the noise was mostly unfounded.
+- At the official default of K = 128, about 4% of judgments change with the seed, and 3% differ from the exact ELBO.
+
+**Unmasking orders.** The grammatical sentence wins under 84.9% of orders on average. A majority of orders is right for 88.2% of pairs (the exact ELBO is right for 88.1%). All orders agree for 22.2% of pairs; for 11.7% of pairs most orders prefer the ungrammatical sentence.
+
+**The end token's effect differs by phenomenon** (for example, left-to-right on irregular forms loses 10 points with it, and island effects gain 9). No pattern has been established.
+
+### The official LLaDA sampler does not draw mask counts uniformly (FINDING; confirmed by running the official code, see the comparison entry below)
+Source: `third_party/llada_official/get_log_likelihood.py`, copied unmodified from github.com/ML-GSAI/LLaDA at commit 9182493 (fetched on a compute node).
+
+- The script sets the number of masked tokens in a batch of 16 with `round(linspace(k, k + 15·n/16, 16))`. `torch.round` rounds halves to the even number, so for most lengths some counts come up more often than others. For n = 8, even counts are three times as likely as odd ones (1.5 against 0.5 of the uniform rate). For n = 6 and 12 the skew is 1.125–1.25 against 0.75–0.875. Only multiples of 16 are exactly uniform.
+- The estimator still weights each sample by n / (number masked), as if the counts were uniform. So it does not converge to the ELBO for these lengths.
+- Size, computed exactly from the saved tables (primary setting): mean bias −1.51 nats per sentence at n = 8, −0.56 at n = 4, −0.26 at n = 6, and +0.08 to +0.16 at n = 3, 5, 7. Maximum 2.77 nats.
+- For equal-length pairs the two sentences get nearly the same bias, so only 13 of 2,671 judgments change. For pairs of unequal length the bias would differ between the two sentences (about 1.7 nats between a 7-token and an 8-token sentence, against a median margin of 3.5). That case has not been measured: the tables hold equal-length pairs only.
+- For long sequences the effect should be small, because neighbouring mask counts contribute similar amounts. This was not measured either.
+- **Status:** derived from the formula and from our own copy of the sampler (`table.sample_masks_stratified`, unit-tested against the derived distribution). `scripts/compare_official.py` (new) runs the official function and tests three predictions: the mask-count distribution, the value the official estimate converges to, and its spread. It has not been run: an attempt to execute the downloaded script on the login node was blocked by the session's permission check, and running it needs the user's approval.
+
+### Unit tests
+`tests/test_table.py` now has 10 tests (added: the official sampler's count distribution and limit).
+
+
+**PENDING**
+- [x] User: approve running `scripts/compare_official.py` (executes the downloaded official script on a GPU node). → Approved and submitted by the user; see "Comparison with the official LLaDA code" below.
+- [x] Float32 result for the primary setting; then settle the precision for confidence-first. → Done, see "Float32 re-test" below.
+- [ ] Measure the official sampler's bias on unequal-length pairs.
+- [ ] Write the analysis plan with thresholds (candidate from the margin table: both margins above 0.5 nats).
+- [ ] Dream wrapper.
+
+### Float32 re-test with the start token fixed (FINDING)
+Slurm job 399304, 40 min 55 s on one H100 80GB, exit code 0. Primary setting (`<|endoftext|>` before and after), all 2,671 development pairs, float32. Run: `results/runs/startopts_llada_dev_fp32__start-eos__end-eos`. Comparison: `results/compare_primary_bf16_vs_fp32.json`.
+
+BF16 against float32, same pairs:
+
+| Score | Sentence score difference, median / 99th percentile | Judgments that flip | Of those, float32 margin above 0.5 nats |
+| --- | --- | --- | --- |
+| PLL | 0.07 / 0.32 nats | 9 of 2,671 (0.34%) | 0 |
+| Exact ELBO | 0.06 / 0.69 nats | 7 (0.26%) | 0 |
+| DUEL left-to-right | 0.22 / 1.51 nats | 22 (0.82%) | 1 |
+| DUEL confidence-first | 0.20 / 6.35 nats | 106 (3.97%) | 77 |
+
+- Accuracies are the same within 0.3 points in both precisions (PLL 90.6 / 90.7, exact ELBO 88.1 / 88.3, left-to-right 84.1 / 84.1, confidence-first 85.5 / 85.2).
+- In float32, batch size changes a score by at most 0.001 nats.
+- Confidence-first follows the same order in both precisions for only 69.2% of sentences.
+
+**The provisional precision decision is now supported by a clean test** (start token fixed, 2,671 pairs instead of 300):
+- BF16 for PLL, exact ELBO, Monte Carlo ELBO and left-to-right. With a 0.5-nat margin filter, BF16 changes 1 judgment in 2,671 across these three scores.
+- Float32 for confidence-first. Its BF16 flips are mostly not borderline (77 of 106 have a margin above 0.5 nats), so a margin filter does not rescue it.
+- Cost of float32 for the full development table on an H100: 2,397 s. Confidence-first alone needs about n passes per sentence, not the full table, so it is far cheaper than this.
+
+Still open: the same check on Dream.
+
+### Comparison with the official LLaDA code (FINDING)
+Slurm job 399476, submitted by the user (the session's permission check blocked the assistant from submitting it), 14 min 25 s on one A100 80GB, exit code 0. `scripts/compare_official.py` ran the unmodified official `get_log_likelihood()` 16 times (128 samples each) on 91 sentences per setting, for two settings without an end token, in BF16. Output: `results/compare_official_llada.json`, log `logs/gpu-399476.log`.
+
+All three predictions held.
+
+| Check | `<|endoftext|>` in front | `<|startoftext|>` in front |
+| --- | --- | --- |
+| Mask-count distribution drawn by the official code vs our derivation | identical to sampling error at every length 3–8 (n = 8: 0.5 / 1.5 alternating) | same |
+| Official mean vs our predicted limit, in standard errors: mean / SD / share beyond 2 | −0.01 / 1.20 / 11% | 0.04 / 1.16 / 8% |
+| Official mean vs our exact ELBO, in standard errors: mean / SD / share beyond 2 | −1.56 / 2.31 / 43% | −1.76 / 3.36 / 56% |
+| Official mean minus exact ELBO at n = 8 | −1.22 nats | −1.93 nats |
+| Spread of the official estimate / spread of our copy of its sampler | 0.90–0.97 | 0.92–1.03 |
+
+- **Our LLaDA scoring is validated against the authors' code.** The official estimate converges to the value we compute from the conditional table for its sampler (mean difference 0 within error), and its spread matches our copy of the sampler.
+- **The official sampler's bias is confirmed.** The official estimate does not converge to the ELBO at these lengths: it is off by −1.2 to −1.9 nats at 8 tokens and −0.4 to −1.0 at 4 tokens, as predicted.
+- Small excess in the agreement test: the standard-error-scaled differences have SD 1.2 instead of 1.0, and 8–11% lie beyond 2 instead of about 5%. Likely contributors, not tested separately: the standard error comes from only 16 repeats, and the official code and our table run in BF16 with different batch sizes (typical BF16 differences are 0.06–0.2 nats per sentence).
+- Limits: sentences of 3–8 tokens, two settings, 91 sentences each, equal-length pairs' grammatical sentences only. The effect on unequal-length pairs and on long sequences is still unmeasured.
+
+Consequence for the project (PROPOSED, for the user to confirm): report Monte Carlo ELBO with a sampler that draws mask counts uniformly (unbiased), and report the official sampler next to it as "what the released code computes".
