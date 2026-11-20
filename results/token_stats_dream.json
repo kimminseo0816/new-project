@@ -1,0 +1,23 @@
+{
+  "tokenizer": "dream",
+  "pairs": 67000,
+  "tokens_min": 3,
+  "tokens_median": 9,
+  "tokens_p90": 15,
+  "tokens_p99": 20,
+  "tokens_max": 30,
+  "tokens_mean": 9.59,
+  "share_pairs_equal_length": 0.8656,
+  "share_pairs_both_le_6_tokens": 0.1595,
+  "share_pairs_equal_and_le_6_tokens": 0.1377,
+  "share_pairs_both_le_8_tokens": 0.4385,
+  "share_pairs_equal_and_le_8_tokens": 0.3781,
+  "share_pairs_both_le_10_tokens": 0.6854,
+  "share_pairs_equal_and_le_10_tokens": 0.5931,
+  "share_pairs_both_le_12_tokens": 0.8205,
+  "share_pairs_equal_and_le_12_tokens": 0.7145,
+  "share_pairs_both_le_14_tokens": 0.8921,
+  "share_pairs_equal_and_le_14_tokens": 0.7786,
+  "share_pairs_both_le_16_tokens": 0.9422,
+  "share_pairs_equal_and_le_16_tokens": 0.8217
+}

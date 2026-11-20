@@ -1,0 +1,13 @@
+host: DGX-H100-12  start: Fri Nov 20 10:47:34 AM KST 2026
+NVIDIA H100 80GB HBM3, 81559 MiB, 0 MiB
+##### scripts/score_blimp.py ar qwen  (env: dream)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.87s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.91s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.89s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.82s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.85s/it]
+loaded qwen in 40 s on NVIDIA H100 80GB HBM3
+
+##### run: ar_qwen
+{"repo": "Qwen/Qwen2.5-7B", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA H100 80GB HBM3", "git": {"commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627", "uncommitted_changes": true}, "start_token_id": 151643, "start_token": "<|endoftext|>", "append_eos": false}
+
+== ar: overall 82.05%  (ties: 7)
+saved: /mnt/home/minseo/new-project/results/runs/ar_qwen
+peak GPU memory: 31.2 GB
+##### exit code: 0   done: Fri Nov 20 10:49:19 AM KST 2026

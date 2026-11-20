@@ -1,0 +1,39 @@
+{
+  "run": "table_llada_sample300_fp32__start-tokenizer_bos",
+  "method": "table",
+  "model": "llada",
+  "repo": "GSAI-ML/LLaDA-8B-Base",
+  "dtype": "fp32",
+  "batch_size": 512,
+  "seed": 0,
+  "args": {
+    "method": "table",
+    "model": "llada",
+    "per_paradigm": 0,
+    "sample": 300,
+    "max_len": 8,
+    "start": "none,tokenizer_bos",
+    "append_eos": false,
+    "dtype": "fp32",
+    "batch_size": 512,
+    "seed": 0,
+    "mc_k": [
+      32,
+      128
+    ],
+    "mc_seeds": 20,
+    "run_name": "table_llada_sample300_fp32"
+  },
+  "git": {
+    "commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627",
+    "uncommitted_changes": true
+  },
+  "torch": "2.5.1+cu124",
+  "transformers": "4.38.2",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "started": "2026-11-17 04:45:34 UTC",
+  "start_token_id": 126080,
+  "mask_token_id": 126336,
+  "start_token": "<|startoftext|>",
+  "pairs": 300
+}

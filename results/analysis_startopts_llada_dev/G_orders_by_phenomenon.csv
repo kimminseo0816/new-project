@@ -1,0 +1,12 @@
+phenomenon,mean share,pairs where all orders agree
+anaphor_agreement,0.98,0.523
+argument_structure,0.794,0.269
+binding,0.732,0.054
+control_raising,0.716,0.159
+determiner_noun_agreement,0.943,0.237
+filler_gap_dependency,0.528,0.0
+irregular_forms,0.932,0.314
+island_effects,0.801,0.042
+npi_licensing,0.774,0.181
+quantifiers,0.706,0.171
+subject_verb_agreement,0.912,0.272

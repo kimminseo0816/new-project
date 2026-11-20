@@ -1,0 +1,265 @@
+host: A100-Zebra  start: Tue Nov 17 08:50:03 AM UTC 2026
+NVIDIA A100 80GB PCIe, 81920 MiB, 0 MiB
+##### scripts/score_blimp.py table llada --subset dev --max-len 8 --sample 20 --start none,bos+prompt --end none,eos --run-name _smoke_startopts  (env: llada)
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:00<00:03,  1.28it/s]Loading checkpoint shards:  33%|███▎      | 2/6 [00:01<00:03,  1.09it/s]Loading checkpoint shards:  50%|█████     | 3/6 [00:02<00:02,  1.02it/s]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:03<00:02,  1.00s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:04<00:01,  1.02s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:05<00:00,  1.07it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:05<00:00,  1.05it/s]
+loaded llada in 11 s on NVIDIA A100 80GB PCIe
+eligible pairs (equal length, 2..8 tokens): 2671 of 6700
+
+##### run: _smoke_startopts__start-none__end-none
+{"repo": "GSAI-ML/LLaDA-8B-Base", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627", "uncommitted_changes": true}, "prefix_ids": [], "suffix_ids": [], "prefix_text": "", "suffix_text": "", "mask_token_id": 126336, "pairs": 20}
+  n=5: 2 pairs done (3 s)
+  n=6: 2 pairs done (3 s)
+  n=7: 5 pairs done (5 s)
+  n=8: 11 pairs done (9 s)
+{
+  "pairs": 20,
+  "table_rows_run": 7256,
+  "seconds": 9,
+  "accuracy_on_sample": {
+    "pll": 95.0,
+    "duel_l2r": 80.0,
+    "duel_conf": 75.0,
+    "elbo_exact": 75.0,
+    "elbo_mc32_seed0": 80.0,
+    "elbo_mc128_seed0": 75.0
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 15.0,
+    "pll vs duel_conf": 20.0,
+    "pll vs elbo_exact": 20.0,
+    "duel_l2r vs duel_conf": 15.0,
+    "duel_l2r vs elbo_exact": 25.0,
+    "duel_conf vs elbo_exact": 10.0
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 15.21,
+    "K=128": 7.92
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 12.5,
+    "K=128": 6.25
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 0.3046131134033203,
+    "l2r_max_abs_diff": 0.26921093463897705,
+    "pll_judgment_flips": 0,
+    "l2r_judgment_flips": 0
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 0.0,
+    "max": 0.0
+  },
+  "confidence_first_is_left_to_right": 0.175,
+  "share_orders_good_wins": {
+    "mean": 0.7675,
+    "pairs_all_orders_agree": 0.1
+  },
+  "order_std_nats": {
+    "median": 2.105,
+    "p90": 3.181
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/_smoke_startopts__start-none__end-none
+
+##### run: _smoke_startopts__start-none__end-eos
+{"repo": "GSAI-ML/LLaDA-8B-Base", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627", "uncommitted_changes": true}, "prefix_ids": [], "suffix_ids": [126081], "prefix_text": "", "suffix_text": "<|endoftext|>", "mask_token_id": 126336, "pairs": 20}
+  n=5: 2 pairs done (0 s)
+  n=6: 2 pairs done (0 s)
+  n=7: 5 pairs done (2 s)
+  n=8: 11 pairs done (7 s)
+{
+  "pairs": 20,
+  "table_rows_run": 7256,
+  "seconds": 7,
+  "accuracy_on_sample": {
+    "pll": 90.0,
+    "duel_l2r": 80.0,
+    "duel_conf": 75.0,
+    "elbo_exact": 80.0,
+    "elbo_mc32_seed0": 85.0,
+    "elbo_mc128_seed0": 75.0
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 20.0,
+    "pll vs duel_conf": 25.0,
+    "pll vs elbo_exact": 20.0,
+    "duel_l2r vs duel_conf": 15.0,
+    "duel_l2r vs elbo_exact": 10.0,
+    "duel_conf vs elbo_exact": 15.0
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 17.13,
+    "K=128": 13.47
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 14.75,
+    "K=128": 11.0
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 0.2994048595428467,
+    "l2r_max_abs_diff": 0.48781681060791016,
+    "pll_judgment_flips": 0,
+    "l2r_judgment_flips": 0
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 0.388808012008667,
+    "max": 0.4227640628814697
+  },
+  "confidence_first_is_left_to_right": 0.0,
+  "share_orders_good_wins": {
+    "mean": 0.7783,
+    "pairs_all_orders_agree": 0.1
+  },
+  "order_std_nats": {
+    "median": 2.24,
+    "p90": 2.815
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/_smoke_startopts__start-none__end-eos
+
+##### run: _smoke_startopts__start-bos+prompt__end-none
+{"repo": "GSAI-ML/LLaDA-8B-Base", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627", "uncommitted_changes": true}, "prefix_ids": [126080, 6952, 341, 259, 9606, 25, 198], "suffix_ids": [], "prefix_text": "<|startoftext|>Here is a sentence:\n", "suffix_text": "", "mask_token_id": 126336, "pairs": 20}
+  n=5: 2 pairs done (0 s)
+  n=6: 2 pairs done (1 s)
+  n=7: 5 pairs done (3 s)
+  n=8: 11 pairs done (11 s)
+{
+  "pairs": 20,
+  "table_rows_run": 7256,
+  "seconds": 11,
+  "accuracy_on_sample": {
+    "pll": 90.0,
+    "duel_l2r": 70.0,
+    "duel_conf": 80.0,
+    "elbo_exact": 85.0,
+    "elbo_mc32_seed0": 90.0,
+    "elbo_mc128_seed0": 85.0
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 20.0,
+    "pll vs duel_conf": 10.0,
+    "pll vs elbo_exact": 5.0,
+    "duel_l2r vs duel_conf": 10.0,
+    "duel_l2r vs elbo_exact": 15.0,
+    "duel_conf vs elbo_exact": 5.0
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 12.53,
+    "K=128": 7.87
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 10.5,
+    "K=128": 6.25
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 0.3092995239421725,
+    "l2r_max_abs_diff": 0.4628602862358093,
+    "pll_judgment_flips": 0,
+    "l2r_judgment_flips": 1
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 2.1693949699401855,
+    "max": 2.3426194190979004
+  },
+  "confidence_first_is_left_to_right": 0.375,
+  "share_orders_good_wins": {
+    "mean": 0.8008,
+    "pairs_all_orders_agree": 0.15
+  },
+  "order_std_nats": {
+    "median": 1.992,
+    "p90": 2.399
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/_smoke_startopts__start-bos+prompt__end-none
+
+##### run: _smoke_startopts__start-bos+prompt__end-eos
+{"repo": "GSAI-ML/LLaDA-8B-Base", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627", "uncommitted_changes": true}, "prefix_ids": [126080, 6952, 341, 259, 9606, 25, 198], "suffix_ids": [126081], "prefix_text": "<|startoftext|>Here is a sentence:\n", "suffix_text": "<|endoftext|>", "mask_token_id": 126336, "pairs": 20}
+  n=5: 2 pairs done (0 s)
+  n=6: 2 pairs done (1 s)
+  n=7: 5 pairs done (3 s)
+  n=8: 11 pairs done (11 s)
+{
+  "pairs": 20,
+  "table_rows_run": 7256,
+  "seconds": 11,
+  "accuracy_on_sample": {
+    "pll": 85.0,
+    "duel_l2r": 80.0,
+    "duel_conf": 90.0,
+    "elbo_exact": 75.0,
+    "elbo_mc32_seed0": 80.0,
+    "elbo_mc128_seed0": 80.0
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 25.0,
+    "pll vs duel_conf": 15.0,
+    "pll vs elbo_exact": 20.0,
+    "duel_l2r vs duel_conf": 10.0,
+    "duel_l2r vs elbo_exact": 5.0,
+    "duel_conf vs elbo_exact": 15.0
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 12.58,
+    "K=128": 7.26
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 9.5,
+    "K=128": 5.0
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 0.3156120777130127,
+    "l2r_max_abs_diff": 0.30434489250183105,
+    "pll_judgment_flips": 0,
+    "l2r_judgment_flips": 0
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 3.227231502532959,
+    "max": 3.61344313621521
+  },
+  "confidence_first_is_left_to_right": 0.0,
+  "share_orders_good_wins": {
+    "mean": 0.7808,
+    "pairs_all_orders_agree": 0.1
+  },
+  "order_std_nats": {
+    "median": 1.971,
+    "p90": 2.714
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/_smoke_startopts__start-bos+prompt__end-eos
+peak GPU memory: 24.3 GB
+##### exit code: 0   done: Tue Nov 17 08:51:08 AM UTC 2026

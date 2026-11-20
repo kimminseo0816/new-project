@@ -1,0 +1,23 @@
+{
+  "tokenizer": "llada",
+  "pairs": 67000,
+  "tokens_min": 3,
+  "tokens_median": 9,
+  "tokens_p90": 14,
+  "tokens_p99": 20,
+  "tokens_max": 30,
+  "tokens_mean": 9.43,
+  "share_pairs_equal_length": 0.875,
+  "share_pairs_both_le_6_tokens": 0.1776,
+  "share_pairs_equal_and_le_6_tokens": 0.1525,
+  "share_pairs_both_le_8_tokens": 0.4599,
+  "share_pairs_equal_and_le_8_tokens": 0.3977,
+  "share_pairs_both_le_10_tokens": 0.7004,
+  "share_pairs_equal_and_le_10_tokens": 0.6114,
+  "share_pairs_both_le_12_tokens": 0.8284,
+  "share_pairs_equal_and_le_12_tokens": 0.7284,
+  "share_pairs_both_le_14_tokens": 0.8991,
+  "share_pairs_equal_and_le_14_tokens": 0.7921,
+  "share_pairs_both_le_16_tokens": 0.9475,
+  "share_pairs_equal_and_le_16_tokens": 0.8344
+}

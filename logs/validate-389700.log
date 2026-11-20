@@ -1,0 +1,258 @@
+host: DGX-H100-12  start: Tue Nov 17 01:23:18 PM KST 2026
+NVIDIA H100 80GB HBM3, 81559 MiB, 0 MiB
+
+##### scripts/download.py gpt2m  (env: dream)  13:23:18
+
+=== gpt2m ===
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:03,  2.18it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:00,  5.00it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:00<00:00,  8.57it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:20<00:02,  2.86s/it]Fetching 8 files: 100%|██████████| 8/8 [00:20<00:00,  2.56s/it]Fetching 8 files: 100%|██████████| 8/8 [00:20<00:00,  2.56s/it]
+path: /mnt/cepheid/cache/huggingface/hub/models--openai-community--gpt2-medium/snapshots/6dcaa7a952f72f9298047fd5137cd6e4f05f41da
+size: 1.52 GB (no expected size on record)
+##### exit code: 0
+
+##### tests/test_table.py  (env: dream)  13:23:53
+ok   test_confidence_first_follows_confidence
+ok   test_consistent_model_every_order_gives_log_p
+ok   test_duel_matches_manual_path
+ok   test_elbo_weights_sum
+ok   test_mean_over_orders_equals_exact_elbo
+ok   test_model_code_reproduces_toy_table
+ok   test_monte_carlo_elbo_is_unbiased
+ok   test_pll_patterns
+ok   test_stacked_tables
+
+9 tests passed
+##### exit code: 0
+
+##### scripts/score_blimp.py ar gpt2m --append-eos --run-name ar_gpt2m_eos  (env: dream)  13:23:56
+loaded gpt2m in 5 s on NVIDIA H100 80GB HBM3
+
+##### run: ar_gpt2m_eos
+{"repo": "openai-community/gpt2-medium", "dtype": "fp32", "batch_size": 512, "gpu": "NVIDIA H100 80GB HBM3", "git": {"commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627", "uncommitted_changes": true}, "start_token_id": 50256, "start_token": "<|endoftext|>", "append_eos": true}
+
+== ar: overall 82.21%  (ties: 5)
+   published: 82.6%  [Salazar et al. 2020 (arXiv 1910.14659), Table 7, GPT-2 (345M), <|endoftext|> before and after]
+   category                     ours  published  diff
+   anaphor_agreement             99.3   99.4   -0.1
+   argument_structure            82.1   83.4   -1.3
+   binding                       77.6   77.8   -0.2
+   control_raising               82.5   83.0   -0.5
+   determiner_noun_agreement     95.9   96.3   -0.4
+   ellipsis                      86.0   86.3   -0.3
+   filler_gap_dependency         81.2   81.3   -0.1
+   irregular_forms               93.3   94.9   -1.6
+   island_effects                71.7   71.7   +0.0
+   npi_licensing                 74.9   74.7   +0.2
+   quantifiers                   74.6   74.1   +0.5
+   subject_verb_agreement        87.2   88.3   -1.1
+saved: /mnt/home/minseo/new-project/results/runs/ar_gpt2m_eos
+peak GPU memory: 9.0 GB
+##### exit code: 0
+
+##### scripts/score_blimp.py ar gpt2m  (env: dream)  13:24:43
+loaded gpt2m in 3 s on NVIDIA H100 80GB HBM3
+
+##### run: ar_gpt2m
+{"repo": "openai-community/gpt2-medium", "dtype": "fp32", "batch_size": 512, "gpu": "NVIDIA H100 80GB HBM3", "git": {"commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627", "uncommitted_changes": true}, "start_token_id": 50256, "start_token": "<|endoftext|>", "append_eos": false}
+
+== ar: overall 82.59%  (ties: 5)
+   published: 82.6%  [Salazar et al. 2020 (arXiv 1910.14659), Table 7, GPT-2 (345M), <|endoftext|> before and after]
+   category                     ours  published  diff
+   anaphor_agreement             99.4   99.4   +0.0
+   argument_structure            83.4   83.4   +0.0
+   binding                       77.8   77.8   +0.0
+   control_raising               83.0   83.0   +0.0
+   determiner_noun_agreement     96.3   96.3   +0.0
+   ellipsis                      86.3   86.3   +0.0
+   filler_gap_dependency         81.3   81.3   +0.0
+   irregular_forms               94.8   94.9   -0.1
+   island_effects                71.7   71.7   +0.0
+   npi_licensing                 74.7   74.7   +0.0
+   quantifiers                   74.0   74.1   -0.1
+   subject_verb_agreement        88.3   88.3   +0.0
+saved: /mnt/home/minseo/new-project/results/runs/ar_gpt2m
+peak GPU memory: 8.6 GB
+##### exit code: 0
+
+##### scripts/score_blimp.py ar gpt2  (env: dream)  13:25:20
+loaded gpt2 in 4 s on NVIDIA H100 80GB HBM3
+
+##### run: ar_gpt2
+{"repo": "openai-community/gpt2", "dtype": "fp32", "batch_size": 512, "gpu": "NVIDIA H100 80GB HBM3", "git": {"commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627", "uncommitted_changes": true}, "start_token_id": 50256, "start_token": "<|endoftext|>", "append_eos": false}
+
+== ar: overall 82.51%  (ties: 6)
+saved: /mnt/home/minseo/new-project/results/runs/ar_gpt2
+peak GPU memory: 7.6 GB
+##### exit code: 0
+
+##### scripts/score_blimp.py pll roberta --batch-size 2048  (env: dream)  13:25:43
+loaded roberta in 4 s on NVIDIA H100 80GB HBM3
+
+##### run: pll_roberta
+{"repo": "FacebookAI/roberta-base", "dtype": "fp32", "batch_size": 2048, "gpu": "NVIDIA H100 80GB HBM3", "git": {"commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627", "uncommitted_changes": true}, "prefix": [0], "suffix": [2]}
+
+== pll_original: overall 85.48%  (ties: 5)
+   published: 85.4%  [Salazar et al. 2020 (arXiv 1910.14659), Table 7, RoBERTa (base), cased]
+   category                     ours  published  diff
+   anaphor_agreement             97.2   97.3   -0.1
+   argument_structure            83.6   83.5   +0.1
+   binding                       77.7   77.8   -0.1
+   control_raising               82.0   81.9   +0.1
+   determiner_noun_agreement     96.9   97.0   -0.1
+   ellipsis                      91.7   91.4   +0.3
+   filler_gap_dependency         90.2   90.1   +0.1
+   irregular_forms               96.3   96.2   +0.1
+   island_effects                80.5   80.7   -0.2
+   npi_licensing                 81.4   81.0   +0.4
+   quantifiers                   69.6   69.8   -0.2
+   subject_verb_agreement        92.0   91.9   +0.1
+
+== pll_word_l2r: overall 86.66%  (ties: 5)
+   published: 86.7%  [Kauf & Ivanova 2023 (arXiv 2305.10588), Tables 1 and 3, RoBERTa (base), PLL-word-l2r]
+   category                     ours  published  diff
+   anaphor_agreement             97.8   97.8   +0.0
+   argument_structure            84.9   84.8   +0.1
+   binding                       78.5   78.7   -0.2
+   control_raising               85.0   84.9   +0.1
+   determiner_noun_agreement     98.3   98.3   +0.0
+   ellipsis                      91.7   91.6   +0.1
+   filler_gap_dependency         90.2   90.0   +0.2
+   irregular_forms               95.5   95.4   +0.1
+   island_effects                80.7   81.0   -0.3
+   npi_licensing                 84.6   84.4   +0.2
+   quantifiers                   69.6   69.7   -0.1
+   subject_verb_agreement        94.0   94.0   +0.0
+saved: /mnt/home/minseo/new-project/results/runs/pll_roberta
+peak GPU memory: 35.8 GB
+##### exit code: 0
+
+##### scripts/score_blimp.py table llada --max-len 8 --sample 300 --start none,tokenizer_bos --run-name table_llada_sample300  (env: llada)  13:29:19
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:00<00:03,  1.32it/s]Loading checkpoint shards:  33%|███▎      | 2/6 [00:01<00:03,  1.12it/s]Loading checkpoint shards:  50%|█████     | 3/6 [00:02<00:02,  1.06it/s]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:03<00:01,  1.00it/s]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:04<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:05<00:00,  1.11it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:05<00:00,  1.08it/s]
+loaded llada in 12 s on NVIDIA H100 80GB HBM3
+eligible pairs (equal length, 2..8 tokens): 26643 of 67000
+
+##### run: table_llada_sample300__start-none
+{"repo": "GSAI-ML/LLaDA-8B-Base", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA H100 80GB HBM3", "git": {"commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627", "uncommitted_changes": true}, "start_token_id": null, "mask_token_id": 126336, "start_token": null, "pairs": 300}
+  n=3: 4 pairs done (1 s)
+  n=4: 13 pairs done (1 s)
+  n=5: 29 pairs done (1 s)
+  n=6: 69 pairs done (4 s)
+  n=7: 92 pairs done (11 s)
+  n=8: 93 pairs done (27 s)
+{
+  "pairs": 300,
+  "table_rows_run": 81736,
+  "seconds": 27,
+  "accuracy_on_sample": {
+    "pll": 87.3,
+    "duel_l2r": 79.7,
+    "duel_conf": 80.3,
+    "elbo_exact": 81.7,
+    "elbo_mc32_seed0": 81.7,
+    "elbo_mc128_seed0": 81.0
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 12.33,
+    "pll vs duel_conf": 13.0,
+    "pll vs elbo_exact": 8.33,
+    "duel_l2r vs duel_conf": 8.0,
+    "duel_l2r vs elbo_exact": 9.33,
+    "duel_conf vs elbo_exact": 9.33
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 11.14,
+    "K=128": 5.45
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 8.02,
+    "K=128": 3.95
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 0.3595658242702484,
+    "l2r_max_abs_diff": 0.3577626049518585,
+    "pll_judgment_flips": 0,
+    "l2r_judgment_flips": 0
+  },
+  "share_orders_good_wins": {
+    "mean": 0.7978,
+    "pairs_all_orders_agree": 0.16
+  },
+  "order_std_nats": {
+    "median": 1.967,
+    "p90": 2.574
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/table_llada_sample300__start-none
+
+##### run: table_llada_sample300__start-tokenizer_bos
+{"repo": "GSAI-ML/LLaDA-8B-Base", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA H100 80GB HBM3", "git": {"commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627", "uncommitted_changes": true}, "start_token_id": 126080, "mask_token_id": 126336, "start_token": "<|startoftext|>", "pairs": 300}
+  n=3: 4 pairs done (0 s)
+  n=4: 13 pairs done (0 s)
+  n=5: 29 pairs done (1 s)
+  n=6: 69 pairs done (4 s)
+  n=7: 92 pairs done (12 s)
+  n=8: 93 pairs done (30 s)
+{
+  "pairs": 300,
+  "table_rows_run": 81736,
+  "seconds": 30,
+  "accuracy_on_sample": {
+    "pll": 86.3,
+    "duel_l2r": 80.3,
+    "duel_conf": 76.7,
+    "elbo_exact": 84.0,
+    "elbo_mc32_seed0": 83.0,
+    "elbo_mc128_seed0": 84.3
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 16.0,
+    "pll vs duel_conf": 19.0,
+    "pll vs elbo_exact": 9.0,
+    "duel_l2r vs duel_conf": 10.33,
+    "duel_l2r vs elbo_exact": 11.67,
+    "duel_conf vs elbo_exact": 14.67
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 12.24,
+    "K=128": 6.78
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 8.85,
+    "K=128": 5.12
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 1.2507275640964508,
+    "l2r_max_abs_diff": 1.206030935049057,
+    "pll_judgment_flips": 0,
+    "l2r_judgment_flips": 0
+  },
+  "share_orders_good_wins": {
+    "mean": 0.7953,
+    "pairs_all_orders_agree": 0.0767
+  },
+  "order_std_nats": {
+    "median": 2.563,
+    "p90": 3.22
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/table_llada_sample300__start-tokenizer_bos
+peak GPU memory: 23.4 GB
+##### exit code: 0
+
+done: Tue Nov 17 01:30:42 PM KST 2026

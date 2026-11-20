@@ -1,0 +1,75 @@
+host: DGX-H100-12  start: Fri Nov 20 10:47:34 AM KST 2026
+NVIDIA H100 80GB HBM3, 81559 MiB, 0 MiB
+##### scripts/score_blimp.py table llada --subset dev --max-len 8 --start eos --end eos --dtype fp32 --run-name startopts_llada_dev_fp32  (env: llada)
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:04<00:20,  4.05s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [00:09<00:19,  4.86s/it]Loading checkpoint shards:  50%|█████     | 3/6 [00:16<00:17,  5.85s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:23<00:12,  6.28s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:29<00:06,  6.09s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:33<00:00,  5.44s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:33<00:00,  5.56s/it]
+loaded llada in 44 s on NVIDIA H100 80GB HBM3
+eligible pairs (equal length, 2..8 tokens): 2671 of 6700
+
+##### run: startopts_llada_dev_fp32__start-eos__end-eos
+{"repo": "GSAI-ML/LLaDA-8B-Base", "dtype": "fp32", "batch_size": 512, "gpu": "NVIDIA H100 80GB HBM3", "git": {"commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627", "uncommitted_changes": true}, "prefix_ids": [126081], "suffix_ids": [126081], "prefix_text": "<|endoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 126336, "pairs": 2671}
+  n=3: 11 pairs done (1 s)
+  n=4: 126 pairs done (13 s)
+  n=5: 280 pairs done (69 s)
+  n=6: 588 pairs done (293 s)
+  n=7: 849 pairs done (1004 s)
+  n=8: 817 pairs done (2397 s)
+{
+  "pairs": 2671,
+  "table_rows_run": 727698,
+  "seconds": 2397,
+  "accuracy_on_sample": {
+    "pll": 90.7,
+    "duel_l2r": 84.1,
+    "duel_conf": 85.2,
+    "elbo_exact": 88.3,
+    "elbo_mc32_seed0": 86.6,
+    "elbo_mc128_seed0": 88.6
+  },
+  "ties": {
+    "pll": 1,
+    "duel_l2r": 1,
+    "duel_conf": 1,
+    "elbo_exact": 1,
+    "elbo_mc32_seed0": 1,
+    "elbo_mc128_seed0": 1
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 11.87,
+    "pll vs duel_conf": 10.6,
+    "pll vs elbo_exact": 6.51,
+    "duel_l2r vs duel_conf": 11.76,
+    "duel_l2r vs elbo_exact": 8.72,
+    "duel_conf vs elbo_exact": 8.5
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 9.04,
+    "K=128": 4.37
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 6.41,
+    "K=128": 3.09
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 0.0010650157928466797,
+    "l2r_max_abs_diff": 0.0003046989440917969,
+    "pll_judgment_flips": 0,
+    "l2r_judgment_flips": 0
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 0.5352377891540527,
+    "max": 0.7800798416137695
+  },
+  "confidence_first_is_left_to_right": 0.003,
+  "share_orders_good_wins": {
+    "mean": 0.8499,
+    "pairs_all_orders_agree": 0.2284
+  },
+  "order_std_nats": {
+    "median": 2.216,
+    "p90": 2.796
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/startopts_llada_dev_fp32__start-eos__end-eos
+peak GPU memory: 40.9 GB
+##### exit code: 0   done: Fri Nov 20 11:28:29 AM KST 2026

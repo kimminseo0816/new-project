@@ -1,0 +1,5 @@
+scores,flips,flip_%,median smaller |margin|,% of pairs flipping with both |margins| > 0.25,% of pairs flipping with both |margins| > 0.5,% of pairs flipping with both |margins| > 1.0,% of pairs flipping with both |margins| > 2.0
+pll | elbo_exact,174,6.5,0.53,5.1,3.4,1.6,0.3
+pll | duel_l2r,318,11.9,0.89,9.9,7.7,5.7,2.2
+elbo_exact | duel_l2r,238,8.9,0.49,6.3,4.4,2.6,0.3
+duel_l2r | duel_conf,300,11.2,0.53,8.4,5.8,3.7,0.9
