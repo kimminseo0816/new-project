@@ -11,7 +11,7 @@ import torch
 from common import DIFFUSION, get_logits, load_model
 
 LENGTH = 12
-BATCH_SIZES = (32, 128, 512)
+BATCH_SIZES = (32, 128, 512, 2048)  # 2048 added for 80 GB cards; out-of-memory is caught below
 WARMUP, TIMED = 2, 10
 # 134,000 sentences x about 200 forward passes each (ELBO 32 + 128, PLL x2, DUEL x2).
 FULL_RUN_SENTENCE_PASSES = 134_000 * 200

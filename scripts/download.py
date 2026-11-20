@@ -33,16 +33,19 @@ def main():
         print(f"\n=== {name} ===", flush=True)
         if name == "blimp":
             path = snapshot_download("nyu-mll/blimp", repo_type="dataset", local_dir=BLIMP_DIR)
-        elif name in ("gpt2", "roberta"):
+        elif name in ("gpt2", "gpt2m", "roberta"):
             path = snapshot_download(MODELS[name], **SMALL_ONLY)
         elif name in MODELS:
             path = snapshot_download(MODELS[name])
         else:
             raise SystemExit(f"unknown name: {name}. Choose from {list(MODELS) + ['blimp']}")
         got = dir_size_gb(path)
+        print(f"path: {path}")
+        if name not in EXPECTED_GB:
+            print(f"size: {got:.2f} GB (no expected size on record)")
+            continue
         exp = EXPECTED_GB[name]
         ok = abs(got - exp) <= max(0.05, 0.02 * exp)
-        print(f"path: {path}")
         print(f"size: {got:.2f} GB (expected about {exp} GB) -> {'PASS' if ok else 'CHECK: size differs'}")
 
 
