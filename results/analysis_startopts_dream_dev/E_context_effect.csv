@@ -1,0 +1,12 @@
+phenomenon,pairs,end token | pll,end token | elbo_exact,end token | duel_l2r
+anaphor_agreement,199,0.5,0.0,-3.0
+argument_structure,377,-3.4,-1.1,-4.0
+binding,141,-2.8,-5.0,2.1
+control_raising,60,-5.0,-1.7,-1.7
+determiner_noun_agreement,537,-0.2,-1.3,-3.0
+filler_gap_dependency,15,-6.7,6.7,13.3
+irregular_forms,188,-0.5,0.0,-1.1
+island_effects,252,0.4,-1.2,4.4
+npi_licensing,306,1.3,3.9,5.2
+quantifiers,150,-0.7,2.7,-6.7
+subject_verb_agreement,307,-1.6,-1.6,-5.5

@@ -554,3 +554,96 @@ All three predictions held.
 - Limits: sentences of 3–8 tokens, two settings, 91 sentences each, equal-length pairs' grammatical sentences only. The effect on unequal-length pairs and on long sequences is still unmeasured.
 
 Consequence for the project (PROPOSED, for the user to confirm): report Monte Carlo ELBO with a sampler that draws mask counts uniformly (unbiased), and report the official sampler next to it as "what the released code computes".
+
+## 2026-12-01 · Session 4: Dream, long sentences, and the must-have follow-ups
+
+The user asked whether the findings generalise: run Dream, and test longer sentences. Then asked for a plan of the must-have follow-ups, to run as soon as the running jobs finished. Plan: `test_plan_2026-12-01.md`.
+
+### New code (DONE)
+- `scripts/score_direct.py`: scores pairs of any length straight from the model (PLL, left-to-right, confidence-first, Monte Carlo ELBO with 512 samples per sentence). Equal-length pairs share their masks; unequal-length pairs get independent masks. No exact ELBO beyond 8 tokens: the 512-sample mean stands in for it.
+- `tests/test_direct.py`: 3 unit tests against the toy model (direct scores equal the table's). All pass, with the 10 earlier tests.
+- `scripts/check_dream_shift.py`, `scripts/analyze_long.py`, `scripts/analyze_plan1201.py`.
+- No Dream wrapper was needed: `get_logits` already applies Dream's one-position shift, and the table code runs on it unchanged.
+
+### Jobs (all exit code 0)
+| Job | What | GPU | Time |
+| --- | --- | --- | --- |
+| 440358 | Pilot: Dream shift check, small table and direct samples | A100 | 13 min |
+| 440364 | Dream table, 2,532 dev pairs of at most 8 tokens, 8 start/end settings, BF16 | A100 | 1 h 41 min |
+| 440365 | Dream table, primary setting, float32 | A100 | 1 h 42 min |
+| 440366 / 440368 | Direct scoring of all 6,700 dev pairs, Dream / LLaDA, BF16 | H100 | 46 / 52 min |
+| 440367 / 440369 | Confidence-first in float32, all dev pairs, Dream / LLaDA | H100 | 9 / 9 min |
+
+Total about 5.5 GPU-hours. Primary setting for Dream: `<|endoftext|>` before and after (PROPOSED by the assistant, not yet confirmed by the user). Grounds, none of them accuracy: it is the value in Dream's config, Qwen's start token, and the same as LLaDA's primary setting.
+
+### Dream's logit shift under arbitrary masks (FINDING)
+Random masks on 40 sentences per length. With the shift the true token gets more probability than without it, both when the left neighbour is visible (mean log p −5.85 against −8.72) and when it is masked (−8.26 against −9.50). The second gap is small, and the two cases are not matched for the number of masked tokens. The stronger evidence that the shifted read-out is right is that Dream's table accuracies are in LLaDA's range.
+
+### The direct code agrees with the table (FINDING)
+Same pairs, same setting, short pairs only.
+
+| Score | LLaDA judgments that differ | Dream |
+| --- | --- | --- |
+| PLL (both BF16, different batches) | 0.37% | 0.63% |
+| Left-to-right (both BF16) | 0.75% | 1.42% |
+| Exact ELBO against the 512-sample mean | 1.57% (1.43% expected from sampling noise) | 1.58% (1.86% expected) |
+| Confidence-first (both float32) | 0 of 2,671 | 0 of 2,532 |
+
+### Dream repeats the LLaDA findings on short pairs (FINDING, exploratory)
+2,532 development pairs, primary setting, BF16 except confidence-first.
+- Accuracy: PLL 87.3%, exact ELBO 84.5%, left-to-right 81.2%, confidence-first 81.3% (float32). Same order as LLaDA.
+- Flips between scores: PLL vs exact ELBO 8.8%, PLL vs left-to-right 14.5%, exact ELBO vs left-to-right 11.5%.
+- Unmasking orders: the grammatical sentence wins under 79.9% of orders on average; all orders agree on 11% of pairs (LLaDA 22%).
+- Context: over the 8 settings, two settings give opposite judgments on 0.9–6.3% of pairs for the exact ELBO, 2.0–8.7% for PLL, 2.9–13.8% for left-to-right. The prompt settings score 2–3 points higher than the bare tokens. The score order is the same in all 8 settings.
+- Seed noise of Monte Carlo ELBO at K = 128: 5.6% (LLaDA 4.1%).
+- Position of the differing token: PLL vs left-to-right flips are 17.6% / 15.2% / 9.7% for the start / middle / end third. Same direction as LLaDA.
+
+### Precision on Dream (FINDING)
+BF16 against float32, primary setting, 2,532 pairs.
+
+| Score | Judgments changed | With both margins above 0.5 nats | Above 1.0 |
+| --- | --- | --- | --- |
+| PLL | 28 (1.11%) | 7 | 3 |
+| Exact ELBO | 23 (0.91%) | 0 | 0 |
+| Left-to-right | 48 (1.90%) | 3 | 0 |
+| Confidence-first | 210 (8.29%) | 121 | 71 |
+
+Dream is two to three times as sensitive to precision as LLaDA. Confidence-first needs float32 here too. For PLL, 7 changed judgments (0.28%) survive the 0.5-nat filter, above the 0.1% limit set in the plan, so the threshold has to rise or be reconsidered (see open decisions).
+
+### Long sentences (FINDING, exploratory)
+All 6,700 development pairs. Groups: equal length and at most 8 tokens; equal length and more than 8; unequal length.
+
+| | LLaDA short | LLaDA long | Dream short | Dream long |
+| --- | --- | --- | --- | --- |
+| Pairs | 2,671 | 3,195 | 2,532 | 3,268 |
+| PLL accuracy | 90.6 | 81.1 | 87.2 | 79.6 |
+| ELBO (512 samples) accuracy | 87.8 | 78.3 | 84.4 | 76.2 |
+| Left-to-right accuracy | 84.0 | 73.1 | 81.1 | 73.2 |
+| Confidence-first accuracy (float32) | 85.2 | 72.8 | 81.3 | 69.8 |
+| PLL vs left-to-right flips | 11.9 | 20.2 | 14.6 | 20.5 |
+| of which both margins above 0.5 nats | 8.0 | 13.9 | 9.8 | 14.8 |
+
+- The score order holds in both models and both length groups.
+- Monte Carlo ELBO is noisier on long pairs: seed-flip rate at K = 128 is 12.1% (LLaDA) and 12.5% (Dream), against 4–5% on short pairs.
+- The position effect does not hold on long pairs: PLL vs left-to-right flips are 21.1 / 20.2 / 17.6% (LLaDA) and 22.4 / 18.4 / 20.9% (Dream) for the start / middle / end third.
+- Against Qwen on the same 6,700 pairs (81.8%): Dream PLL 81.1%, ELBO 78.9%, left-to-right 76.3%, confidence-first 74.3%. Per-paradigm accuracies correlate 0.85–0.93 with Qwen's.
+
+### E1: the larger flip rate on long pairs is mostly paradigm mix, not length (FINDING)
+Paradigms with at least 20 short and 20 long pairs: 20 (LLaDA), 18 (Dream). With the paradigm mix held at the short group's, PLL vs left-to-right flips go from 15.2% to 16.6% for LLaDA (difference +1.4, 95% interval −2.0 to +4.9) and from 17.3% to 17.3% for Dream (−3.7 to +3.9). Long exceeds short in 11 of 20 and 7 of 18 paradigms. By the plan's rule the claim is: flips are larger on the long half of BLiMP, and length could not be separated from the phenomena. Accuracy is lower on long pairs with the mix held fixed, clearly so only for confidence-first (−6.1 and −8.6 points).
+
+### E2: sampling noise does not inflate the flips against Monte Carlo ELBO (FINDING)
+- Check on short pairs: the noise-corrected estimate from 512 samples matches the flip rate against the exact ELBO within 1 point (LLaDA PLL 7.3 against 6.7; Dream left-to-right 11.9 against 11.8).
+- On long pairs the corrected rate is close to the raw one: PLL vs ELBO 14.6 → 15.3% (LLaDA), 15.6 → 16.2% (Dream). No extra GPU run is needed.
+- Strict count (ELBO margin above 2 standard errors and the other margin above 0.5 nats): 4.9–6.2% on long pairs.
+
+### E3-1: on unequal-length pairs every score has a length bias (FINDING)
+Scores compared as sums. Accuracy when the grammatical sentence is the longer one / when the ungrammatical one is: LLaDA PLL 95.0 / 55.3, ELBO 58.3 / 91.7, left-to-right 57.6 / 88.7; Qwen 66.6 / 91.7. Dream has the same shape. PLL favours the longer sentence and the other scores the shorter one, which is why PLL disagrees with them on about 40% of these pairs. Dividing by the token count does not fix it: every score then favours the longer sentence (gaps of 57–71 points). The two subsets hold different paradigms, so part of each gap is paradigm mix; Qwen's own gap is 21–25 points.
+
+### Novelty re-check (FINDING)
+Three web searches on 2026-12-01 found no paper that evaluates LLaDA or Dream on BLiMP or minimal pairs. DUEL is listed at NeurIPS 2026; its summaries still report perplexity and six multiple-choice tasks. Its full text was not re-read today.
+
+### Open decisions for the user (PENDING)
+- [ ] Criterion C3 of the plan (accuracy gap of at most 10 points between the two unequal-length subsets) fails for every score, Qwen included. Proposed replacement: judge flips and the recommendation on equal-length pairs only, and report unequal-length pairs separately, as the proposal already says.
+- [ ] Margin threshold. 0.5 nats leaves 0.28% precision flips for PLL on Dream. Proposed: 1.0 nat for both models (3 PLL flips, 0.12%; 0 for exact ELBO and left-to-right).
+- [ ] Dream's primary setting (`<|endoftext|>` before and after).
+- [ ] E4, the held-out run (about 21 GPU-hours), waits on the three items above.

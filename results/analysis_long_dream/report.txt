@@ -11,7 +11,11 @@ table score
 pll                  pll   2532             3.567               0.1134                     16           0.63                             NaN
 duel_l2r        duel_l2r   2532             3.106               0.1134                     36           1.42                             NaN
 elbo_exact    elbo_mc512   2532             3.584               0.4922                     40           1.58                            1.86
-float32 table: run startopts_dream_dev_fp32__start-eos__end-eos not found, skipped
+
+float32 table (startopts_dream_dev_fp32__start-eos__end-eos):
+            direct score  pairs  max |score diff|  median |score diff|  judgments that differ  % that differ
+table score                                                                                                 
+duel_conf      duel_conf   2532             0.002                  0.0                      0            0.0
 
 PLL, left-to-right and confidence-first are the same quantity computed twice, in different batches, so differences
 are numerical noise. The exact ELBO against the Monte Carlo mean also differs by sampling noise; the last column

@@ -1,0 +1,13 @@
+,pairs,acc_pll,acc_elbo_exact,acc_duel_l2r,acc_duel_conf,flip_pll|elbo_exact,flip_pll|duel_l2r,flip_elbo_exact|duel_l2r,flip_duel_l2r|duel_conf
+anaphor_agreement,199,98.5,99.5,94.5,95.5,1.0,5.0,5.0,6.0
+argument_structure,377,82.8,80.1,78.2,77.7,13.3,15.1,10.3,14.9
+binding,141,75.9,70.9,68.8,70.2,16.3,25.5,26.2,21.3
+control_raising,60,73.3,65.0,63.3,73.3,8.3,16.7,11.7,16.7
+determiner_noun_agreement,537,97.8,95.3,92.4,90.5,4.3,7.6,6.0,9.7
+filler_gap_dependency,15,60.0,46.7,66.7,66.7,13.3,20.0,20.0,0.0
+irregular_forms,188,94.7,93.6,91.0,86.7,4.3,10.1,8.0,13.8
+island_effects,252,84.1,76.2,72.6,69.4,14.3,22.6,12.3,27.0
+npi_licensing,306,76.1,73.2,71.2,68.6,14.7,18.0,16.3,24.2
+quantifiers,150,66.7,68.7,66.7,66.0,10.0,21.3,19.3,24.7
+subject_verb_agreement,307,95.8,93.5,84.4,87.0,4.2,15.3,12.4,17.6
+ALL,2532,87.3,84.5,81.2,80.4,8.8,14.5,11.5,16.5
