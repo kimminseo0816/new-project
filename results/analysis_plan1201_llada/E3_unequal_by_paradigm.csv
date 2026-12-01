@@ -1,0 +1,18 @@
+UID,pairs,good longer %,pll,elbo_mc512,duel_l2r,duel_conf,qwen
+expletive_it_object_raising,75.0,32.0,77.3,82.7,85.3,84.0,86.7
+drop_argument,63.0,7.9,52.4,90.5,82.5,79.4,90.5
+animate_subject_trans,52.0,13.5,90.4,94.2,90.4,92.3,84.6
+intransitive,48.0,16.7,77.1,77.1,83.3,72.9,89.6
+transitive,47.0,40.4,74.5,87.2,87.2,87.2,91.5
+principle_A_domain_3,47.0,53.2,59.6,63.8,46.8,63.8,61.7
+passive_2,45.0,33.3,64.4,77.8,77.8,68.9,84.4
+causative,42.0,59.5,81.0,71.4,76.2,71.4,81.0
+left_branch_island_echo_question,39.0,56.4,84.6,76.9,59.0,76.9,59.0
+ellipsis_n_bar_2,38.0,92.1,97.4,92.1,94.7,92.1,92.1
+passive_1,36.0,22.2,44.4,88.9,77.8,77.8,88.9
+inchoative,35.0,62.9,80.0,51.4,45.7,48.6,60.0
+determiner_noun_agreement_with_adj_irregular_1,29.0,41.4,82.8,69.0,86.2,79.3,89.7
+existential_there_object_raising,24.0,8.3,33.3,87.5,95.8,83.3,87.5
+animate_subject_passive,21.0,38.1,76.2,71.4,76.2,76.2,61.9
+matrix_question_npi_licensor_present,21.0,0.0,23.8,57.1,47.6,66.7,61.9
+principle_A_case_2,21.0,23.8,52.4,81.0,61.9,85.7,76.2
