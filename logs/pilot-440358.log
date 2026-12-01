@@ -1,0 +1,471 @@
+host: A100-Zebra  start: Tue Dec  1 01:53:53 AM UTC 2026
+NVIDIA A100 80GB PCIe, 81920 MiB, 0 MiB
+
+##### scripts/check_dream_shift.py 40  (env: dream)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:12<00:37, 12.64s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:28<00:28, 14.32s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:41<00:13, 13.79s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:41<00:00,  8.43s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:41<00:00, 10.38s/it]
+                              positions  mean log p(true token)  true token is top-1 (%)
+case                   shift                                                            
+left neighbour masked  False      55088                  -9.502                      1.0
+                       True       55088                  -8.260                      7.3
+left neighbour visible False      36529                  -8.715                      1.5
+                       True       36529                  -5.847                     21.6
+RESULT: PASS (the shift is right for both cases)
+##### exit code: 0   Tue Dec  1 01:58:21 AM UTC 2026
+
+##### scripts/score_blimp.py table dream --subset dev --sample 200 --start bos,eos --end eos --run-name pilot_table_dream  (env: dream)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 11.89it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.94it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.76it/s]
+loaded dream in 10 s on NVIDIA A100 80GB PCIe
+eligible pairs (equal length, 2..8 tokens): 2532 of 6700
+
+##### run: pilot_table_dream__start-bos__end-eos
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "195ac903154e3add90cd68f004daf4f35140604b", "uncommitted_changes": false}, "prefix_ids": [151665], "suffix_ids": [151643], "prefix_text": "<|beginoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 151666, "pairs": 200}
+  n=4: 9 pairs done (1 s)
+  n=5: 26 pairs done (2 s)
+  n=6: 38 pairs done (6 s)
+  n=7: 56 pairs done (18 s)
+  n=8: 71 pairs done (51 s)
+{
+  "pairs": 200,
+  "table_rows_run": 57104,
+  "seconds": 51,
+  "accuracy_on_sample": {
+    "pll": 90.0,
+    "duel_l2r": 82.5,
+    "duel_conf": 79.0,
+    "elbo_exact": 85.0,
+    "elbo_mc32_seed0": 81.5,
+    "elbo_mc128_seed0": 86.0
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 14.5,
+    "pll vs duel_conf": 16.0,
+    "pll vs elbo_exact": 11.0,
+    "duel_l2r vs duel_conf": 21.5,
+    "duel_l2r vs elbo_exact": 10.5,
+    "duel_conf vs elbo_exact": 16.0
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 10.82,
+    "K=128": 6.09
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 7.88,
+    "K=128": 4.5
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 1.8311645984649658,
+    "l2r_max_abs_diff": 0.7533392310142517,
+    "pll_judgment_flips": 1,
+    "l2r_judgment_flips": 0
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 1.7279319763183594,
+    "max": 2.2497775554656982
+  },
+  "confidence_first_is_left_to_right": 0.0,
+  "share_orders_good_wins": {
+    "mean": 0.8096,
+    "pairs_all_orders_agree": 0.105
+  },
+  "order_std_nats": {
+    "median": 2.245,
+    "p90": 2.878
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/pilot_table_dream__start-bos__end-eos
+
+##### run: pilot_table_dream__start-eos__end-eos
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "195ac903154e3add90cd68f004daf4f35140604b", "uncommitted_changes": false}, "prefix_ids": [151643], "suffix_ids": [151643], "prefix_text": "<|endoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 151666, "pairs": 200}
+  n=4: 9 pairs done (0 s)
+  n=5: 26 pairs done (2 s)
+  n=6: 38 pairs done (6 s)
+  n=7: 56 pairs done (18 s)
+  n=8: 71 pairs done (51 s)
+{
+  "pairs": 200,
+  "table_rows_run": 57104,
+  "seconds": 51,
+  "accuracy_on_sample": {
+    "pll": 88.0,
+    "duel_l2r": 82.0,
+    "duel_conf": 81.5,
+    "elbo_exact": 85.0,
+    "elbo_mc32_seed0": 81.0,
+    "elbo_mc128_seed0": 84.0
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 12.0,
+    "pll vs duel_conf": 12.5,
+    "pll vs elbo_exact": 7.0,
+    "duel_l2r vs duel_conf": 15.5,
+    "duel_l2r vs elbo_exact": 9.0,
+    "duel_conf vs elbo_exact": 13.5
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 10.64,
+    "K=128": 5.31
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 7.15,
+    "K=128": 3.75
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 2.7128125713206828,
+    "l2r_max_abs_diff": 0.7446413040161133,
+    "pll_judgment_flips": 1,
+    "l2r_judgment_flips": 1
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 1.8851630687713623,
+    "max": 2.3255507946014404
+  },
+  "confidence_first_is_left_to_right": 0.0,
+  "share_orders_good_wins": {
+    "mean": 0.803,
+    "pairs_all_orders_agree": 0.1
+  },
+  "order_std_nats": {
+    "median": 2.182,
+    "p90": 2.784
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/pilot_table_dream__start-eos__end-eos
+peak GPU memory: 24.3 GB
+##### exit code: 0   Tue Dec  1 02:00:16 AM UTC 2026
+
+##### scripts/score_direct.py dream --subset dev --per-paradigm 3 --mc-k 128 --run-name pilot_direct_dream  (env: dream)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 12.98it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.87it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.72it/s]
+loaded dream in 8 s on NVIDIA A100 80GB PCIe
+
+##### run: pilot_direct_dream__start-eos__end-eos
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "195ac903154e3add90cd68f004daf4f35140604b", "uncommitted_changes": false}, "prefix_ids": [151643], "suffix_ids": [151643], "prefix_text": "<|endoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 151666, "pairs": 201, "scores": ["pll", "l2r", "conf", "mc"]}
+  good n=4: 6 sentences done (1 s)
+  good n=5: 8 sentences done (2 s)
+  good n=6: 18 sentences done (4 s)
+  good n=7: 31 sentences done (7 s)
+  good n=8: 37 sentences done (12 s)
+  good n=9: 29 sentences done (16 s)
+  good n=10: 14 sentences done (19 s)
+  good n=11: 16 sentences done (21 s)
+  good n=12: 7 sentences done (23 s)
+  good n=13: 12 sentences done (26 s)
+  good n=14: 4 sentences done (27 s)
+  good n=15: 2 sentences done (28 s)
+  good n=16: 4 sentences done (29 s)
+  good n=17: 4 sentences done (30 s)
+  good n=18: 3 sentences done (32 s)
+  good n=19: 2 sentences done (33 s)
+  good n=20: 2 sentences done (34 s)
+  good n=21: 1 sentences done (34 s)
+  good n=22: 1 sentences done (35 s)
+  bad n=4: 3 sentences done (36 s)
+  bad n=5: 9 sentences done (36 s)
+  bad n=6: 21 sentences done (39 s)
+  bad n=7: 31 sentences done (42 s)
+  bad n=8: 34 sentences done (47 s)
+  bad n=9: 31 sentences done (51 s)
+  bad n=10: 14 sentences done (54 s)
+  bad n=11: 16 sentences done (56 s)
+  bad n=12: 6 sentences done (58 s)
+  bad n=13: 11 sentences done (60 s)
+  bad n=14: 4 sentences done (61 s)
+  bad n=15: 4 sentences done (63 s)
+  bad n=16: 5 sentences done (64 s)
+  bad n=17: 3 sentences done (65 s)
+  bad n=18: 3 sentences done (66 s)
+  bad n=19: 1 sentences done (67 s)
+  bad n=20: 2 sentences done (68 s)
+  bad n=21: 1 sentences done (69 s)
+  bad n=22: 2 sentences done (70 s)
+{
+  "pairs": 201,
+  "model_calls": 62862,
+  "seconds": 70,
+  "by_length_group": {
+    "all": {
+      "pairs": 201,
+      "accuracy": {
+        "pll": 81.59,
+        "duel_l2r": 82.09,
+        "duel_conf": 75.12,
+        "elbo_mc128": 78.61
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "duel_conf": 0,
+        "elbo_mc128": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 17.41,
+        "pll vs duel_conf": 19.4,
+        "pll vs elbo_mc128": 14.93,
+        "duel_l2r vs duel_conf": 12.94,
+        "duel_l2r vs elbo_mc128": 11.44,
+        "duel_conf vs elbo_mc128": 16.42
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 15.09
+      }
+    },
+    "equal, <= 8 tokens": {
+      "pairs": 86,
+      "accuracy": {
+        "pll": 86.05,
+        "duel_l2r": 82.56,
+        "duel_conf": 75.58,
+        "elbo_mc128": 83.72
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "duel_conf": 0,
+        "elbo_mc128": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 10.47,
+        "pll vs duel_conf": 12.79,
+        "pll vs elbo_mc128": 9.3,
+        "duel_l2r vs duel_conf": 9.3,
+        "duel_l2r vs elbo_mc128": 8.14,
+        "duel_conf vs elbo_mc128": 15.12
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 7.17
+      }
+    },
+    "equal, > 8 tokens": {
+      "pairs": 92,
+      "accuracy": {
+        "pll": 80.43,
+        "duel_l2r": 80.43,
+        "duel_conf": 72.83,
+        "elbo_mc128": 72.83
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "duel_conf": 0,
+        "elbo_mc128": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 17.39,
+        "pll vs duel_conf": 20.65,
+        "pll vs elbo_mc128": 16.3,
+        "duel_l2r vs duel_conf": 14.13,
+        "duel_l2r vs elbo_mc128": 11.96,
+        "duel_conf vs elbo_mc128": 15.22
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 20.11
+      }
+    },
+    "unequal length": {
+      "pairs": 23,
+      "accuracy": {
+        "pll": 69.57,
+        "duel_l2r": 86.96,
+        "duel_conf": 82.61,
+        "elbo_mc128": 82.61
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "duel_conf": 0,
+        "elbo_mc128": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 43.48,
+        "pll vs duel_conf": 39.13,
+        "pll vs elbo_mc128": 30.43,
+        "duel_l2r vs duel_conf": 21.74,
+        "duel_l2r vs elbo_mc128": 21.74,
+        "duel_conf vs elbo_mc128": 26.09
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 24.64
+      }
+    }
+  },
+  "confidence_first_is_left_to_right": 0.0075
+}
+saved: /mnt/home/minseo/new-project/results/runs/pilot_direct_dream__start-eos__end-eos
+peak GPU memory: 29.8 GB
+##### exit code: 0   Tue Dec  1 02:01:38 AM UTC 2026
+
+##### scripts/score_direct.py llada --subset dev --per-paradigm 3 --mc-k 128 --run-name pilot_direct_llada  (env: llada)
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:26<02:13, 26.64s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [00:58<01:58, 29.74s/it]Loading checkpoint shards:  50%|█████     | 3/6 [01:41<01:47, 35.75s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [02:20<01:14, 37.17s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [02:55<00:36, 36.19s/it]Loading checkpoint shards: 100%|██████████| 6/6 [03:20<00:00, 32.51s/it]Loading checkpoint shards: 100%|██████████| 6/6 [03:20<00:00, 33.44s/it]
+loaded llada in 208 s on NVIDIA A100 80GB PCIe
+
+##### run: pilot_direct_llada__start-eos__end-eos
+{"repo": "GSAI-ML/LLaDA-8B-Base", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "195ac903154e3add90cd68f004daf4f35140604b", "uncommitted_changes": false}, "prefix_ids": [126081], "suffix_ids": [126081], "prefix_text": "<|endoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 126336, "pairs": 201, "scores": ["pll", "l2r", "conf", "mc"]}
+  good n=4: 7 sentences done (1 s)
+  good n=5: 7 sentences done (2 s)
+  good n=6: 20 sentences done (4 s)
+  good n=7: 35 sentences done (9 s)
+  good n=8: 34 sentences done (13 s)
+  good n=9: 28 sentences done (18 s)
+  good n=10: 15 sentences done (21 s)
+  good n=11: 14 sentences done (23 s)
+  good n=12: 6 sentences done (25 s)
+  good n=13: 12 sentences done (28 s)
+  good n=14: 5 sentences done (29 s)
+  good n=15: 1 sentences done (30 s)
+  good n=16: 5 sentences done (32 s)
+  good n=17: 4 sentences done (33 s)
+  good n=18: 3 sentences done (35 s)
+  good n=19: 1 sentences done (35 s)
+  good n=20: 2 sentences done (37 s)
+  good n=21: 1 sentences done (37 s)
+  good n=22: 1 sentences done (38 s)
+  bad n=4: 4 sentences done (39 s)
+  bad n=5: 9 sentences done (40 s)
+  bad n=6: 23 sentences done (42 s)
+  bad n=7: 33 sentences done (47 s)
+  bad n=8: 32 sentences done (51 s)
+  bad n=9: 30 sentences done (56 s)
+  bad n=10: 15 sentences done (59 s)
+  bad n=11: 13 sentences done (61 s)
+  bad n=12: 6 sentences done (63 s)
+  bad n=13: 11 sentences done (66 s)
+  bad n=14: 5 sentences done (67 s)
+  bad n=15: 3 sentences done (68 s)
+  bad n=16: 6 sentences done (70 s)
+  bad n=17: 3 sentences done (72 s)
+  bad n=18: 3 sentences done (73 s)
+  bad n=20: 2 sentences done (74 s)
+  bad n=21: 2 sentences done (75 s)
+  bad n=22: 1 sentences done (76 s)
+{
+  "pairs": 201,
+  "model_calls": 62727,
+  "seconds": 76,
+  "by_length_group": {
+    "all": {
+      "pairs": 201,
+      "accuracy": {
+        "pll": 83.08,
+        "duel_l2r": 78.61,
+        "duel_conf": 78.11,
+        "elbo_mc128": 79.1
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "duel_conf": 0,
+        "elbo_mc128": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 17.41,
+        "pll vs duel_conf": 15.92,
+        "pll vs elbo_mc128": 11.94,
+        "duel_l2r vs duel_conf": 18.41,
+        "duel_l2r vs elbo_mc128": 14.43,
+        "duel_conf vs elbo_mc128": 11.94
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 15.34
+      }
+    },
+    "equal, <= 8 tokens": {
+      "pairs": 88,
+      "accuracy": {
+        "pll": 89.77,
+        "duel_l2r": 81.82,
+        "duel_conf": 81.82,
+        "elbo_mc128": 86.36
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "duel_conf": 0,
+        "elbo_mc128": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 7.95,
+        "pll vs duel_conf": 10.23,
+        "pll vs elbo_mc128": 5.68,
+        "duel_l2r vs duel_conf": 11.36,
+        "duel_l2r vs elbo_mc128": 9.09,
+        "duel_conf vs elbo_mc128": 9.09
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 6.44
+      }
+    },
+    "equal, > 8 tokens": {
+      "pairs": 89,
+      "accuracy": {
+        "pll": 79.78,
+        "duel_l2r": 71.91,
+        "duel_conf": 73.03,
+        "elbo_mc128": 75.28
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "duel_conf": 0,
+        "elbo_mc128": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 21.35,
+        "pll vs duel_conf": 15.73,
+        "pll vs elbo_mc128": 11.24,
+        "duel_l2r vs duel_conf": 23.6,
+        "duel_l2r vs elbo_mc128": 14.61,
+        "duel_conf vs elbo_mc128": 11.24
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 18.35
+      }
+    },
+    "unequal length": {
+      "pairs": 24,
+      "accuracy": {
+        "pll": 70.83,
+        "duel_l2r": 91.67,
+        "duel_conf": 83.33,
+        "elbo_mc128": 66.67
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "duel_conf": 0,
+        "elbo_mc128": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 37.5,
+        "pll vs duel_conf": 37.5,
+        "pll vs elbo_mc128": 37.5,
+        "duel_l2r vs duel_conf": 25.0,
+        "duel_l2r vs elbo_mc128": 33.33,
+        "duel_conf vs elbo_mc128": 25.0
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 36.81
+      }
+    }
+  },
+  "confidence_first_is_left_to_right": 0.0
+}
+saved: /mnt/home/minseo/new-project/results/runs/pilot_direct_llada__start-eos__end-eos
+peak GPU memory: 28.1 GB
+##### exit code: 0   Tue Dec  1 02:06:35 AM UTC 2026
+done: Tue Dec  1 02:06:35 AM UTC 2026
