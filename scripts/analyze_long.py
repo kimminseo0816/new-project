@@ -221,7 +221,7 @@ def main():
     both = both[(both["short pairs"] >= 20) & (both["long pairs"] >= 20)]
     if len(both) >= 3:
         emit(f, f"\nphenomena with at least 20 pairs in both groups: {len(both)}. Spearman correlation of the flip rate, short against long: "
-                f"{both['short flip'].corr(both['long flip'], method='spearman'):.2f}")
+                f"{both['short flip'].rank().corr(both['long flip'].rank()):.2f}")
 
     # ------------------------------------------------------------------ F. confidence-first precision
     if have32:

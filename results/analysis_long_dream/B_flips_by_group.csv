@@ -1,0 +1,5 @@
+,pairs,pll|elbo_mc512,pll|elbo_mc512 >0.5,pll|duel_l2r,pll|duel_l2r >0.5,elbo_mc512|duel_l2r,elbo_mc512|duel_l2r >0.5,duel_l2r|duel_conf,duel_l2r|duel_conf >0.5,pll|duel_conf,pll|duel_conf >0.5
+"equal, <= 8 tokens",2532,9.1,4.4,14.6,9.8,11.7,5.5,14.2,7.9,14.4,9.7
+"equal, > 8 tokens",3268,15.6,8.8,20.5,14.8,16.4,8.7,19.0,11.6,22.5,16.5
+unequal length,900,43.7,37.6,41.2,36.0,14.4,9.6,19.9,13.1,41.3,36.1
+ALL,6700,16.9,11.0,21.0,15.8,14.4,7.6,17.3,10.4,22.0,16.6
