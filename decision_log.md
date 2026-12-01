@@ -642,8 +642,14 @@ Scores compared as sums. Accuracy when the grammatical sentence is the longer on
 ### Novelty re-check (FINDING)
 Three web searches on 2026-12-01 found no paper that evaluates LLaDA or Dream on BLiMP or minimal pairs. DUEL is listed at NeurIPS 2026; its summaries still report perplexity and six multiple-choice tasks. Its full text was not re-read today.
 
-### Open decisions for the user (PENDING)
-- [ ] Criterion C3 of the plan (accuracy gap of at most 10 points between the two unequal-length subsets) fails for every score, Qwen included. Proposed replacement: judge flips and the recommendation on equal-length pairs only, and report unequal-length pairs separately, as the proposal already says.
-- [ ] Margin threshold. 0.5 nats leaves 0.28% precision flips for PLL on Dream. Proposed: 1.0 nat for both models (3 PLL flips, 0.12%; 0 for exact ELBO and left-to-right).
-- [ ] Dream's primary setting (`<|endoftext|>` before and after).
-- [ ] E4, the held-out run (about 21 GPU-hours), waits on the three items above.
+### The position effect is a paradigm effect (FINDING)
+The user asked why the position effect disappears on long pairs. Checked on the saved runs, equal-length pairs, PLL vs left-to-right flips.
+- The relative position of the differing token is almost a property of the paradigm: only 7–8% of its variance lies within paradigms, in both length groups and both models.
+- With paradigm means removed, the effect is gone on short pairs too. Change in flip rate from sentence start to sentence end: LLaDA short −15.0 points raw, +2.8 within paradigm; Dream short −11.6 raw, −0.1 within paradigm. Long pairs: −8.0 → +5.2 (LLaDA), −8.1 → +1.6 (Dream). No intervals were computed, and the within-paradigm estimates rest on little variation.
+- Flip rates by the number of tokens to the right of the differing token show no consistent trend in either group.
+- Consequence: the 2026-11-20 finding "flips concentrate where the differing token is early" cannot be read as an effect of position. BLiMP does not vary position independently of the phenomenon, so the explanation "left-to-right must guess the critical word before seeing its right context" is untested, not supported. A test needs the saved alt-token tables (masking the left or the right context of the critical token directly), which is the optional analysis listed in the plan.
+
+### Decisions (DECIDED by the user, 2026-12-01)
+- **Conclusions are drawn on equal-length pairs only.** Unequal-length pairs are reported separately, with the length-bias table. Criterion C3 of the plan is dropped.
+- **The margin threshold stays at 0.5 nats for both models.** The user's reasoning: raising it because one model is more sensitive to precision is weaker than applying one fixed criterion and accounting for the difference. The assistant agrees. The report gives flip rates at 0, 0.5, 1.0 and 2.0 nats side by side and the precision noise of each model.
+- **Dream's primary setting is `<|endoftext|>` before and after**, the same as LLaDA and Qwen.
