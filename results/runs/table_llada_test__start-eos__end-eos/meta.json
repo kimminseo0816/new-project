@@ -1,0 +1,48 @@
+{
+  "run": "table_llada_test__start-eos__end-eos",
+  "method": "table",
+  "model": "llada",
+  "repo": "GSAI-ML/LLaDA-8B-Base",
+  "dtype": "bf16",
+  "batch_size": 512,
+  "seed": 0,
+  "args": {
+    "method": "table",
+    "model": "llada",
+    "per_paradigm": 0,
+    "sample": 0,
+    "max_len": 8,
+    "start": "eos",
+    "end": "eos",
+    "prompt_text": "Here is a sentence:\n",
+    "subset": "test",
+    "append_eos": false,
+    "dtype": null,
+    "batch_size": 512,
+    "seed": 0,
+    "mc_k": [
+      32,
+      128
+    ],
+    "mc_seeds": 20,
+    "run_name": "table_llada_test"
+  },
+  "git": {
+    "commit": "da69aeee8176ef70b07f6366c012d21db3865967",
+    "uncommitted_changes": false
+  },
+  "torch": "2.5.1+cu124",
+  "transformers": "4.38.2",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "started": "2026-12-02 03:25:23 UTC",
+  "prefix_ids": [
+    126081
+  ],
+  "suffix_ids": [
+    126081
+  ],
+  "prefix_text": "<|endoftext|>",
+  "suffix_text": "<|endoftext|>",
+  "mask_token_id": 126336,
+  "pairs": 23972
+}

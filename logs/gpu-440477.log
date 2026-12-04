@@ -1,0 +1,74 @@
+host: A100-Zebra  start: Wed Dec  2 01:24:08 AM UTC 2026
+NVIDIA A100 80GB PCIe, 81920 MiB, 0 MiB
+##### scripts/score_blimp.py table dream --subset test --start eos --end eos --run-name table_dream_test  (env: dream)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  9.49it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00, 10.94it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 11.54it/s]
+loaded dream in 10 s on NVIDIA A100 80GB PCIe
+eligible pairs (equal length, 2..8 tokens): 22801 of 60300
+
+##### run: table_dream_test__start-eos__end-eos
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "da69aeee8176ef70b07f6366c012d21db3865967", "uncommitted_changes": false}, "prefix_ids": [151643], "suffix_ids": [151643], "prefix_text": "<|endoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 151666, "pairs": 22801}
+  n=3: 86 pairs done (2 s)
+  n=4: 908 pairs done (25 s)
+  n=5: 2323 pairs done (145 s)
+  n=6: 5013 pairs done (675 s)
+  n=7: 7227 pairs done (2240 s)
+  n=8: 7244 pairs done (5613 s)
+{
+  "pairs": 22801,
+  "table_rows_run": 6334206,
+  "seconds": 5613,
+  "accuracy_on_sample": {
+    "pll": 87.4,
+    "duel_l2r": 80.9,
+    "duel_conf": 79.5,
+    "elbo_exact": 84.2,
+    "elbo_mc32_seed0": 82.5,
+    "elbo_mc128_seed0": 83.5
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 6,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 14.64,
+    "pll vs duel_conf": 15.27,
+    "pll vs elbo_exact": 8.32,
+    "duel_l2r vs duel_conf": 15.67,
+    "duel_l2r vs elbo_exact": 11.98,
+    "duel_conf vs elbo_exact": 11.99
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 11.28,
+    "K=128": 5.68
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 7.99,
+    "K=128": 4.0
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 4.173490464687347,
+    "l2r_max_abs_diff": 2.757931411266327,
+    "pll_judgment_flips": 81,
+    "l2r_judgment_flips": 144
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 1.70480215549469,
+    "max": 2.467153310775757
+  },
+  "confidence_first_is_left_to_right": 0.0011,
+  "share_orders_good_wins": {
+    "mean": 0.7961,
+    "pairs_all_orders_agree": 0.1052
+  },
+  "order_std_nats": {
+    "median": 2.195,
+    "p90": 2.897
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/table_dream_test__start-eos__end-eos
+peak GPU memory: 24.3 GB
+##### exit code: 0   done: Wed Dec  2 02:58:03 AM UTC 2026
