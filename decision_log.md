@@ -653,3 +653,157 @@ The user asked why the position effect disappears on long pairs. Checked on the 
 - **Conclusions are drawn on equal-length pairs only.** Unequal-length pairs are reported separately, with the length-bias table. Criterion C3 of the plan is dropped.
 - **The margin threshold stays at 0.5 nats for both models.** The user's reasoning: raising it because one model is more sensitive to precision is weaker than applying one fixed criterion and accounting for the difference. The assistant agrees. The report gives flip rates at 0, 0.5, 1.0 and 2.0 nats side by side and the precision noise of each model.
 - **Dream's primary setting is `<|endoftext|>` before and after**, the same as LLaDA and Qwen.
+
+## 2026-12-04 · Session 5: Held-out results and the recommendation
+
+The six held-out jobs submitted on 2026-12-01 finished on 2026-12-02. This session ran the fixed analysis on them (no GPU) and applied the rule C1–C3 of `test_plan_2026-12-01.md`. Nothing in the analysis was chosen after looking at held-out results, with the exceptions listed under "What was fixed when". Reports: `results/analysis_long_<model>_test/`, `analysis_table_<model>_test/`, `analysis_plan1201_<model>_test/`, `analysis_recommend_<model>_test/`.
+
+### Jobs (all exit code 0; times from `sacct`)
+| Job | What | Node | Elapsed |
+| --- | --- | --- | --- |
+| 440475 | Dream, direct scoring, 60,300 held-out pairs, BF16 | A100-Zebra | 17 h 33 min |
+| 440476 | Dream, confidence-first in float32 | A100-Zebra | 3 h 26 min |
+| 440477 | Dream, table for pairs of at most 8 tokens (22,801 pairs) | A100-Zebra | 1 h 34 min |
+| 440478 | LLaDA, direct scoring, 60,300 held-out pairs, BF16 | A100-Zebra | 19 h 28 min |
+| 440479 | LLaDA, confidence-first in float32 | A100-Zebra | 3 h 32 min |
+| 440480 | LLaDA, table for pairs of at most 8 tokens (23,972 pairs) | A100-Zebra | 1 h 47 min |
+| 446629 | Held-out analysis, both models, CPU only | A100-Zebra | 47 min |
+| 446684 | The Dream half of the analysis again, CPU only (redundant, see below) | A100-Zebra | 13 min |
+
+- **GPU time: 47.3 A100 GPU-hours, against 21 planned.** The plan multiplied the development run times by 9, and the development direct runs had been on H100 (46 and 52 minutes, so 6.9 and 7.8 hours expected). All six held-out jobs landed on A100, where direct scoring took 17.6 and 19.5 hours, about 2.5 times as long (confidence-first in float32: 3.4 and 3.5 hours against 1.5 planned). The table jobs, whose estimate came from A100, were on target (1.6 and 1.8 hours against 2). Project total is now 56.9 GPU-hours (`gpu_usage.md`).
+- The runs record code commit `033ee3f` with no uncommitted changes (`meta.json`), so start condition 3 of the plan held.
+- Job 446684 was not needed. While 446629 was running, its LLaDA table step took 33 minutes and the assistant judged that the 1-hour limit would be hit, so it queued the Dream half separately. 446629 then finished all eight steps in 47 minutes (Dream's table step took 13). Both jobs wrote the same Dream output files; the analysis is deterministic (fixed seeds), the files were checked afterwards for completeness, and the last writer was 446684. For this the sbatch file got a 3-hour limit and an optional `MODELS` variable; no analysis script was touched.
+
+### What was fixed when (FINDING)
+- Fixed on 2026-12-01, before the held-out jobs: the scoring code, the length groups, the 0.5-nat threshold, equal-length pairs as the basis for conclusions, criteria C1 and C2 and the verdict rule.
+- Written on 2026-12-04, after the held-out scoring had finished but before its results were analysed: `scripts/analyze_recommend.py`, which turns C1–C3 into code. Two details were settled only there. (1) "Mean over paradigms" uses paradigms with at least 50 equal-length pairs; in the held-out set that is all 67, so the cut-off changes nothing. (2) The plan's C1 says the ranking must be the same "in both models and in at least 9 of 12 phenomenon groups". The script reads this as: the winning score is the best score in at least 9 of the 12 groups. That is the reading already written in `paper_draft.md` on 2026-12-01 ("ranks first ... in at least 9 of 12 phenomenon groups"). The stricter reading, the full order of all four scores repeated in a group, is reported below too; it would not pass.
+- `analyze_long.py` and `analyze_plan1201.py` were only given the held-out run names (and a memory-saving loop in one bootstrap). `analyze_dev.py` was run unchanged on the held-out tables, so the second line of `analysis_table_<model>_test/report.txt` still says "Exploratory. Development subset only". That line is wrong for these two reports; the first line names the held-out run. PENDING: fix the label (cosmetic).
+
+### Held-out accuracy next to development (FINDING)
+Equal-length pairs. Short = at most 8 tokens, long = more than 8. Development numbers in brackets. ELBO is the 512-sample mean; confidence-first is float32.
+
+| | LLaDA short | LLaDA long | Dream short | Dream long |
+| --- | --- | --- | --- | --- |
+| Pairs | 23,972 (2,671) | 28,790 (3,195) | 22,801 (2,532) | 29,395 (3,268) |
+| PLL | 90.2 (90.6) | 82.0 (81.1) | 87.5 (87.2) | 80.7 (79.6) |
+| ELBO, 512 samples | 87.3 (87.8) | 79.3 (78.3) | 83.9 (84.4) | 78.4 (76.2) |
+| Left-to-right | 83.0 (84.0) | 75.1 (73.1) | 80.9 (81.1) | 75.4 (73.2) |
+| Confidence-first | 83.9 (85.2) | 74.0 (72.8) | 80.1 (81.3) | 72.5 (69.8) |
+| Exact ELBO (table) | 87.4 (88.1) | – | 84.2 (84.5) | – |
+| Qwen2.5-7B on the same pairs | 85.1 (85.2) | 80.2 (78.7) | 85.1 (85.0) | 80.4 (78.8) |
+
+- All 60,300 pairs: LLaDA PLL 84.0, ELBO 82.2, left-to-right 78.3, confidence-first 77.8; Dream 81.9, 79.7, 77.2, 75.1; Qwen 82.1.
+- Unequal-length pairs (7,538 for LLaDA, 8,104 for Dream): LLaDA 72.2 / 77.2 / 75.4 / 73.2, Dream 70.2 / 72.2 / 73.9 / 70.2, Qwen 79.8 and 79.7.
+- The order PLL > ELBO > the two DUEL scores holds in both models and both length groups, as on development data. The order of the two DUEL scores is not stable (LLaDA short: confidence-first ahead by 0.9; elsewhere left-to-right ahead by 0.8 to 2.9).
+- Six held-out pairs, the same six in both models, have identical "good" and "bad" sentences in BLiMP (five in `principle_A_case_2`, one in `passive_1`). They are ties and count as wrong for every score. They are 0.01% of the pairs.
+
+### Held-out flips between scores, and the threshold table (FINDING)
+Pairs judged in opposite ways by two scores (%), equal-length pairs; development in brackets.
+
+| | LLaDA short | LLaDA long | Dream short | Dream long |
+| --- | --- | --- | --- | --- |
+| PLL vs left-to-right | 12.5 (11.9) | 19.8 (20.2) | 14.6 (14.6) | 20.2 (20.5) |
+| PLL vs ELBO | 7.3 (7.3) | 14.4 (14.6) | 8.7 (9.1) | 14.9 (15.6) |
+| ELBO vs left-to-right | 10.0 (9.4) | 16.2 (16.5) | 12.2 (11.7) | 15.5 (16.4) |
+| PLL vs exact ELBO (table) | 7.2 (6.5) | – | 8.3 (8.8) | – |
+
+Sensitivity to the margin threshold, held-out (`threshold_sensitivity.csv`). A flip is counted when both margins exceed the threshold; with the Monte Carlo ELBO its margin must also exceed 2 standard errors.
+
+| Scores | Group | LLaDA 0 | 0.5 | 1.0 | 2.0 | Dream 0 | 0.5 | 1.0 | 2.0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PLL vs left-to-right | short | 12.5 | 8.5 | 5.6 | 2.5 | 14.6 | 9.7 | 6.1 | 2.3 |
+| | long | 19.8 | 13.8 | 9.1 | 3.7 | 20.2 | 14.3 | 9.6 | 4.2 |
+| PLL vs ELBO | short | 7.3 | 3.1 | 1.9 | 0.6 | 8.7 | 3.5 | 1.8 | 0.5 |
+| | long | 14.4 | 5.1 | 3.3 | 1.0 | 14.9 | 5.4 | 3.4 | 1.2 |
+| ELBO vs left-to-right | short | 10.0 | 4.2 | 2.1 | 0.5 | 12.2 | 5.2 | 2.6 | 0.5 |
+| | long | 16.2 | 5.4 | 3.0 | 0.9 | 15.5 | 4.9 | 2.7 | 0.6 |
+| PLL vs confidence-first | short | 11.8 | 7.8 | 5.3 | 2.2 | 14.5 | 9.6 | 6.4 | 2.6 |
+| | long | 21.4 | 15.6 | 11.1 | 5.2 | 22.0 | 16.2 | 11.6 | 5.6 |
+| Left-to-right vs confidence-first | short | 12.6 | 7.5 | 4.4 | 1.4 | 14.6 | 8.4 | 4.7 | 1.3 |
+| | long | 21.2 | 13.9 | 8.9 | 3.3 | 18.7 | 11.6 | 7.0 | 2.5 |
+
+- At the fixed 0.5 nats, PLL and left-to-right still disagree on 8.5–9.7% of short and 13.8–14.3% of long pairs. At 2.0 nats 2.3–4.2% remain. The existence of the disagreement does not depend on the threshold; its size does.
+- The precision noise to hold against these numbers was measured on development data only: above 0.5 nats, 0 to 1 changed judgments of 2,671 for LLaDA and 0 to 7 of 2,532 for Dream (PLL, exact ELBO, left-to-right).
+- The rows with the ELBO fall faster because of the 2-standard-error condition. Without it, PLL vs ELBO above 0.5 nats is 3.9 / 8.4% (LLaDA short / long) and 4.4 / 8.9% (Dream).
+
+### Noise, held-out (FINDING)
+- Monte Carlo ELBO, two seeds disagree at K = 128: LLaDA 4.7% short, 11.7% long; Dream 5.7%, 12.0% (development 4.3 / 12.1 and 5.4 / 12.5). At K = 32: 9.4 / 19.7 and 11.3 / 20.3. At K = 512, estimated from the standard errors: 2.4 / 6.1 and 2.9 / 6.3.
+- E2 replicates. Short pairs: the noise-corrected flip rate against the Monte Carlo ELBO matches the rate against the exact ELBO within 1 point (LLaDA PLL 7.6 against 7.2, left-to-right 10.2 against 9.8; Dream 9.0 against 8.3, 12.5 against 12.0). Long pairs, PLL vs ELBO: 14.4 raw, 15.1 corrected (LLaDA); 14.9, 15.6 (Dream). Strict count on long pairs: 4.9–6.6%.
+- Direct code against the table, short pairs: PLL 1 of 23,972 and 1 of 22,801 judgments differ, left-to-right 3 and 7 (development: 0.37–1.42%). The median score difference is 0.000. HYPOTHESIS, not checked: on development data the two runs were on different GPU types (H100 and A100) and here both were on A100, so the two computations are nearly bit-identical and this check says little about batching noise on the held-out set.
+- Confidence-first, BF16 against float32, held-out direct runs: LLaDA 4.4% short, 5.1% long (2.3 and 2.5% above 0.5 nats); Dream 8.1% and 8.0% (4.4 and 4.7%). Development had 7.8 / 5.1% for LLaDA and 3.2 / 6.4% for Dream in the same comparison. The conclusion "confidence-first needs float32" stands; the size per group moved by several points.
+- No float32 table was run on the held-out set (as planned), so BF16-against-float32 for PLL, exact ELBO and left-to-right remains a development-only measurement.
+
+### Unmasking orders, held-out (FINDING)
+Pairs of at most 8 tokens, all n! orders. LLaDA: the grammatical sentence wins under 84.1% of orders on average (development 84.9), every order agrees on 23.1% of pairs (22.7), a majority of orders is right on 87.2% (88.2). Dream: 79.6% (79.9), 10.5% (11.1), 83.9% (84.2). Confidence-first is the left-to-right order for 0.2% and 0.1% of sentences.
+
+### E1 on held-out: a small length effect appears, mostly for LLaDA (FINDING, differs from development)
+With ten times the data, 50 paradigms (not 18–20) have at least 20 short and 20 long pairs.
+
+| Flip rate, long minus short | LLaDA, mix held fixed | LLaDA, mean within paradigm | Dream, mix held fixed | Dream, mean within paradigm |
+| --- | --- | --- | --- | --- |
+| PLL vs left-to-right | +2.6 [+1.4, +3.8] | +2.9 [+1.8, +4.0] | +0.6 [−0.6, +1.9] | +0.9 [−0.3, +2.0] |
+| PLL vs ELBO | +2.1 [+1.2, +2.9] | +2.3 [+1.4, +3.2] | +1.7 [+0.8, +2.7] | +2.4 [+1.5, +3.3] |
+| ELBO vs left-to-right | +1.2 [+0.2, +2.3] | +1.2 [+0.2, +2.2] | −0.6 [−1.6, +0.5] | −0.7 [−1.7, +0.3] |
+
+- Development result (20 and 18 paradigms): PLL vs left-to-right +1.4 [−2.0, +4.9] for LLaDA and 0.0 [−3.7, +3.9] for Dream, read as "length could not be separated from the phenomena". The held-out point estimates lie inside those intervals; the intervals are now three times narrower.
+- By the plan's rule for E1: PLL vs ELBO flips grow with length in both models. PLL vs left-to-right and ELBO vs left-to-right flips grow with length in LLaDA only. Long exceeds short in 39 of 50 paradigms for LLaDA (sign test p < 0.001) and 29 of 50 for Dream (p = 0.32).
+- The effect is small next to the raw gap. Raw, PLL vs left-to-right flips are 12.5% short and 19.8% long for LLaDA; with the paradigm mix fixed the gap is 2.6 points. Most of the raw gap is still the mix of paradigms.
+- HYPOTHESIS: the PLL vs ELBO increase may partly be Monte Carlo noise, which is larger on long pairs. The noise-corrected rates above do not suggest this (correction raises the rate), but the E1 table uses raw flips.
+- Accuracy with the mix fixed, long minus short: LLaDA −0.9 to −1.7 points for all four scores, each interval at or below zero; Dream −1.0 to +0.5, only PLL's interval excluding zero. **The large drop of confidence-first on long pairs seen on development data (−6.1 and −8.6 points) did not replicate** (held-out −1.3 [−2.4, −0.3] and −0.6 [−1.7, +0.5]).
+
+### By phenomenon, held-out (FINDING)
+- Same picture as development: determiner–noun agreement and anaphor agreement flip least (PLL vs left-to-right 2.8–8.7%, leaving aside the 38 and 44 long anaphor pairs), island effects, NPI licensing, quantifiers and binding most (17–29%).
+- The ranking of phenomena is more stable than development suggested. Spearman correlation of the flip rate between short and long pairs: 0.69 (LLaDA) and 0.70 (Dream), 11 phenomena; development gave 0.40 and 0.52 on 9 and 8.
+- Several development numbers from small groups moved by 5 points or more, e.g. island effects on short pairs for LLaDA (12.8 → 19.6), irregular forms on short pairs for LLaDA (19.7 → 15.6), binding on short pairs for Dream (27.0 → 21.2).
+- Largest accuracy gap from the score alone, LLaDA quantifiers on long pairs: PLL 78.1%, left-to-right 57.0% (development 75.6 and 52.5).
+- Position of the differing token, raw, PLL vs left-to-right flips for the start / middle / end third: LLaDA short 16.2 / 12.4 / 7.8, long 20.8 / 19.5 / 18.0; Dream short 16.2 / 16.3 / 10.3, long 21.6 / 19.3 / 19.2. Same shape as development. The within-paradigm control that explained this away was a one-off check on development data and was not rerun; PENDING if the paper keeps that claim.
+
+### Unequal-length pairs, held-out (FINDING, replicates)
+Accuracy when the grammatical sentence is the longer one / when the ungrammatical one is, scores compared as sums: LLaDA PLL 95.4 / 56.8, ELBO 57.0 / 90.7, left-to-right 56.8 / 87.8, confidence-first 53.9 / 86.1; Dream PLL 93.4 / 53.5, ELBO 44.9 / 91.9, left-to-right 50.2 / 91.0, confidence-first 48.2 / 86.1; Qwen 62.9 / 91.0 and 64.2 / 90.9 (gap 28.0 and 26.7 points; development 25.2 and 21.1). PLL disagrees with the other scores on 37–39% (LLaDA) and 42–45% (Dream) of these pairs. Per-token means: every score favours the longer sentence, gaps of 53–70 points including Qwen.
+
+### Official sampler bias, from the held-out tables (FINDING)
+The bias of the mask-count sampler of LLaDA's released script, predicted from the tables: mean absolute bias 1.49 nats at 8 tokens (development 1.51); it changes 129 of 23,972 judgments (0.54%; development 13 of 2,671). Applied to Dream's tables as a what-if: 141 of 22,801. The run of the official script itself was done on development sentences only.
+
+### Dream against Qwen, held-out (FINDING)
+All 60,300 pairs: Qwen 82.1%; Dream PLL 81.9, ELBO 79.7, left-to-right 77.2, confidence-first 75.1. Dream judges 15.6–20.5% of pairs differently from Qwen; per-paradigm accuracies correlate 0.91–0.95 (development 0.85–0.93). For LLaDA: 14.6–19.5% and 0.87–0.95.
+
+### The fixed rule C1–C3 (FINDING)
+| | LLaDA | Dream |
+| --- | --- | --- |
+| Paradigm-mean accuracy, equal-length pairs: PLL / ELBO / left-to-right / confidence-first | 85.77 / 82.94 / 78.71 / 78.55 | 83.47 / 80.54 / 77.57 / 75.52 |
+| PLL minus ELBO, points [95% interval] | +2.8 [+2.5, +3.1] | +2.9 [+2.6, +3.2] |
+| PLL minus left-to-right | +7.1 [+6.7, +7.4] | +5.9 [+5.6, +6.3] |
+| PLL minus confidence-first | +7.2 [+6.9, +7.6] | +8.0 [+7.6, +8.4] |
+| Groups (of 12) where PLL is the best score | 10 | 9 |
+| Groups where it is not | anaphor agreement, binding (ELBO best) | anaphor agreement, binding, quantifiers (ELBO best) |
+| Groups with the full four-score order | 4 | 7 |
+| **C1 for PLL** | **PASS** | **PASS** (at the limit of 9) |
+| C2, worst re-measurement flip rate: PLL | 0.34% | 1.11% |
+| C2: left-to-right | 0.82% | 1.90% |
+| C2: confidence-first (float32 twice) | 0.00% | 0.00% |
+| C2: ELBO at K = 512 / K = 128, long pairs | 6.1% / 11.7% | 6.3% / 12.0% |
+| **C2 for PLL (limit 2%)** | **PASS** | **PASS** |
+| C3, model calls per sentence (mean length 9.5 / 9.6 tokens) | PLL n, DUEL n, ELBO K = 512 | same |
+| Verdict of the script | recommend PLL | recommend PLL |
+
+- **Joint verdict by the fixed rule: PLL is recommended** for equal-length minimal pairs. Both models pass C1 and C2 with PLL and give the same order of the four scores by paradigm-mean accuracy.
+- Conditions attached, as the rule requires: (1) not for unequal-length pairs compared as sums, where PLL favours the longer sentence (56.8% and 53.5% accuracy when the ungrammatical sentence is longer); (2) PLL is not a likelihood; (3) on binding and anaphor agreement, and on quantifiers for Dream, the ELBO is more accurate than PLL.
+- What the C2 figures for PLL rest on: batching on the held-out short pairs (0.00%, see the hypothesis above about why this is so low) and BF16 against float32 on development short pairs (0.34% and 1.11%). Other PLL re-measurements on record are also below 2% (direct against table on development: 0.37% and 0.63%). There is no precision re-measurement on long pairs.
+- Dream passes C1 with exactly 9 groups, and under the stricter reading of C1 (full order in at least 9 groups) neither model would pass (4 and 7). The verdict depends on the reading fixed on 2026-12-01.
+- The Monte Carlo ELBO fails C2 at both sample counts in both models. Left-to-right for Dream is close to the limit (1.90%).
+
+### What did not replicate from development (FINDING)
+1. "Flips do not grow with sentence length once the paradigm mix is fixed." On held-out data there is a small increase: PLL vs ELBO in both models, PLL vs left-to-right in LLaDA only (+2.6 points). The raw 6–7 point gap is still mostly paradigm mix.
+2. The drop of confidence-first accuracy on long pairs with the mix fixed (−6.1 / −8.6 points) is −1.3 / −0.6 on held-out data.
+3. The short-against-long rank correlation of phenomenon flip rates is 0.69 / 0.70, not 0.40 / 0.52.
+4. The size of confidence-first's precision sensitivity per length group (direct runs) moved in opposite directions for the two models.
+5. Development validation noise between the direct and the table code (0.4–1.4%) is 0.00–0.03% on held-out data, probably for a hardware reason (hypothesis above).
+
+Everything else in the Session 4 findings replicated within about 1 point for the headline numbers: the accuracy order, the size of the flips, robust flips at 0.5 nats, seed noise, order sensitivity, the length bias on unequal pairs, and Dream's closeness to Qwen.
+
+### Decisions
+- DECIDED (by the rule fixed on 2026-12-01, applied by the assistant): the paper recommends PLL for equal-length pairs, with the three conditions above.
+- PENDING (for the user): confirm the reading of C1 ("best in at least 9 of 12 groups") given that Dream passes at exactly 9.
+- PENDING: rerun the within-paradigm position check on held-out data, or state in the paper that it is a development-only result.
+- PENDING: fix the "Development subset only" line that `analyze_dev.py` prints for held-out tables.
+- PENDING: figures; check the B-status references; optional critical-token analysis from the saved tables.
