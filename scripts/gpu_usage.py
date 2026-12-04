@@ -25,6 +25,9 @@ WHAT = {
     "np-dream-test-tab": "Dream 표 (보류 집합, 8토큰 이하)", "np-llada-test-dir": "LLaDA 직접 채점 (보류 집합 60,300쌍)",
     "np-llada-test-c32": "LLaDA 자신 있는 것부터 float32 (보류 집합)", "np-llada-test-tab": "LLaDA 표 (보류 집합, 8토큰 이하)",
     "np-analyze-test": "보류 집합 분석 (GPU 없음)",
+    "np-llada-test-p32": "LLaDA PLL·왼쪽부터 float32 재측정 (보류 집합 20,100쌍)",
+    "np-dream-test-p32": "Dream PLL·왼쪽부터 float32 재측정 (보류 집합 20,100쌍)",
+    "np-position-test": "위치 효과 점검, 보류 집합 (GPU 없음)", "np-recommend-test": "권고 규칙 재분석, 보류 집합 (GPU 없음)",
 }
 STATE = {"COMPLETED": "완료", "RUNNING": "실행 중", "PENDING": "대기", "FAILED": "실패", "TIMEOUT": "시간 초과"}
 

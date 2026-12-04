@@ -112,6 +112,17 @@ def main():
         c = pd.read_csv(os.path.join(run(f"direct_{model}_dev_fp32conf__start-eos__end-eos"), "pairs.csv")).merge(b, on="pair", suffixes=("", "_t"))
         fl = (c["duel_conf_good"] > c["duel_conf_bad"]) != (c["duel_conf_good_t"] > c["duel_conf_bad_t"])
         rows.append({"score": "duel_conf", "re-measurement": f"float32 twice, other batching, development short pairs ({len(c)})", "judgments changed %": round(fl.mean() * 100, 2)})
+    # BF16 against float32 on held-out pairs of every length (300 pairs per paradigm, jobs 447070/447071)
+    p32 = os.path.join(run(f"direct_{model}_{subset}_fp32pll__start-eos__end-eos"), "pairs.csv")
+    if os.path.exists(p32):
+        bf = pd.read_csv(os.path.join(run(f"direct_{model}_{subset}__start-eos__end-eos"), "pairs.csv"))
+        c = pd.read_csv(p32).merge(bf, on="pair", suffixes=("_32", ""))
+        c = c[c.len_good == c.len_bad]
+        for grp, sel in (("short", c.len_good <= 8), ("long", c.len_good > 8)):
+            for s in ("pll", "duel_l2r"):
+                x = c[sel]
+                fl = (x[f"{s}_good_32"] > x[f"{s}_bad_32"]) != (x[f"{s}_good"] > x[f"{s}_bad"])
+                rows.append({"score": s, "re-measurement": f"BF16 against float32, {subset} {grp} pairs ({len(x)})", "judgments changed %": round(fl.mean() * 100, 2)})
     with np.errstate(divide="ignore", invalid="ignore"):
         z = np.nan_to_num(margin(eq, MC).abs().values / eq[f"{MC}_margin_se"].values, nan=0.0)
     flip_prob = 2 * phi(-z) * (1 - phi(-z))                       # two fresh draws disagree

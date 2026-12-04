@@ -1,5 +1,5 @@
 group: table_llada_test | primary setting: start-eos__end-eos | pairs: 23972 | settings: 1
-Exploratory. Development subset only: equal-length pairs of at most 8 tokens.
+Held-out pairs (not in the development subset): equal-length pairs of at most 8 tokens.
 
 ====================================================================================================
 A. Accuracy (%) and cross-score flip rate (%) by phenomenon, primary setting

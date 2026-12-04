@@ -1,0 +1,7 @@
+group,rate,pairs,paradigms,share of rel_pos variance within paradigms,raw change,raw 95% CI,within-paradigm change,within 95% CI
+short,flip pll|l2r,2670,56,0.073,-15.0,"[-25.9, -2.6]",2.8,"[-9.0, +18.6]"
+short,acc pll,2670,56,0.073,11.0,"[-5.6, +30.5]",-17.8,"[-31.6, -5.8]"
+short,acc l2r,2670,56,0.073,25.0,"[+2.8, +47.4]",-5.8,"[-26.6, +10.3]"
+long,flip pll|l2r,3195,66,0.079,-8.0,"[-21.5, +4.6]",5.2,"[-10.7, +22.6]"
+long,acc pll,3195,66,0.079,2.4,"[-14.3, +22.3]",-8.7,"[-32.7, +15.0]"
+long,acc l2r,3195,66,0.079,13.3,"[-8.5, +38.8]",-10.3,"[-33.1, +14.3]"

@@ -70,7 +70,8 @@ def main():
     run_dir, df, _ = runs[primary]
     f = open(os.path.join(out_dir, "report.txt"), "w")
     emit(f, f"group: {group} | primary setting: {primary} | pairs: {len(df)} | settings: {len(runs)}")
-    emit(f, "Exploratory. Development subset only: equal-length pairs of at most 8 tokens.")
+    emit(f, ("Held-out pairs (not in the development subset)" if "_test" in group else "Exploratory. Development subset only")
+            + ": equal-length pairs of at most 8 tokens.")
 
     # ------------------------------------------------------------------ A. by phenomenon
     section(f, "A. Accuracy (%) and cross-score flip rate (%) by phenomenon, primary setting")
