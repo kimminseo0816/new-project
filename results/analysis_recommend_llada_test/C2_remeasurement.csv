@@ -1,0 +1,11 @@
+score,re-measurement,judgments changed %
+pll,"other batching, BF16, short pairs of this subset (23972)",0.0
+duel_l2r,"other batching, BF16, short pairs of this subset (23972)",0.01
+pll,"BF16 against float32, development short pairs (2671)",0.34
+duel_l2r,"BF16 against float32, development short pairs (2671)",0.82
+elbo_exact,"BF16 against float32, development short pairs (2671)",0.26
+duel_conf,"float32 twice, other batching, development short pairs (2671)",0.0
+elbo_mc512,"another seed at K = 512 (estimated), short pairs",2.35
+elbo_mc512,"another seed at K = 512 (estimated), long pairs",6.11
+elbo_mc128,"another seed at K = 128 (measured, 4 chunks), short pairs",4.73
+elbo_mc128,"another seed at K = 128 (measured, 4 chunks), long pairs",11.65

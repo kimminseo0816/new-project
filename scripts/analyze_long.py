@@ -99,13 +99,14 @@ def main():
     scores = ["pll", mc, "duel_l2r", "duel_conf"]
     pairs_of_scores = [("pll", mc), ("pll", "duel_l2r"), (mc, "duel_l2r"), ("duel_l2r", "duel_conf"), ("pll", "duel_conf")]
 
-    out_dir = os.path.join(RESULTS_DIR, f"analysis_long_{model}")
+    held_out = "_test" in direct
+    out_dir = os.path.join(RESULTS_DIR, f"analysis_long_{model}" + ("_test" if held_out else ""))
     os.makedirs(out_dir, exist_ok=True)
     pd.set_option("display.width", 250)
     pd.set_option("display.max_rows", 200)
     f = open(os.path.join(out_dir, "report.txt"), "w")
     emit(f, f"model: {model} | direct run: {direct} | pairs: {len(df)} | confidence-first in float32: {have32}")
-    emit(f, "Exploratory. Development subset only. No exact ELBO here: " + mc + " (mean of all Monte Carlo samples) stands in for it.")
+    emit(f, ("Held-out pairs (the 60,300 not in the development subset). " if held_out else "Exploratory. Development subset only. ") + "No exact ELBO here: " + mc + " (mean of all Monte Carlo samples) stands in for it.")
 
     # ------------------------------------------------------------------ V. validation against the table
     section(f, "V. Validation on short pairs: the direct code against the conditional table (same pairs, same setting)")
@@ -237,7 +238,7 @@ def main():
 
     # ------------------------------------------------------------------ G. against Qwen, by paradigm
     if ref:
-        section(f, "G. Per-paradigm accuracy against Qwen2.5-7B (left to right), all development pairs. Descriptive only.")
+        section(f, "G. Per-paradigm accuracy against Qwen2.5-7B (left to right), all pairs of this run. Descriptive only.")
         g = df.groupby("UID").apply(lambda x: pd.Series({"qwen": correct(x, "qwen").mean() * 100, **{s: correct(x, s).mean() * 100 for s in scores}})).round(1)
         g.to_csv(os.path.join(out_dir, "G_by_paradigm_vs_qwen.csv"))
         rows = [{"score": s, "mean accuracy": round(g[s].mean(), 1), "mean minus qwen": round((g[s] - g.qwen).mean(), 1),

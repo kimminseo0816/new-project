@@ -1,0 +1,4 @@
+n_diff,pairs,flip_pll|elbo_exact,flip_pll|duel_l2r,flip_elbo_exact|duel_l2r,flip_duel_l2r|duel_conf,acc_pll,acc_duel_l2r
+1,19224,5.2,9.7,8.2,10.2,92.7,87.6
+2,1232,15.9,27.6,21.8,20.9,79.3,68.3
+3+,3516,14.8,22.8,14.3,17.4,80.0,63.1

@@ -1,0 +1,4 @@
+comparison,mean over paradigms: diff,mean over paradigms: 95% CI,all pairs: diff,all pairs: 95% CI
+pll minus elbo_mc512,2.83,"[+2.5, +3.1]",2.75,"[+2.5, +3.0]"
+pll minus duel_l2r,7.06,"[+6.7, +7.4]",6.99,"[+6.7, +7.3]"
+pll minus duel_conf,7.22,"[+6.9, +7.6]",7.19,"[+6.8, +7.5]"

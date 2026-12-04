@@ -1,0 +1,5 @@
+,pairs,flip_pll|duel_l2r,acc_pll,acc_elbo_mc512,acc_duel_l2r,acc_duel_conf
+start third,12150,21.6,80.4,75.8,71.9,69.2
+middle third,12118,19.3,81.6,79.2,76.9,73.4
+end third,5121,19.2,79.5,83.1,80.3,78.6
+ALL,29389,20.2,80.7,78.5,75.4,72.6

@@ -1,6 +1,6 @@
 """E1-E3 of test_plan_2026-12-01.md. No GPU, no model: reads saved development-subset runs.
 
-Usage:  python scripts/analyze_plan1201.py <llada|dream>
+Usage:  python scripts/analyze_plan1201.py <llada|dream> [dev|test]
 
   E1  Is the larger flip rate on long sentences a length effect, or a different mix of paradigms?
   E2  How much of the flip rate against the Monte Carlo ELBO is sampling noise?
@@ -55,14 +55,18 @@ def sign_test(k, n):
     return min(1.0, 2 * tail)
 
 
-def load(model):
-    d = pd.read_csv(os.path.join(run(f"direct_{model}_dev__start-eos__end-eos"), "pairs.csv"))
-    c = pd.read_csv(os.path.join(run(f"direct_{model}_dev_fp32conf__start-eos__end-eos"), "pairs.csv"))
+def table_run(model, subset):
+    return f"startopts_{model}_dev__start-eos__end-eos" if subset == "dev" else f"table_{model}_{subset}__start-eos__end-eos"
+
+
+def load(model, subset="dev"):
+    d = pd.read_csv(os.path.join(run(f"direct_{model}_{subset}__start-eos__end-eos"), "pairs.csv"))
+    c = pd.read_csv(os.path.join(run(f"direct_{model}_{subset}_fp32conf__start-eos__end-eos"), "pairs.csv"))
     d = d.drop(columns=["duel_conf_good", "duel_conf_bad"]).merge(c[["pair", "duel_conf_good", "duel_conf_bad"]], on="pair")
     q = pd.read_csv(os.path.join(run("ar_qwen"), "pairs.csv"))
     q = q.rename(columns={"ar_good": "qwen_good", "ar_bad": "qwen_bad", "len_good": "qlen_good", "len_bad": "qlen_bad"})
     d = d.merge(q[["pair", "qwen_good", "qwen_bad", "qlen_good", "qlen_bad"]], on="pair", how="left")
-    t = os.path.join(run(f"startopts_{model}_dev__start-eos__end-eos"), "pairs.csv")
+    t = os.path.join(run(table_run(model, subset)), "pairs.csv")
     if os.path.exists(t):
         t = pd.read_csv(t)
         d = d.merge(t[["pair", "elbo_exact_good", "elbo_exact_bad"]], on="pair", how="left")
@@ -71,11 +75,11 @@ def load(model):
     return d
 
 
-def load_mc(model):
+def load_mc(model, subset="dev"):
     """{pair: samples (512,)} for the good and the bad sentence."""
     out = {"good": {}, "bad": {}}
     for w in out:
-        for f in glob.glob(os.path.join(run(f"direct_{model}_dev__start-eos__end-eos"), f"tokens_{w}_n*.npz")):
+        for f in glob.glob(os.path.join(run(f"direct_{model}_{subset}__start-eos__end-eos"), f"tokens_{w}_n*.npz")):
             z = np.load(f)
             out[w].update(zip(z["pair"].tolist(), z["mc_samples"]))
     return out
@@ -121,8 +125,10 @@ def e1(f, d, out_dir, rng):
         yy = eq["_y"] * 100 - (eq["_y"] * 100).groupby(eq.UID).transform("mean")
         xv, yv = x.values, yy.values
         slope = (xv * yv).sum() / (xv ** 2).sum()
-        idx = rng.integers(0, len(xv), size=(400, len(xv)))
-        bslope = (xv[idx] * yv[idx]).sum(1) / (xv[idx] ** 2).sum(1)
+        bslope = np.empty(400)
+        for b in range(400):                       # one resample at a time: the held-out set is large
+            idx = rng.integers(0, len(xv), size=len(xv))
+            bslope[b] = (xv[idx] * yv[idx]).sum() / (xv[idx] ** 2).sum()
         rows.append({"outcome (%)": name,
                      "all short": round(y[eq.group.values == "short"].mean() * 100, 1), "all long": round(y[eq.group.values == "long"].mean() * 100, 1),
                      "shared short": round((w * rate["short"]).sum(), 1), "shared long, short's mix": round((w * rate["long"]).sum(), 1),
@@ -169,12 +175,12 @@ def e2(f, d, mc, out_dir):
     t.to_csv(os.path.join(out_dir, "E2_noise_corrected_flips.csv"))
 
     # raw flip rate as a function of the number of samples
-    G = np.stack([mc["good"][p] for p in d["pair"]]).astype(np.float64)
-    B = np.stack([mc["bad"][p] for p in d["pair"]]).astype(np.float64)
+    G = np.stack([mc["good"][p] for p in d["pair"]])
+    B = np.stack([mc["bad"][p] for p in d["pair"]])
     rows = []
     for K in (32, 64, 128, 256, 512):
         c = 512 // K
-        est = G.reshape(len(d), c, K).mean(2) > B.reshape(len(d), c, K).mean(2)       # (pairs, chunks)
+        est = G.reshape(len(d), c, K).mean(2, dtype=np.float64) > B.reshape(len(d), c, K).mean(2, dtype=np.float64)       # (pairs, chunks)
         for grp in ("short", "long", "unequal"):
             sel = (d.group == grp).values
             row = {"K": K, "group": grp, "ELBO accuracy %": round(est[sel].mean() * 100, 1)}
@@ -223,18 +229,19 @@ def e3(f, d, out_dir, rng):
 
 def main():
     model = sys.argv[1]
+    subset = sys.argv[2] if len(sys.argv) > 2 else "dev"
     rng = np.random.default_rng(0)
-    d = load(model)
-    out_dir = os.path.join(RESULTS_DIR, f"analysis_plan1201_{model}")
+    d = load(model, subset)
+    out_dir = os.path.join(RESULTS_DIR, f"analysis_plan1201_{model}" + ("" if subset == "dev" else f"_{subset}"))
     os.makedirs(out_dir, exist_ok=True)
     pd.set_option("display.width", 320)
     pd.set_option("display.max_rows", 200)
     pd.set_option("display.max_columns", 50)
     with open(os.path.join(out_dir, "report.txt"), "w") as f:
-        emit(f, f"model: {model} | development subset, start and end <|endoftext|> | pairs: {len(d)} | confidence-first in float32"
+        emit(f, f"model: {model} | subset: {subset}, start and end <|endoftext|> | pairs: {len(d)} | confidence-first in float32"
                 f"\nbootstrap: {BOOT} resamples of pairs, 95% intervals")
         e1(f, d, out_dir, rng)
-        e2(f, d, load_mc(model), out_dir)
+        e2(f, d, load_mc(model, subset), out_dir)
         e3(f, d, out_dir, rng)
     print(f"\nsaved: {out_dir}")
 

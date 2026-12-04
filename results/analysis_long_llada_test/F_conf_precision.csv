@@ -1,0 +1,5 @@
+,pairs,judgments changed (%),with both |margins| > 0.5 (%),acc bf16,acc fp32
+"equal, <= 8 tokens",23972.0,4.38,2.32,84.0,83.9
+"equal, > 8 tokens",28790.0,5.06,2.52,74.1,74.0
+unequal length,7538.0,8.98,5.41,73.7,73.2
+ALL,60300.0,5.28,2.8,78.0,77.8

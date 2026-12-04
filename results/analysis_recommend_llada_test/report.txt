@@ -1,0 +1,83 @@
+model: llada | subset: test | all pairs: 60300 | equal-length pairs: 52762 (short 23972, long 28790) | confidence-first in float32
+
+======================================================================================================================
+C1. Accuracy on equal-length pairs
+======================================================================================================================
+            all pairs (%)  mean over paradigms (%)  short (%)  long (%)
+pll                 85.70                    85.77      90.16     81.98
+elbo_mc512          82.94                    82.94      87.32     79.30
+duel_l2r            78.71                    78.71      82.99     75.14
+duel_conf           78.51                    78.55      83.91     74.02
+mean over paradigms: the 67 of 67 paradigms with at least 50 equal-length pairs, each weighted equally.
+(The cut-off of 50 was set when this script was written, after the development runs and before the held-out results were analysed.)
+
+Best score by paradigm-mean accuracy: pll. Differences in points, paired bootstrap within paradigms (2000 resamples):
+                      mean over paradigms: diff mean over paradigms: 95% CI  all pairs: diff all pairs: 95% CI
+comparison                                                                                                    
+pll minus elbo_mc512                       2.83                [+2.5, +3.1]             2.75      [+2.5, +3.0]
+pll minus duel_l2r                         7.06                [+6.7, +7.4]             6.99      [+6.7, +7.3]
+pll minus duel_conf                        7.22                [+6.9, +7.6]             7.19      [+6.8, +7.5]
+
+By phenomenon group (accuracy %, all equal-length pairs of the group):
+                           pairs   pll  elbo_mc512  duel_l2r  duel_conf        best  same full order
+anaphor_agreement           1800  97.7        99.6      98.4       98.4  elbo_mc512            False
+argument_structure          4533  85.6        82.2      80.3       79.8         pll             True
+binding                     5757  78.2        82.1      77.2       77.2  elbo_mc512            False
+control_raising             3412  84.1        80.4      80.6       78.2         pll            False
+determiner_noun_agreement   6558  98.1        96.9      94.1       92.9         pll             True
+ellipsis                    1478  92.6        84.1      82.1       73.7         pll             True
+filler_gap_dependency       6300  80.7        75.0      76.7       70.9         pll            False
+irregular_forms             1738  98.0        97.6      83.8       93.3         pll            False
+island_effects              6862  82.9        76.5      70.1       73.0         pll            False
+npi_licensing               5929  81.4        75.9      71.6       72.2         pll            False
+quantifiers                 3600  74.6        73.3      56.3       64.4         pll            False
+subject_verb_agreement      4795  92.1        91.2      86.8       84.3         pll             True
+
+groups where pll is the best score: 10 of 12 | groups with the full overall order (pll > elbo_mc512 > duel_l2r > duel_conf): 4
+C1 for pll: interval excludes zero against every other score: True; best in at least 9 groups: True  ->  PASS
+
+======================================================================================================================
+C2. Re-measurement: how often does the same score change a judgment when measured again? (limit 2%)
+======================================================================================================================
+                                                                          judgments changed %
+score      re-measurement                                                                    
+pll        other batching, BF16, short pairs of this subset (23972)                      0.00
+duel_l2r   other batching, BF16, short pairs of this subset (23972)                      0.01
+pll        BF16 against float32, development short pairs (2671)                          0.34
+duel_l2r   BF16 against float32, development short pairs (2671)                          0.82
+elbo_exact BF16 against float32, development short pairs (2671)                          0.26
+duel_conf  float32 twice, other batching, development short pairs (2671)                 0.00
+elbo_mc512 another seed at K = 512 (estimated), short pairs                              2.35
+           another seed at K = 512 (estimated), long pairs                               6.11
+elbo_mc128 another seed at K = 128 (measured, 4 chunks), short pairs                     4.73
+           another seed at K = 128 (measured, 4 chunks), long pairs                     11.65
+
+worst case per score: duel_conf 0.00%, duel_l2r 0.82%, elbo_exact 0.26%, elbo_mc128 11.65%, elbo_mc512 6.11%, pll 0.34%
+C2: pll PASS, elbo_mc512 FAIL, duel_l2r PASS, duel_conf PASS
+
+======================================================================================================================
+C3. Cost: model calls per sentence
+======================================================================================================================
+mean sentence length 9.5 tokens (equal-length pairs). PLL: n = 9.5 calls. Left-to-right: n. Confidence-first: n, sequential, float32.
+Monte Carlo ELBO: K calls (512 here; 128 in the released LLaDA script). Exact ELBO: 2^n, sentences of at most 8 tokens only.
+
+======================================================================================================================
+Flips between two scores (%), by margin threshold in nats (both margins above it; with the Monte Carlo ELBO, also above 2 SE)
+======================================================================================================================
+                             pairs     0   0.5   1.0  2.0
+scores                group                              
+pll | duel_l2r        short  23972  12.5   8.5   5.6  2.5
+                      long   28790  19.8  13.8   9.1  3.7
+pll | elbo_mc512      short  23972   7.3   3.1   1.9  0.6
+                      long   28790  14.4   5.1   3.3  1.0
+elbo_mc512 | duel_l2r short  23972  10.0   4.2   2.1  0.5
+                      long   28790  16.2   5.4   3.0  0.9
+pll | duel_conf       short  23972  11.8   7.8   5.3  2.2
+                      long   28790  21.4  15.6  11.1  5.2
+duel_l2r | duel_conf  short  23972  12.6   7.5   4.4  1.4
+                      long   28790  21.2  13.9   8.9  3.3
+
+======================================================================================================================
+Verdict by the fixed rule
+======================================================================================================================
+llada: recommend pll. The two models must agree for a recommendation.
