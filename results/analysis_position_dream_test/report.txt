@@ -1,0 +1,31 @@
+model: dream | subset: test | equal-length pairs with a differing token: 52190
+Change from rel_pos 0 to 1 in points, raw and within paradigm, 95% bootstrap interval over paradigms.
+
+group         rate  pairs  paradigms  share of rel_pos variance within paradigms  raw change     raw 95% CI  within-paradigm change  within 95% CI
+short flip pll|l2r  22801         57                                       0.074        -9.0  [-17.7, +0.0]                     7.0 [-12.4, +26.2]
+short      acc pll  22801         57                                       0.074        10.2  [-7.7, +31.6]                   -10.4  [-24.9, +5.0]
+short      acc l2r  22801         57                                       0.074        17.0  [+0.2, +35.0]                   -11.0 [-33.7, +14.2]
+ long flip pll|l2r  29389         67                                       0.082        -6.9  [-17.8, +3.4]                   -10.5  [-19.6, -1.5]
+ long      acc pll  29389         67                                       0.082         2.1 [-13.6, +19.9]                     3.1  [-7.6, +13.7]
+ long      acc l2r  29389         67                                       0.082        17.1  [-1.2, +35.5]                    11.2  [-1.4, +24.4]
+
+By third of the sentence (%), raw and within paradigm:
+group         rate  third  pairs  raw  within
+short flip pll|l2r  start   8274 16.2    14.3
+short flip pll|l2r middle   8297 16.3    15.2
+short flip pll|l2r    end   6230 10.3    14.3
+short      acc pll  start   8274 86.8    87.9
+short      acc pll middle   8297 84.3    87.0
+short      acc pll    end   6230 92.6    87.5
+short      acc l2r  start   8274 77.9    81.6
+short      acc l2r middle   8297 78.0    79.6
+short      acc l2r    end   6230 88.6    81.5
+ long flip pll|l2r  start  12150 21.6    20.7
+ long flip pll|l2r middle  12118 19.3    19.9
+ long flip pll|l2r    end   5121 19.2    19.9
+ long      acc pll  start  12150 80.4    80.3
+ long      acc pll middle  12118 81.6    81.3
+ long      acc pll    end   5121 79.5    80.3
+ long      acc l2r  start  12150 71.9    74.9
+ long      acc l2r middle  12118 76.9    75.8
+ long      acc l2r    end   5121 80.3    75.5

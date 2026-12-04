@@ -807,3 +807,48 @@ Everything else in the Session 4 findings replicated within about 1 point for th
 - PENDING: rerun the within-paradigm position check on held-out data, or state in the paper that it is a development-only result.
 - PENDING: fix the "Development subset only" line that `analyze_dev.py` prints for held-out tables.
 - PENDING: figures; check the B-status references; optional critical-token analysis from the saved tables.
+
+## 2026-12-04 · Session 6: PLL precision on long pairs, position check on held-out data
+
+The user asked to finish what was still open and push everything. Two items from Session 5 were run: the precision re-measurement of PLL on long pairs (the missing C2 evidence) and the within-paradigm position check on held-out data. Neither changes the recommendation.
+
+### Precision of PLL and left-to-right on held-out pairs of every length (FINDING)
+Jobs 447070 (LLaDA) and 447071 (Dream): `score_direct.py --subset test --per-paradigm 300 --dtype fp32 --scores pll,l2r` (20,100 held-out pairs, seed 0), compared with the BF16 held-out run on the same pairs. A100, 2.46 and 2.37 GPU-hours. The size (300 pairs per paradigm, not all 900) was chosen before the run to keep cost down; about 9,600 long pairs per model are enough to measure a rate near 1%.
+
+| Judgments changed, BF16 against float32 (equal-length pairs) | LLaDA short | LLaDA long | Dream short | Dream long |
+| --- | --- | --- | --- | --- |
+| Pairs | 7,965 | 9,587 | 7,566 | 9,827 |
+| PLL | 0.31% | 0.74% | 1.18% | 1.67% |
+| Left-to-right | 0.65% | 0.99% | 1.32% | 1.52% |
+| PLL, changed and both margins above 0.5 nats | 1 | 0 | 8 | 21 |
+| Left-to-right, same | 3 | 0 | 2 | 6 |
+
+- Short-pair rates agree with development (PLL 0.34% and 1.11%; left-to-right 0.82% and 1.90%).
+- Long pairs are somewhat more sensitive, Dream more than LLaDA, as on short pairs. The worst case for PLL is 1.67% (Dream, long), under the 2% limit of C2.
+- Accuracy moves by at most 0.2 points between the two precisions. Median absolute change of a margin: 0.07–0.12 nats (LLaDA), 0.12–0.24 (Dream).
+- `analyze_recommend.py` now adds these rows to C2. C2 for PLL: PASS in both models (worst case 0.74% and 1.67%). Left-to-right also passes (0.99% and 1.90%; the 1.90% is development short pairs). Verdict unchanged: recommend PLL.
+
+### Position check on held-out data (FINDING)
+`scripts/analyze_position.py` (new) repeats the 2026-12-01 check with intervals: ordinary least-squares change in a rate from the first to the last token position of the first differing token, raw and with paradigm means removed, 95% bootstrap intervals that resample paradigms (2,000). On development data it reproduces the earlier point estimates exactly (LLaDA short −15.0 raw, +2.8 within; long −8.0, +5.2); the development intervals are 20–30 points wide.
+
+| PLL vs left-to-right flips, change from start to end (points) | raw | within paradigm |
+| --- | --- | --- |
+| LLaDA short | −14.8 [−28.5, −1.9] | +2.3 [−9.6, +12.3] |
+| LLaDA long | −7.8 [−19.5, +3.7] | −9.3 [−18.8, −1.2] |
+| Dream short | −9.0 [−17.7, 0.0] | +7.0 [−12.4, +26.2] |
+| Dream long | −6.9 [−17.8, +3.4] | −10.5 [−19.6, −1.5] |
+
+- Short pairs, where the raw effect is large: within paradigms it is gone in both models. Same conclusion as development, now on ten times the data.
+- Long pairs: within paradigms there is a slope in the direction of the hypothesis (more flips when the differing token is early) in both models, intervals just below zero. Caveats: only 8% of the variance of the position lies within paradigms, so the slope extrapolates from small within-paradigm differences to the full sentence span; by thirds, with paradigm means removed, flip rates differ by less than 1 point (LLaDA 20.0 / 19.8 / 19.5, Dream 20.7 / 19.9 / 19.9). Left-to-right accuracy shows no within-paradigm slope whose interval excludes zero (+9.9 [−3.0, +24.6], +11.2 [−1.4, +24.4]).
+- Twelve within-paradigm slopes were estimated (3 rates × 2 length groups × 2 models); three intervals exclude zero (the two long-pair flip slopes and LLaDA's short-pair PLL accuracy, −12.0 [−18.3, −6.2]), so some of this could be chance. Full tables: `results/analysis_position_<model>_test/`.
+- Reading for the paper: the raw position effect is a paradigm effect. There is at most weak evidence for a position effect on long pairs, and it is not visible in left-to-right accuracy. The mechanism ("left-to-right has not seen the right context") stays untested; the critical-token analysis from the tables remains the way to test it.
+
+### Other changes
+- `analyze_dev.py` labels held-out tables correctly; the two held-out table reports were corrected (Session 5 PENDING, done).
+- GPU: 4.8 A100 GPU-hours this session; project total 61.7 (`gpu_usage.md`).
+- `1204_종합정리.md` and `paper_draft.md` updated with both findings.
+
+### Decisions
+- PENDING (for the user, unchanged): the reading of C1 (Dream passes with exactly 9 groups).
+- DONE: precision re-measurement on long pairs; within-paradigm position check on held-out data; report header fix.
+- PENDING: figures; check the B-status references; optional critical-token analysis.

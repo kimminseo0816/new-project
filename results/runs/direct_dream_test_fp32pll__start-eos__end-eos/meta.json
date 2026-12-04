@@ -1,0 +1,45 @@
+{
+  "run": "direct_dream_test_fp32pll__start-eos__end-eos",
+  "method": "direct",
+  "model": "dream",
+  "repo": "Dream-org/Dream-v0-Base-7B",
+  "dtype": "fp32",
+  "batch_size": 512,
+  "seed": 0,
+  "args": {
+    "model": "dream",
+    "scores": "pll,l2r",
+    "subset": "test",
+    "per_paradigm": 300,
+    "start": "eos",
+    "end": "eos",
+    "mc_k": 512,
+    "dtype": "fp32",
+    "batch_size": 512,
+    "seed": 0,
+    "run_name": "direct_dream_test_fp32pll",
+    "method": "direct"
+  },
+  "git": {
+    "commit": "f561c6ceb1e1427cfb356c88b87597fd9bcfd3f1",
+    "uncommitted_changes": false
+  },
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.2",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "started": "2026-12-04 11:45:09 UTC",
+  "prefix_ids": [
+    151643
+  ],
+  "suffix_ids": [
+    151643
+  ],
+  "prefix_text": "<|endoftext|>",
+  "suffix_text": "<|endoftext|>",
+  "mask_token_id": 151666,
+  "pairs": 20100,
+  "scores": [
+    "pll",
+    "l2r"
+  ]
+}

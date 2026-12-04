@@ -5,6 +5,10 @@ pll,"BF16 against float32, development short pairs (2532)",1.11
 duel_l2r,"BF16 against float32, development short pairs (2532)",1.9
 elbo_exact,"BF16 against float32, development short pairs (2532)",0.91
 duel_conf,"float32 twice, other batching, development short pairs (2532)",0.0
+pll,"BF16 against float32, test short pairs (7566)",1.18
+duel_l2r,"BF16 against float32, test short pairs (7566)",1.32
+pll,"BF16 against float32, test long pairs (9827)",1.67
+duel_l2r,"BF16 against float32, test long pairs (9827)",1.52
 elbo_mc512,"another seed at K = 512 (estimated), short pairs",2.87
 elbo_mc512,"another seed at K = 512 (estimated), long pairs",6.29
 elbo_mc128,"another seed at K = 128 (measured, 4 chunks), short pairs",5.7

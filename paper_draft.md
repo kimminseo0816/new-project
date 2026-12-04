@@ -2,7 +2,7 @@
 
 Paper draft · NLP Basics term project · 2026-12-04
 
-**Status of every number in this draft.** The held-out run is done (60,300 BLiMP pairs, both models; analysed 2026-12-04). Numbers are held-out numbers unless marked *(development)*. Three things were measured only on the development subset (6,700 pairs) and are marked so: the comparison of context settings (§5.4), BF16 against float32 for PLL, the exact ELBO and left-to-right (§5.6), and the run of LLaDA's official likelihood script (§5.3). The within-paradigm control for position (§5.5) is also development-only. Where held-out and development disagree, both are given. Sources: `results/analysis_*_test/report.txt` (held-out) and `results/analysis_*/report.txt` (development); the record of every decision is `decision_log.md`.
+**Status of every number in this draft.** The held-out run is done (60,300 BLiMP pairs, both models; analysed 2026-12-04). Numbers are held-out numbers unless marked *(development)*. Three things were measured only on the development subset (6,700 pairs) and are marked so: the comparison of context settings (§5.4), BF16 against float32 for the exact ELBO (§5.6), and the run of LLaDA's official likelihood script (§5.3). BF16 against float32 for PLL and left-to-right was measured on 20,100 held-out pairs of every length (§5.6), and the within-paradigm control for position on all held-out pairs (§5.5). Where held-out and development disagree, both are given. Sources: `results/analysis_*_test/report.txt` (held-out) and `results/analysis_*/report.txt` (development); the record of every decision is `decision_log.md`.
 
 ## Abstract
 
@@ -22,7 +22,7 @@ The question of this paper is practical. If a researcher wants to say that a dif
 2. A measurement of how often the scores disagree on a pair, separated from seed noise and numerical noise, on two models.
 3. Exact order sensitivity on short sentences: the full table of masked conditionals gives the likelihood under every unmasking order and a noise-free ELBO to test the estimates against.
 4. Two further sources of variation that a user of these scores has to control: the context tokens around the sentence, and the sampler and sample count of the Monte Carlo ELBO (including a bias in the mask-count sampler of LLaDA's released likelihood script).
-5. A control for the mix of paradigms: most of the apparent effect of sentence length, and on development data all of the apparent effect of the position of the differing token, comes from which paradigms are long or early.
+5. A control for the mix of paradigms: most of the apparent effect of sentence length, and on short pairs all of the apparent effect of the position of the differing token, comes from which paradigms are long or early.
 6. A recommendation on which score to use, by a rule fixed before the held-out run: PLL, for equal-length pairs.
 
 ## 2. Background and related work
@@ -48,7 +48,7 @@ The question of this paper is practical. If a researcher wants to say that a dif
 | H3 | Disagreement concentrates in particular phenomena. | Supported. The ranking of phenomena agrees between short and long pairs (rank correlation 0.69 and 0.70; development had 0.40 and 0.52). |
 | H4 | Judgments depend on the unmasking order. | Supported on sentences of at most 8 tokens. Not measured beyond that. |
 | H5 | The Monte Carlo ELBO at common sample counts is noisy enough to change judgments. | Supported; worse on long pairs. |
-| H6 | Disagreement is larger when the differing token is early (left-to-right scoring has not yet seen the right context). | Not supported on development data: the raw effect disappears within paradigms. The raw effect is the same on held-out data; the within-paradigm check was not repeated there. |
+| H6 | Disagreement is larger when the differing token is early (left-to-right scoring has not yet seen the right context). | Not supported on short pairs, where the raw effect is large: it disappears within paradigms (held-out and development). On long pairs a weak within-paradigm trend in this direction remains (intervals just excluding zero), not visible in left-to-right accuracy. |
 | H7 | Disagreement grows with sentence length. | Partly supported. With the paradigm mix fixed, a small increase remains: PLL vs ELBO in both models, PLL vs left-to-right in LLaDA only. Development data could not detect it. |
 | H8 (not planned) | The tokens placed around the sentence change judgments. | Supported, both models (development only). |
 
@@ -107,7 +107,7 @@ Pairs judged in opposite ways by two scores (%); in brackets, robust at 0.5 nats
 
 (The interim draft's brackets for the two ELBO rows did not apply the standard-error condition; without it the held-out values are 3.9 / 8.4 / 4.4 / 8.9 and 5.0 / 8.8 / 6.1 / 8.1.)
 
-The score that is not a likelihood is the most accurate, and the two exact likelihoods are the least. PLL vs left-to-right involves no sampling, so these flips are not seed noise; numerical noise for these scores is 0.3–1.9% (§5.6, development).
+The score that is not a likelihood is the most accurate, and the two exact likelihoods are the least. PLL vs left-to-right involves no sampling, so these flips are not seed noise; numerical noise for these scores is 0.3–1.9% (§5.6).
 
 PLL vs left-to-right flips (%) by margin threshold in nats (both margins above it).
 
@@ -178,7 +178,16 @@ PLL vs left-to-right flips (%) by phenomenon, equal-length pairs.
 
 **Sentence length.** Flips are more frequent on long pairs (20% against 12–15%), but long and short pairs come from different paradigms. Within the 50 paradigms that have at least 20 pairs of each kind, with the paradigm mix held fixed, the difference in PLL vs left-to-right flips is +2.6 points for LLaDA (95% interval +1.4 to +3.8) and +0.6 for Dream (−0.6 to +1.9). For PLL vs ELBO it is +2.1 (+1.2 to +2.9) and +1.7 (+0.8 to +2.7). So most of the raw gap is the mix of paradigms, and a small length effect remains, clear in LLaDA. The development subset (18–20 paradigms) gave +1.4 (−2.0 to +4.9) and 0.0 (−3.7 to +3.9) and could not detect it.
 
-**Position.** On short pairs, flips are more frequent when the differing token is early (LLaDA: 16.2% in the first third, 7.8% in the last; Dream: 16.2% and 10.3%); on long pairs the difference is small (20.8% and 18.0%; 21.6% and 19.2%). But position is almost a property of the paradigm. On development data 7–8% of its variance was within paradigms, and with paradigm means removed the change in flip rate from sentence start to end went from −15.0 to +2.8 points (LLaDA) and from −11.6 to −0.1 (Dream). That check was not repeated on held-out data. BLiMP cannot separate position from phenomenon, so the explanation "left-to-right scoring has not yet seen the right context" remains untested.
+**Position.** On short pairs, flips are more frequent when the differing token is early (LLaDA: 16.2% in the first third, 7.8% in the last; Dream: 16.2% and 10.3%); on long pairs the difference is small (20.8% and 18.0%; 21.6% and 19.2%). But position is almost a property of the paradigm: only 7–8% of its variance lies within paradigms. We estimate the change in flip rate from the first to the last position by least squares, raw and with paradigm means removed, with 95% intervals from a bootstrap over paradigms.
+
+| PLL vs left-to-right flips, change from start to end (points) | Raw | Within paradigm |
+| --- | --- | --- |
+| LLaDA short | −14.8 [−28.5, −1.9] | +2.3 [−9.6, +12.3] |
+| LLaDA long | −7.8 [−19.5, +3.7] | −9.3 [−18.8, −1.2] |
+| Dream short | −9.0 [−17.7, 0.0] | +7.0 [−12.4, +26.2] |
+| Dream long | −6.9 [−17.8, +3.4] | −10.5 [−19.6, −1.5] |
+
+On short pairs, where the raw effect is large, it vanishes within paradigms (development data gave the same: −15.0 → +2.8 for LLaDA, −11.6 → −0.1 for Dream). On long pairs a within-paradigm slope in the expected direction remains in both models, but it rests on small within-paradigm differences in position: by thirds of the sentence, with paradigm means removed, flip rates differ by less than one point, and left-to-right accuracy shows no slope whose interval excludes zero. BLiMP largely ties position to phenomenon, so the explanation "left-to-right scoring has not yet seen the right context" remains untested; at most there is weak evidence for it on long pairs.
 
 ### 5.6 Precision
 
@@ -194,6 +203,17 @@ Judgments that change between BF16 and float32, short pairs, primary setting *(d
 Confidence-first follows an order chosen by comparing confidences, so rounding can send it down a different path; most of its changed judgments are not near-ties (77 of 106, 121 of 210 above 0.5 nats). It needs float32. For the other scores, changes above 0.5 nats are 0–1 pairs for LLaDA and 0–7 for Dream.
 
 On held-out data confidence-first was scored in both precisions directly: judgments change on 4.4% of short and 5.1% of long pairs for LLaDA, and on 8.1% and 8.0% for Dream.
+
+PLL and left-to-right were re-scored in float32 on 20,100 held-out pairs (300 per paradigm), which covers long pairs:
+
+| Judgments changed, BF16 against float32 | LLaDA short | LLaDA long | Dream short | Dream long |
+| --- | --- | --- | --- | --- |
+| Pairs | 7,965 | 9,587 | 7,566 | 9,827 |
+| PLL | 0.31% | 0.74% | 1.18% | 1.67% |
+| Left-to-right | 0.65% | 0.99% | 1.32% | 1.52% |
+| PLL changes with both margins above 0.5 nats | 1 | 0 | 8 | 21 |
+
+Long pairs are a little more sensitive than short ones, and Dream more than LLaDA; accuracy moves by at most 0.2 points. BF16 is adequate for both scores at every length.
 
 ### 5.7 Pairs of unequal length
 
@@ -232,7 +252,7 @@ On the 60,300 held-out pairs Qwen2.5-7B scores 82.1%. Dream scores 81.9% with PL
 | PLL minus the next score (ELBO), 95% interval | +2.8 [+2.5, +3.1] | +2.9 [+2.6, +3.2] |
 | Phenomenon groups where PLL is best | 10 of 12 | 9 of 12 |
 | C1 for PLL | pass | pass |
-| Re-measurement flips: PLL / left-to-right / confidence-first | 0.3% / 0.8% / 0.0% | 1.1% / 1.9% / 0.0% |
+| Re-measurement flips, worst case: PLL / left-to-right / confidence-first | 0.7% / 1.0% / 0.0% | 1.7% / 1.9% / 0.0% |
 | Re-measurement flips: ELBO, long pairs, K = 512 / 128 | 6.1% / 11.7% | 6.3% / 12.0% |
 | C2 for PLL | pass | pass |
 | Model calls per sentence | PLL n; DUEL n; ELBO K | same |
@@ -242,7 +262,7 @@ Both models give the same verdict, so by the rule **we recommend PLL for equal-l
 - On unequal-length pairs compared as sums PLL prefers the longer sentence (§5.7); the recommendation does not cover them.
 - PLL is not a likelihood.
 - PLL is not the best score everywhere: the ELBO is more accurate on binding and anaphor agreement in both models and on quantifiers in Dream. Dream meets the 9-group requirement exactly.
-- The pass on C2 rests on batching on held-out short pairs and on precision on development short pairs; PLL's precision noise on long pairs was not measured.
+- The pass on C2 rests on batching (held-out short pairs, 0.00%) and on BF16 against float32 (held-out pairs of every length and development short pairs). The worst case for PLL is Dream's long pairs at 1.67%, close to the 2% limit.
 - The rule is read as "best score in at least 9 groups". If it required the full order of all four scores in 9 groups, neither model would meet it (4 and 7 groups).
 
 The Monte Carlo ELBO is second in accuracy and fails C2 at both sample counts. Confidence-first is the least accurate on long pairs and needs float32.
@@ -251,12 +271,12 @@ The Monte Carlo ELBO is second in accuracy and fails C2 at both sample counts. C
 
 ## 7. Limitations
 
-- Design choices (context, precision, threshold) were made on the development subset; the numbers above are from the held-out pairs except where marked. The context comparison, the precision comparison for three scores, the run of the official script and the position control exist only for development data.
+- Design choices (context, precision, threshold) were made on the development subset; the numbers above are from the held-out pairs except where marked. The context comparison, the precision comparison for the exact ELBO and the run of the official script exist only for development data.
 - Two diffusion models, one benchmark, English.
 - Exact ELBO and the order analysis stop at 8 tokens.
 - The 512-sample ELBO on long pairs still has a standard error of about 0.5 nats on the margin.
 - The paradigm-controlled comparisons use 50 of 67 paradigms.
-- The length and position controls show that BLiMP confounds these factors with the phenomenon. The length effect that remains is small and model-dependent; the position effect is untested.
+- The length and position controls show that BLiMP confounds these factors with the phenomenon. The length effect that remains is small and model-dependent; the position effect that remains on long pairs is weak and rests on little within-paradigm variation.
 - The recommendation depends on the reading of the rule given in §6, and for Dream it passes at the limit.
 - The agreement between the direct code and the table on held-out data (0.00–0.03%) is much closer than on development data (0.4–1.4%). Both held-out runs were on the same GPU type; we have not checked whether that is the reason.
 - Dream's shifted read-out under arbitrary masks was checked indirectly (random-mask probabilities and table accuracy), not against the authors' code.
@@ -268,7 +288,8 @@ The Monte Carlo ELBO is second in accuracy and fails C2 at both sample counts. C
 - [x] Sensitivity table for the margin threshold; per-model noise next to it (§5.1, §5.6).
 - [x] Recommendation by the fixed rule (§6).
 - [ ] Confirm the reading of criterion C1 (Dream passes with exactly 9 groups).
-- [ ] Repeat the within-paradigm position check on held-out data, or keep it marked as development-only.
+- [x] Repeat the within-paradigm position check on held-out data (§5.5).
+- [x] Measure PLL and left-to-right precision noise on long pairs (§5.6).
 - [ ] Optional: critical-token analysis from the tables; sampled unmasking orders on long sentences.
 - [ ] Figures: accuracy by score and model; flip matrix; distribution of the share of orders won; seed noise against K.
 - [ ] Check the references marked B and the figures quoted from other papers.

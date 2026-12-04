@@ -47,12 +47,16 @@ pll        BF16 against float32, development short pairs (2671)                 
 duel_l2r   BF16 against float32, development short pairs (2671)                          0.82
 elbo_exact BF16 against float32, development short pairs (2671)                          0.26
 duel_conf  float32 twice, other batching, development short pairs (2671)                 0.00
+pll        BF16 against float32, test short pairs (7965)                                 0.31
+duel_l2r   BF16 against float32, test short pairs (7965)                                 0.65
+pll        BF16 against float32, test long pairs (9587)                                  0.74
+duel_l2r   BF16 against float32, test long pairs (9587)                                  0.99
 elbo_mc512 another seed at K = 512 (estimated), short pairs                              2.35
            another seed at K = 512 (estimated), long pairs                               6.11
 elbo_mc128 another seed at K = 128 (measured, 4 chunks), short pairs                     4.73
            another seed at K = 128 (measured, 4 chunks), long pairs                     11.65
 
-worst case per score: duel_conf 0.00%, duel_l2r 0.82%, elbo_exact 0.26%, elbo_mc128 11.65%, elbo_mc512 6.11%, pll 0.34%
+worst case per score: duel_conf 0.00%, duel_l2r 0.99%, elbo_exact 0.26%, elbo_mc128 11.65%, elbo_mc512 6.11%, pll 0.74%
 C2: pll PASS, elbo_mc512 FAIL, duel_l2r PASS, duel_conf PASS
 
 ======================================================================================================================

@@ -1,0 +1,129 @@
+host: A100-Zebra  start: Fri Dec  4 11:40:07 AM UTC 2026
+NVIDIA A100 80GB PCIe, 81920 MiB, 0 MiB
+##### scripts/score_direct.py llada --subset test --per-paradigm 300 --start eos --end eos --dtype fp32 --scores pll,l2r --run-name direct_llada_test_fp32pll  (env: llada)
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:50<04:11, 50.35s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [01:43<03:27, 51.90s/it]Loading checkpoint shards:  50%|█████     | 3/6 [02:56<03:05, 61.79s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [04:07<02:10, 65.18s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [04:56<00:59, 59.56s/it]Loading checkpoint shards: 100%|██████████| 6/6 [05:21<00:00, 47.78s/it]Loading checkpoint shards: 100%|██████████| 6/6 [05:21<00:00, 53.63s/it]
+loaded llada in 336 s on NVIDIA A100 80GB PCIe
+
+##### run: direct_llada_test_fp32pll__start-eos__end-eos
+{"repo": "GSAI-ML/LLaDA-8B-Base", "dtype": "fp32", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "f561c6ceb1e1427cfb356c88b87597fd9bcfd3f1", "uncommitted_changes": false}, "prefix_ids": [126081], "suffix_ids": [126081], "prefix_text": "<|endoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 126336, "pairs": 20100, "scores": ["pll", "l2r"]}
+  good n=3: 63 sentences done (3 s)
+  good n=4: 463 sentences done (22 s)
+  good n=5: 1125 sentences done (90 s)
+  good n=6: 2132 sentences done (269 s)
+  good n=7: 2858 sentences done (585 s)
+  good n=8: 2798 sentences done (974 s)
+  good n=9: 2634 sentences done (1432 s)
+  good n=10: 2087 sentences done (1874 s)
+  good n=11: 1495 sentences done (2250 s)
+  good n=12: 1040 sentences done (2556 s)
+  good n=13: 777 sentences done (2822 s)
+  good n=14: 664 sentences done (3079 s)
+  good n=15: 522 sentences done (3315 s)
+  good n=16: 407 sentences done (3521 s)
+  good n=17: 346 sentences done (3717 s)
+  good n=18: 252 sentences done (3877 s)
+  good n=19: 164 sentences done (3993 s)
+  good n=20: 113 sentences done (4080 s)
+  good n=21: 71 sentences done (4140 s)
+  good n=22: 40 sentences done (4177 s)
+  good n=23: 19 sentences done (4196 s)
+  good n=24: 13 sentences done (4210 s)
+  good n=25: 6 sentences done (4217 s)
+  good n=26: 6 sentences done (4225 s)
+  good n=27: 3 sentences done (4230 s)
+  good n=29: 1 sentences done (4231 s)
+  good n=30: 1 sentences done (4233 s)
+  bad n=3: 40 sentences done (4234 s)
+  bad n=4: 440 sentences done (4253 s)
+  bad n=5: 1098 sentences done (4321 s)
+  bad n=6: 2114 sentences done (4499 s)
+  bad n=7: 2878 sentences done (4817 s)
+  bad n=8: 2774 sentences done (5202 s)
+  bad n=9: 2680 sentences done (5669 s)
+  bad n=10: 2087 sentences done (6110 s)
+  bad n=11: 1507 sentences done (6489 s)
+  bad n=12: 1050 sentences done (6799 s)
+  bad n=13: 776 sentences done (7064 s)
+  bad n=14: 674 sentences done (7326 s)
+  bad n=15: 526 sentences done (7564 s)
+  bad n=16: 405 sentences done (7768 s)
+  bad n=17: 359 sentences done (7972 s)
+  bad n=18: 251 sentences done (8131 s)
+  bad n=19: 165 sentences done (8248 s)
+  bad n=20: 129 sentences done (8348 s)
+  bad n=21: 59 sentences done (8397 s)
+  bad n=22: 42 sentences done (8436 s)
+  bad n=23: 20 sentences done (8456 s)
+  bad n=24: 8 sentences done (8465 s)
+  bad n=25: 8 sentences done (8475 s)
+  bad n=26: 6 sentences done (8483 s)
+  bad n=27: 1 sentences done (8484 s)
+  bad n=28: 1 sentences done (8486 s)
+  bad n=29: 2 sentences done (8489 s)
+{
+  "pairs": 20100,
+  "model_calls": 759042,
+  "seconds": 8489,
+  "by_length_group": {
+    "all": {
+      "pairs": 20100,
+      "accuracy": {
+        "pll": 83.74,
+        "duel_l2r": 78.05
+      },
+      "ties": {
+        "pll": 2,
+        "duel_l2r": 2
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 19.42
+      }
+    },
+    "equal, <= 8 tokens": {
+      "pairs": 7965,
+      "accuracy": {
+        "pll": 89.93,
+        "duel_l2r": 82.77
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 12.3
+      }
+    },
+    "equal, > 8 tokens": {
+      "pairs": 9587,
+      "accuracy": {
+        "pll": 81.99,
+        "duel_l2r": 74.86
+      },
+      "ties": {
+        "pll": 2,
+        "duel_l2r": 2
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 20.2
+      }
+    },
+    "unequal length": {
+      "pairs": 2548,
+      "accuracy": {
+        "pll": 71.0,
+        "duel_l2r": 75.27
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 38.74
+      }
+    }
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/direct_llada_test_fp32pll__start-eos__end-eos
+peak GPU memory: 54.0 GB
+##### exit code: 0   done: Fri Dec  4 02:07:33 PM UTC 2026

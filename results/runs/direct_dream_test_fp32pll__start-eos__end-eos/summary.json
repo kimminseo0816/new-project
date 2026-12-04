@@ -1,0 +1,63 @@
+{
+  "pairs": 20100,
+  "model_calls": 771692,
+  "seconds": 8215,
+  "by_length_group": {
+    "all": {
+      "pairs": 20100,
+      "accuracy": {
+        "pll": 81.64,
+        "duel_l2r": 77.05
+      },
+      "ties": {
+        "pll": 2,
+        "duel_l2r": 2
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 20.82
+      }
+    },
+    "equal, <= 8 tokens": {
+      "pairs": 7566,
+      "accuracy": {
+        "pll": 87.67,
+        "duel_l2r": 80.69
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 14.12
+      }
+    },
+    "equal, > 8 tokens": {
+      "pairs": 9827,
+      "accuracy": {
+        "pll": 80.49,
+        "duel_l2r": 75.37
+      },
+      "ties": {
+        "pll": 2,
+        "duel_l2r": 2
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 19.87
+      }
+    },
+    "unequal length": {
+      "pairs": 2707,
+      "accuracy": {
+        "pll": 68.97,
+        "duel_l2r": 73.0
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 42.96
+      }
+    }
+  }
+}

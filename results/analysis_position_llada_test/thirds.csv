@@ -1,0 +1,19 @@
+group,rate,third,pairs,raw,within
+short,flip pll|l2r,start,8864,16.2,12.5
+short,flip pll|l2r,middle,8644,12.4,12.5
+short,flip pll|l2r,end,6464,7.8,12.6
+short,acc pll,start,8864,90.3,90.6
+short,acc pll,middle,8644,87.6,89.8
+short,acc pll,end,6464,93.5,90.1
+short,acc l2r,start,8864,77.8,83.7
+short,acc l2r,middle,8644,82.8,82.1
+short,acc l2r,end,6464,90.3,83.1
+long,flip pll|l2r,start,12480,20.8,20.0
+long,flip pll|l2r,middle,11433,19.5,19.8
+long,flip pll|l2r,end,4871,18.0,19.5
+long,acc pll,start,12480,81.2,81.4
+long,acc pll,middle,11433,84.1,82.9
+long,acc pll,end,4871,78.9,81.4
+long,acc l2r,start,12480,72.6,74.7
+long,acc l2r,middle,11433,77.4,75.8
+long,acc l2r,end,4871,76.4,74.9
