@@ -1,0 +1,128 @@
+host: A100-Zebra  start: Fri Dec  4 11:40:07 AM UTC 2026
+NVIDIA A100 80GB PCIe, 81920 MiB, 0 MiB
+##### scripts/score_direct.py dream --subset test --per-paradigm 300 --start eos --end eos --dtype fp32 --scores pll,l2r --run-name direct_dream_test_fp32pll  (env: dream)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [01:25<04:15, 85.21s/it]Loading checkpoint shards:  50%|█████     | 2/4 [02:59<03:01, 90.79s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [04:16<01:24, 84.14s/it]Loading checkpoint shards: 100%|██████████| 4/4 [04:27<00:00, 55.30s/it]Loading checkpoint shards: 100%|██████████| 4/4 [04:27<00:00, 66.80s/it]
+loaded dream in 285 s on NVIDIA A100 80GB PCIe
+
+##### run: direct_dream_test_fp32pll__start-eos__end-eos
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "fp32", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "f561c6ceb1e1427cfb356c88b87597fd9bcfd3f1", "uncommitted_changes": false}, "prefix_ids": [151643], "suffix_ids": [151643], "prefix_text": "<|endoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 151666, "pairs": 20100, "scores": ["pll", "l2r"]}
+  good n=3: 45 sentences done (9 s)
+  good n=4: 385 sentences done (24 s)
+  good n=5: 998 sentences done (82 s)
+  good n=6: 2011 sentences done (242 s)
+  good n=7: 2795 sentences done (535 s)
+  good n=8: 2802 sentences done (902 s)
+  good n=9: 2699 sentences done (1347 s)
+  good n=10: 2141 sentences done (1771 s)
+  good n=11: 1574 sentences done (2143 s)
+  good n=12: 1093 sentences done (2448 s)
+  good n=13: 788 sentences done (2701 s)
+  good n=14: 667 sentences done (2946 s)
+  good n=15: 574 sentences done (3185 s)
+  good n=16: 400 sentences done (3373 s)
+  good n=17: 356 sentences done (3561 s)
+  good n=18: 279 sentences done (3725 s)
+  good n=19: 174 sentences done (3839 s)
+  good n=20: 126 sentences done (3930 s)
+  good n=21: 67 sentences done (3983 s)
+  good n=22: 61 sentences done (4035 s)
+  good n=23: 31 sentences done (4064 s)
+  good n=24: 14 sentences done (4079 s)
+  good n=25: 7 sentences done (4086 s)
+  good n=26: 8 sentences done (4096 s)
+  good n=27: 3 sentences done (4100 s)
+  good n=29: 1 sentences done (4102 s)
+  good n=30: 1 sentences done (4103 s)
+  bad n=3: 33 sentences done (4104 s)
+  bad n=4: 357 sentences done (4119 s)
+  bad n=5: 973 sentences done (4176 s)
+  bad n=6: 2037 sentences done (4339 s)
+  bad n=7: 2798 sentences done (4632 s)
+  bad n=8: 2739 sentences done (4990 s)
+  bad n=9: 2730 sentences done (5440 s)
+  bad n=10: 2167 sentences done (5869 s)
+  bad n=11: 1570 sentences done (6240 s)
+  bad n=12: 1109 sentences done (6549 s)
+  bad n=13: 795 sentences done (6804 s)
+  bad n=14: 666 sentences done (7049 s)
+  bad n=15: 578 sentences done (7289 s)
+  bad n=16: 408 sentences done (7481 s)
+  bad n=17: 365 sentences done (7674 s)
+  bad n=18: 278 sentences done (7838 s)
+  bad n=19: 183 sentences done (7958 s)
+  bad n=20: 130 sentences done (8051 s)
+  bad n=21: 66 sentences done (8102 s)
+  bad n=22: 61 sentences done (8155 s)
+  bad n=23: 23 sentences done (8176 s)
+  bad n=24: 11 sentences done (8187 s)
+  bad n=25: 12 sentences done (8201 s)
+  bad n=26: 6 sentences done (8208 s)
+  bad n=27: 2 sentences done (8211 s)
+  bad n=28: 1 sentences done (8212 s)
+  bad n=29: 2 sentences done (8215 s)
+{
+  "pairs": 20100,
+  "model_calls": 771692,
+  "seconds": 8215,
+  "by_length_group": {
+    "all": {
+      "pairs": 20100,
+      "accuracy": {
+        "pll": 81.64,
+        "duel_l2r": 77.05
+      },
+      "ties": {
+        "pll": 2,
+        "duel_l2r": 2
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 20.82
+      }
+    },
+    "equal, <= 8 tokens": {
+      "pairs": 7566,
+      "accuracy": {
+        "pll": 87.67,
+        "duel_l2r": 80.69
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 14.12
+      }
+    },
+    "equal, > 8 tokens": {
+      "pairs": 9827,
+      "accuracy": {
+        "pll": 80.49,
+        "duel_l2r": 75.37
+      },
+      "ties": {
+        "pll": 2,
+        "duel_l2r": 2
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 19.87
+      }
+    },
+    "unequal length": {
+      "pairs": 2707,
+      "accuracy": {
+        "pll": 68.97,
+        "duel_l2r": 73.0
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 42.96
+      }
+    }
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/direct_dream_test_fp32pll__start-eos__end-eos
+peak GPU memory: 59.6 GB
+##### exit code: 0   done: Fri Dec  4 02:02:05 PM UTC 2026

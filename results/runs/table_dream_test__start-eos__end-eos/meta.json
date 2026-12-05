@@ -1,0 +1,48 @@
+{
+  "run": "table_dream_test__start-eos__end-eos",
+  "method": "table",
+  "model": "dream",
+  "repo": "Dream-org/Dream-v0-Base-7B",
+  "dtype": "bf16",
+  "batch_size": 512,
+  "seed": 0,
+  "args": {
+    "method": "table",
+    "model": "dream",
+    "per_paradigm": 0,
+    "sample": 0,
+    "max_len": 8,
+    "start": "eos",
+    "end": "eos",
+    "prompt_text": "Here is a sentence:\n",
+    "subset": "test",
+    "append_eos": false,
+    "dtype": null,
+    "batch_size": 512,
+    "seed": 0,
+    "mc_k": [
+      32,
+      128
+    ],
+    "mc_seeds": 20,
+    "run_name": "table_dream_test"
+  },
+  "git": {
+    "commit": "da69aeee8176ef70b07f6366c012d21db3865967",
+    "uncommitted_changes": false
+  },
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.2",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "started": "2026-12-02 01:24:29 UTC",
+  "prefix_ids": [
+    151643
+  ],
+  "suffix_ids": [
+    151643
+  ],
+  "prefix_text": "<|endoftext|>",
+  "suffix_text": "<|endoftext|>",
+  "mask_token_id": 151666,
+  "pairs": 22801
+}

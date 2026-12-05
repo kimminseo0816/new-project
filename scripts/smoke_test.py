@@ -11,7 +11,7 @@ import time
 
 import torch
 
-from common import CAUSAL, DIFFUSION, get_logits, load_model, load_tokenizer
+from common import CAUSAL, DIFFUSION, get_logits, load_model, load_tokenizer, start_token_candidates
 
 SENTENCE = "The Eiffel Tower is located in the city of Paris, the capital of France."
 PREFIX = "The Eiffel Tower is located in the city of"
@@ -39,33 +39,41 @@ def diffusion_test(name, model, tok):
         raise SystemExit("config has no mask_token_id")
     print("mask_token_id:", mask_id)
 
-    ids = tok(SENTENCE, add_special_tokens=False)["input_ids"]
+    candidates = start_token_candidates(tok, model.config)
+    print("start token candidates:", [(src, tid, tok.decode([tid])) for src, tid in candidates])
+
+    body = tok(SENTENCE, add_special_tokens=False)["input_ids"]
     if name == "dream":
         # With the shift, position i is predicted from the output at i-1, so the
-        # first real token needs something in front of it.
-        bos = tok.bos_token_id if tok.bos_token_id is not None else model.config.bos_token_id
-        ids = [bos] + ids
+        # first real token needs something in front of it. The tokenizer and the
+        # config name different start tokens, so each candidate is tried.
+        variants = [(f"start={src}", [tid] + body) for src, tid in candidates]
     else:
-        ids = default_ids  # same as the official LLaDA likelihood script
-
-    pos = [i for i, t in enumerate(ids) if "Paris" in tok.decode([t])]
-    if not pos:
-        raise SystemExit("could not find the token 'Paris'. Tokens: " + str([tok.decode([t]) for t in ids]))
-    pos = pos[0]
-    x = torch.tensor([ids], device="cuda")
-    x[0, pos] = mask_id
-    print("input:", [tok.decode([int(t)]) for t in x[0]])
+        # LLaDA needs no shift, and its default tokenization adds no start token.
+        # Try it as it is, and with the tokenizer's BOS in front.
+        variants = [("no start token", default_ids)]
+        variants += [(f"start={src}", [tid] + body) for src, tid in candidates
+                     if src == "tokenizer.bos_token_id" and default_ids[0] != tid]
 
     ok = False
-    for shift in ((True, False) if name == "dream" else (True,)):
-        preds = top5(tok, get_logits(name, model, x, shift=shift)[0, pos])
-        label = f"shift={shift}" if name == "dream" else "prediction"
-        print(f"top-5 at the masked position ({label}):", preds)
-        if shift and any("Paris" in w for w, _ in preds):
-            ok = True
+    for label, ids in variants:
+        pos = [i for i, t in enumerate(ids) if "Paris" in tok.decode([t])]
+        if not pos:
+            raise SystemExit("could not find the token 'Paris'. Tokens: " + str([tok.decode([t]) for t in ids]))
+        pos = pos[0]
+        x = torch.tensor([ids], device="cuda")
+        x[0, pos] = mask_id
+        print(f"[{label}] input:", [tok.decode([int(t)]) for t in x[0]])
+        for shift in ((True, False) if name == "dream" else (True,)):
+            preds = top5(tok, get_logits(name, model, x, shift=shift)[0, pos])
+            tag = f"shift={shift}" if name == "dream" else "prediction"
+            print(f"[{label}] top-5 at the masked position ({tag}):", preds)
+            if shift and any("Paris" in w for w, _ in preds):
+                ok = True
     print("RESULT:", "PASS ('Paris' in top-5)" if ok else "FAIL ('Paris' not in top-5)")
     if name == "dream":
         print("Expected: shift=True gives 'Paris'; shift=False gives the NEXT token (',').")
+        print("If the start candidates give different top-5 probabilities, note which is higher.")
 
 
 def causal_test(name, model, tok):
@@ -74,12 +82,16 @@ def causal_test(name, model, tok):
     print("next token after the prefix:", preds)
     ok = any("Paris" in w for w, _ in preds)
 
+    # One start token in front, so that the first sentence token is scored too.
+    # (11.9% of BLiMP pairs differ in their first word.)
+    source, start = start_token_candidates(tok, model.config)[0]
+    print(f"start token: {start} ({tok.decode([start])!r}, from {source})")
     for good, bad in PAIRS:
         scores = []
         for s in (good, bad):
-            x = torch.tensor([tok(s, add_special_tokens=False)["input_ids"]], device="cuda")
+            x = torch.tensor([[start] + tok(s, add_special_tokens=False)["input_ids"]], device="cuda")
             logp = get_logits(name, model, x)[0, :-1].float().log_softmax(-1)
-            # log P(token 2..n | left context). Token 1 is identical within a pair.
+            # log P(token 1..n | start token and left context).
             scores.append(float(logp.gather(1, x[0, 1:, None]).sum()))
         print(f"good={scores[0]:.2f} bad={scores[1]:.2f}  {good!r} vs {bad!r}")
         ok = ok and scores[0] > scores[1]

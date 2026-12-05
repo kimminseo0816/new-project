@@ -1,0 +1,133 @@
+model: llada | direct run: direct_llada_dev__start-eos__end-eos | pairs: 6700 | confidence-first in float32: True
+Exploratory. Development subset only. No exact ELBO here: elbo_mc512 (mean of all Monte Carlo samples) stands in for it.
+
+==============================================================================================================
+V. Validation on short pairs: the direct code against the conditional table (same pairs, same setting)
+==============================================================================================================
+
+BF16 table (startopts_llada_dev__start-eos__end-eos):
+            direct score  pairs  max |score diff|  median |score diff|  judgments that differ  % that differ  % expected from sampling noise
+table score                                                                                                                                 
+pll                  pll   2671             1.319               0.0781                     10           0.37                             NaN
+duel_l2r        duel_l2r   2671             1.404               0.1280                     20           0.75                             NaN
+elbo_exact    elbo_mc512   2671             3.563               0.5195                     42           1.57                            1.43
+
+float32 table (startopts_llada_dev_fp32__start-eos__end-eos):
+            direct score  pairs  max |score diff|  median |score diff|  judgments that differ  % that differ
+table score                                                                                                 
+duel_conf      duel_conf   2671             0.003                  0.0                      0            0.0
+
+PLL, left-to-right and confidence-first are the same quantity computed twice, in different batches, so differences
+are numerical noise. The exact ELBO against the Monte Carlo mean also differs by sampling noise; the last column
+is the flip rate that noise alone predicts (normal approximation from the paired standard error).
+
+==============================================================================================================
+A. Accuracy (%) by length group
+==============================================================================================================
+                    pairs   pll  elbo_mc512  duel_l2r  duel_conf  qwen
+equal, <= 8 tokens   2671  90.6        87.8      84.0       85.2  85.2
+equal, > 8 tokens    3195  81.1        78.3      73.1       72.8  78.7
+unequal length        834  69.7        79.6      77.5       76.1  82.6
+ALL                  6700  83.5        82.2      78.0       78.2  81.8
+qwen = Qwen2.5-7B left to right, on the same pairs (reference).
+
+==============================================================================================================
+B. Pairs judged in opposite ways by two scores (%), by length group; in brackets: both |margins| > 0.5 nats
+==============================================================================================================
+                    pairs  pll|elbo_mc512  pll|elbo_mc512 >0.5  pll|duel_l2r  pll|duel_l2r >0.5  elbo_mc512|duel_l2r  elbo_mc512|duel_l2r >0.5  duel_l2r|duel_conf  duel_l2r|duel_conf >0.5  pll|duel_conf  pll|duel_conf >0.5
+equal, <= 8 tokens   2671             7.3                  3.5          11.9                8.0                  9.4                       4.6                11.9                      7.3           10.8                 7.5
+equal, > 8 tokens    3195            14.6                  8.6          20.2               13.9                 16.5                       9.4                21.1                     13.8           22.3                16.0
+unequal length        834            38.0                 32.6          39.0               34.2                 15.6                      11.3                19.5                     14.7           37.9                32.7
+ALL                  6700            14.6                  9.6          19.2               14.0                 13.5                       7.7                17.2                     11.3           19.6                14.7
+
+Monte Carlo ELBO noise. Flip probability = chance that a fresh draw of the same size reverses the judgment.
+                    sampling-noise flip probability of elbo_mc512 (%)  median margin SE (nats)  seed-flip K=32 (%)  seed-flip K=128 (%)
+group                                                                                                                                  
+equal, <= 8 tokens                                               1.43                     0.32                8.72                 4.25
+equal, > 8 tokens                                                4.51                     0.47               19.85                12.14
+unequal length                                                   7.62                     1.35               33.51                21.30
+
+==============================================================================================================
+C. By sentence length in tokens (equal-length pairs)
+==============================================================================================================
+       pairs  acc_pll  acc_elbo_mc512  acc_duel_l2r  acc_duel_conf  flip_pll|elbo_mc512  flip_pll|duel_l2r  flip_elbo_mc512|duel_l2r
+2-6     1005     93.9            89.9          87.4           87.9                  7.1               10.1                       8.1
+7-8     1666     88.7            86.6          81.9           83.7                  7.5               13.0                      10.1
+9-10    1440     82.4            80.8          74.7           75.1                 12.4               19.9                      17.6
+11-12    778     80.5            77.0          73.3           71.6                 14.8               20.3                      14.0
+13+      977     79.8            75.6          70.7           70.3                 17.7               20.6                      16.8
+ALL     5866     85.5            82.6          78.1           78.5                 11.3               16.4                      13.2
+
+==============================================================================================================
+D. Position of the first differing token (equal-length pairs), short against long
+==============================================================================================================
+
+equal, <= 8 tokens:
+              pairs  flip_pll|duel_l2r  acc_pll  acc_elbo_mc512  acc_duel_l2r  acc_duel_conf
+start third     993               15.5     89.1            84.9          77.0           83.4
+middle third    941               12.5     88.5            86.1          85.8           83.5
+end third       736                6.2     95.5            94.0          91.2           90.1
+ALL            2670               11.9     90.7            87.8          84.0           85.3
+
+equal, > 8 tokens:
+              pairs  flip_pll|duel_l2r  acc_pll  acc_elbo_mc512  acc_duel_l2r  acc_duel_conf
+start third    1410               21.1     80.4            77.1          70.8           72.0
+middle third   1263               20.2     83.1            79.4          74.8           72.8
+end third       522               17.6     78.2            78.7          75.5           75.1
+ALL            3195               20.2     81.1            78.3          73.1           72.8
+
+==============================================================================================================
+E. By phenomenon: accuracy (%) and PLL vs left-to-right flips (%), short against long (equal-length pairs)
+==============================================================================================================
+                           short pairs  short pll  short elbo_mc512  short l2r  short flip  long pairs  long pll  long elbo_mc512  long l2r  long flip
+phenomenon                                                                                                                                            
+anaphor_agreement                199.0       99.5             100.0       99.0         1.5         1.0     100.0            100.0     100.0        0.0
+argument_structure               379.0       88.1              82.6       83.1        12.4       132.0      87.9             86.4      87.9       15.2
+binding                          168.0       76.2              76.8       72.6        25.0       464.0      77.8             80.2      76.5       18.5
+control_raising                   69.0       76.8              71.0       78.3        18.8       309.0      87.4             85.4      81.6       15.5
+determiner_noun_agreement        587.0       99.0              97.1       94.5         5.5       152.0      98.0             97.4      94.1        3.9
+filler_gap_dependency             20.0       65.0              50.0       55.0        20.0       680.0      78.2             74.1      72.5       18.1
+irregular_forms                  188.0       98.4              97.9       80.9        19.7         6.0     100.0            100.0      66.7       33.3
+island_effects                   265.0       92.8              85.7       83.0        12.8       496.0      76.8             72.8      65.9       27.0
+npi_licensing                    326.0       84.4              79.1       75.5        17.5       337.0      79.2             71.8      65.6       24.9
+quantifiers                      158.0       67.1              69.6       54.4        16.5       242.0      75.6             74.8      52.5       33.1
+subject_verb_agreement           312.0       96.8              94.9       91.3         7.4       214.0      84.1             81.3      77.6       17.8
+ellipsis                           NaN        NaN               NaN        NaN         NaN       162.0      90.1             82.7      81.5       14.8
+
+phenomena with at least 20 pairs in both groups: 9. Spearman correlation of the flip rate, short against long: 0.40
+
+==============================================================================================================
+F. Confidence-first: BF16 against float32, by length group
+==============================================================================================================
+                     pairs  judgments changed (%)  with both |margins| > 0.5 (%)  acc bf16  acc fp32
+equal, <= 8 tokens  2671.0                   7.79                           5.02      85.2      85.2
+equal, > 8 tokens   3195.0                   5.13                           2.47      72.9      72.8
+unequal length       834.0                  12.35                           7.79      77.7      76.1
+ALL                 6700.0                   7.09                           4.15      78.4      78.2
+
+==============================================================================================================
+G. Per-paradigm accuracy against Qwen2.5-7B (left to right), all development pairs. Descriptive only.
+==============================================================================================================
+            mean accuracy  mean minus qwen  paradigms above qwen by 10+  paradigms below qwen by 10+  correlation with qwen (Pearson)  pairs judged differently from qwen (%)
+score                                                                                                                                                                        
+pll                  83.5              1.7                           11                            8                             0.86                                    18.8
+elbo_mc512           82.2              0.5                            5                            5                             0.93                                    15.4
+duel_l2r             78.0             -3.8                            2                           13                             0.88                                    18.8
+duel_conf            78.2             -3.6                            3                           11                             0.88                                    20.1
+qwen mean accuracy on these pairs: 81.8
+
+Largest differences, PLL minus qwen (points):
+                                                     pll - qwen  qwen   pll  duel_l2r
+UID                                                                                  
+drop_argument                                             -20.0  86.0  66.0      84.0
+only_npi_scope                                            -19.0  82.0  63.0      60.0
+existential_there_object_raising                          -18.0  89.0  71.0      88.0
+passive_1                                                 -16.0  87.0  71.0      86.0
+principle_A_c_command                                     -15.0  78.0  63.0      59.0
+wh_island                                                 -11.0  88.0  77.0      90.0
+inchoative                                                 14.0  70.0  84.0      68.0
+coordinate_structure_constraint_object_extraction          14.0  80.0  94.0      93.0
+sentential_subject_island                                  15.0  43.0  58.0      41.0
+coordinate_structure_constraint_complex_left_branch        16.0  76.0  92.0      72.0
+wh_vs_that_with_gap                                        22.0  38.0  60.0      41.0
+left_branch_island_echo_question                           24.0  59.0  83.0      47.0

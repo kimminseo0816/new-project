@@ -1,0 +1,51 @@
+{
+  "run": "startopts_dream_dev__start-bos+prompt__end-none",
+  "method": "table",
+  "model": "dream",
+  "repo": "Dream-org/Dream-v0-Base-7B",
+  "dtype": "bf16",
+  "batch_size": 512,
+  "seed": 0,
+  "args": {
+    "method": "table",
+    "model": "dream",
+    "per_paradigm": 0,
+    "sample": 0,
+    "max_len": 8,
+    "start": "bos,eos,bos+prompt,eos+prompt",
+    "end": "none,eos",
+    "prompt_text": "Here is a sentence:\n",
+    "subset": "dev",
+    "append_eos": false,
+    "dtype": null,
+    "batch_size": 512,
+    "seed": 0,
+    "mc_k": [
+      32,
+      128
+    ],
+    "mc_seeds": 20,
+    "run_name": "startopts_dream_dev"
+  },
+  "git": {
+    "commit": "2a5d9fd33f649742cbc45d12a54ce866ffaabe5b",
+    "uncommitted_changes": false
+  },
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.2",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "started": "2026-12-01 02:47:55 UTC",
+  "prefix_ids": [
+    151665,
+    8420,
+    374,
+    264,
+    11652,
+    510
+  ],
+  "suffix_ids": [],
+  "prefix_text": "<|beginoftext|>Here is a sentence:\n",
+  "suffix_text": "",
+  "mask_token_id": 151666,
+  "pairs": 2532
+}

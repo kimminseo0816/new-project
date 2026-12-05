@@ -1,0 +1,5 @@
+,short,long
+pll,91.4,86.1
+elbo_mc512,96.2,94.0
+duel_l2r,88.8,85.0
+duel_conf,89.8,82.7

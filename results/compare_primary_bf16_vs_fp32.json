@@ -1,0 +1,78 @@
+{
+  "group": "",
+  "pairs": 2671,
+  "per_run": [
+    {
+      "run": "startopts_llada_dev__start-eos__end-eos",
+      "acc_pll": 90.6,
+      "acc_duel_l2r": 84.1,
+      "acc_duel_conf": 85.5,
+      "acc_elbo_exact": 88.1,
+      "seed_flip_K128": 4.37,
+      "all_masked_conf_range": 0.673,
+      "conf_is_l2r": 0.0028,
+      "all_orders_agree": 0.2269,
+      "order_std": 2.182,
+      "batch_diff_max": 1.37
+    },
+    {
+      "run": "startopts_llada_dev_fp32__start-eos__end-eos",
+      "acc_pll": 90.7,
+      "acc_duel_l2r": 84.1,
+      "acc_duel_conf": 85.2,
+      "acc_elbo_exact": 88.3,
+      "seed_flip_K128": 4.37,
+      "all_masked_conf_range": 0.5352,
+      "conf_is_l2r": 0.003,
+      "all_orders_agree": 0.2284,
+      "order_std": 2.216,
+      "batch_diff_max": 0.001
+    }
+  ],
+  "flips_between_runs": {
+    "pll": {
+      "startopts_llada_dev__start-eos__end-eos": {
+        "startopts_llada_dev__start-eos__end-eos": 0.0,
+        "startopts_llada_dev_fp32__start-eos__end-eos": 0.3
+      },
+      "startopts_llada_dev_fp32__start-eos__end-eos": {
+        "startopts_llada_dev__start-eos__end-eos": 0.3,
+        "startopts_llada_dev_fp32__start-eos__end-eos": 0.0
+      }
+    },
+    "pll__same_in_all_runs_pct": 99.7,
+    "duel_l2r": {
+      "startopts_llada_dev__start-eos__end-eos": {
+        "startopts_llada_dev__start-eos__end-eos": 0.0,
+        "startopts_llada_dev_fp32__start-eos__end-eos": 0.8
+      },
+      "startopts_llada_dev_fp32__start-eos__end-eos": {
+        "startopts_llada_dev__start-eos__end-eos": 0.8,
+        "startopts_llada_dev_fp32__start-eos__end-eos": 0.0
+      }
+    },
+    "duel_l2r__same_in_all_runs_pct": 99.2,
+    "duel_conf": {
+      "startopts_llada_dev__start-eos__end-eos": {
+        "startopts_llada_dev__start-eos__end-eos": 0.0,
+        "startopts_llada_dev_fp32__start-eos__end-eos": 4.0
+      },
+      "startopts_llada_dev_fp32__start-eos__end-eos": {
+        "startopts_llada_dev__start-eos__end-eos": 4.0,
+        "startopts_llada_dev_fp32__start-eos__end-eos": 0.0
+      }
+    },
+    "duel_conf__same_in_all_runs_pct": 96.0,
+    "elbo_exact": {
+      "startopts_llada_dev__start-eos__end-eos": {
+        "startopts_llada_dev__start-eos__end-eos": 0.0,
+        "startopts_llada_dev_fp32__start-eos__end-eos": 0.3
+      },
+      "startopts_llada_dev_fp32__start-eos__end-eos": {
+        "startopts_llada_dev__start-eos__end-eos": 0.3,
+        "startopts_llada_dev_fp32__start-eos__end-eos": 0.0
+      }
+    },
+    "elbo_exact__same_in_all_runs_pct": 99.7
+  }
+}

@@ -1,0 +1,13 @@
+,pairs,pll,elbo_mc512,duel_l2r,duel_conf,best,same full order
+anaphor_agreement,1800,98.2,99.3,95.9,97.1,elbo_mc512,False
+argument_structure,4548,81.2,77.7,76.8,74.7,pll,True
+binding,5648,79.2,83.1,82.3,78.9,elbo_mc512,False
+control_raising,3352,81.7,79.8,77.3,75.9,pll,True
+determiner_noun_agreement,6437,97.6,95.1,91.2,91.4,pll,False
+ellipsis,1445,90.6,81.2,75.1,72.0,pll,True
+filler_gap_dependency,6300,77.5,73.6,73.2,71.0,pll,True
+irregular_forms,1773,94.1,92.8,90.8,88.7,pll,True
+island_effects,6794,77.9,70.8,68.3,66.1,pll,True
+npi_licensing,5763,80.5,73.2,70.2,66.1,pll,True
+quantifiers,3600,70.6,73.0,66.0,60.6,elbo_mc512,False
+subject_verb_agreement,4736,92.4,89.9,82.4,84.3,pll,False

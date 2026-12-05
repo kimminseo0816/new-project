@@ -1,0 +1,536 @@
+host: A100-Zebra  start: Tue Dec  1 02:07:32 AM UTC 2026
+NVIDIA A100 80GB PCIe, 81920 MiB, 0 MiB
+##### scripts/score_blimp.py table dream --subset dev --start bos,eos,bos+prompt,eos+prompt --end none,eos --run-name startopts_dream_dev  (env: dream)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 10.05it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 11.52it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 11.27it/s]
+loaded dream in 12 s on NVIDIA A100 80GB PCIe
+eligible pairs (equal length, 2..8 tokens): 2532 of 6700
+
+##### run: startopts_dream_dev__start-bos__end-none
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "2a5d9fd33f649742cbc45d12a54ce866ffaabe5b", "uncommitted_changes": false}, "prefix_ids": [151665], "suffix_ids": [], "prefix_text": "<|beginoftext|>", "suffix_text": "", "mask_token_id": 151666, "pairs": 2532}
+  n=3: 9 pairs done (1 s)
+  n=4: 99 pairs done (3 s)
+  n=5: 256 pairs done (14 s)
+  n=6: 534 pairs done (63 s)
+  n=7: 805 pairs done (222 s)
+  n=8: 829 pairs done (568 s)
+{
+  "pairs": 2532,
+  "table_rows_run": 713512,
+  "seconds": 568,
+  "accuracy_on_sample": {
+    "pll": 89.3,
+    "duel_l2r": 82.1,
+    "duel_conf": 79.5,
+    "elbo_exact": 85.7,
+    "elbo_mc32_seed0": 84.1,
+    "elbo_mc128_seed0": 84.8
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 1,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 13.47,
+    "pll vs duel_conf": 16.9,
+    "pll vs elbo_exact": 7.86,
+    "duel_l2r vs duel_conf": 16.94,
+    "duel_l2r vs elbo_exact": 10.51,
+    "duel_conf vs elbo_exact": 15.28
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 10.73,
+    "K=128": 5.52
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 7.68,
+    "K=128": 3.91
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 3.1332467794418335,
+    "l2r_max_abs_diff": 0.8339250087738037,
+    "pll_judgment_flips": 6,
+    "l2r_judgment_flips": 12
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 0.3497436046600342,
+    "max": 0.43346619606018066
+  },
+  "confidence_first_is_left_to_right": 0.002,
+  "share_orders_good_wins": {
+    "mean": 0.8142,
+    "pairs_all_orders_agree": 0.1544
+  },
+  "order_std_nats": {
+    "median": 2.106,
+    "p90": 2.881
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/startopts_dream_dev__start-bos__end-none
+
+##### run: startopts_dream_dev__start-bos__end-eos
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "2a5d9fd33f649742cbc45d12a54ce866ffaabe5b", "uncommitted_changes": false}, "prefix_ids": [151665], "suffix_ids": [151643], "prefix_text": "<|beginoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 151666, "pairs": 2532}
+  n=3: 9 pairs done (0 s)
+  n=4: 99 pairs done (3 s)
+  n=5: 256 pairs done (16 s)
+  n=6: 534 pairs done (72 s)
+  n=7: 805 pairs done (247 s)
+  n=8: 829 pairs done (633 s)
+{
+  "pairs": 2532,
+  "table_rows_run": 713512,
+  "seconds": 633,
+  "accuracy_on_sample": {
+    "pll": 88.7,
+    "duel_l2r": 81.8,
+    "duel_conf": 80.8,
+    "elbo_exact": 85.2,
+    "elbo_mc32_seed0": 83.1,
+    "elbo_mc128_seed0": 84.4
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 14.3,
+    "pll vs duel_conf": 14.85,
+    "pll vs elbo_exact": 8.81,
+    "duel_l2r vs duel_conf": 19.35,
+    "duel_l2r vs elbo_exact": 11.33,
+    "duel_conf vs elbo_exact": 14.1
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 11.07,
+    "K=128": 5.48
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 7.97,
+    "K=128": 3.88
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 2.958876669406891,
+    "l2r_max_abs_diff": 2.335937738418579,
+    "pll_judgment_flips": 7,
+    "l2r_judgment_flips": 7
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 1.7279319763183594,
+    "max": 2.2497775554656982
+  },
+  "confidence_first_is_left_to_right": 0.0,
+  "share_orders_good_wins": {
+    "mean": 0.8082,
+    "pairs_all_orders_agree": 0.141
+  },
+  "order_std_nats": {
+    "median": 2.203,
+    "p90": 2.952
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/startopts_dream_dev__start-bos__end-eos
+
+##### run: startopts_dream_dev__start-eos__end-none
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "2a5d9fd33f649742cbc45d12a54ce866ffaabe5b", "uncommitted_changes": false}, "prefix_ids": [151643], "suffix_ids": [], "prefix_text": "<|endoftext|>", "suffix_text": "", "mask_token_id": 151666, "pairs": 2532}
+  n=3: 9 pairs done (0 s)
+  n=4: 99 pairs done (2 s)
+  n=5: 256 pairs done (14 s)
+  n=6: 534 pairs done (64 s)
+  n=7: 805 pairs done (223 s)
+  n=8: 829 pairs done (569 s)
+{
+  "pairs": 2532,
+  "table_rows_run": 713512,
+  "seconds": 569,
+  "accuracy_on_sample": {
+    "pll": 88.2,
+    "duel_l2r": 82.5,
+    "duel_conf": 79.3,
+    "elbo_exact": 84.9,
+    "elbo_mc32_seed0": 83.5,
+    "elbo_mc128_seed0": 84.1
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 14.02,
+    "pll vs duel_conf": 16.27,
+    "pll vs elbo_exact": 9.2,
+    "duel_l2r vs duel_conf": 15.44,
+    "duel_l2r vs elbo_exact": 11.45,
+    "duel_conf vs elbo_exact": 13.78
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 11.11,
+    "K=128": 5.66
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 7.94,
+    "K=128": 3.97
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 4.053996205329895,
+    "l2r_max_abs_diff": 2.7096614837646484,
+    "pll_judgment_flips": 10,
+    "l2r_judgment_flips": 12
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 0.3434467315673828,
+    "max": 0.5042464733123779
+  },
+  "confidence_first_is_left_to_right": 0.0598,
+  "share_orders_good_wins": {
+    "mean": 0.8023,
+    "pairs_all_orders_agree": 0.124
+  },
+  "order_std_nats": {
+    "median": 2.191,
+    "p90": 2.933
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/startopts_dream_dev__start-eos__end-none
+
+##### run: startopts_dream_dev__start-eos__end-eos
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "2a5d9fd33f649742cbc45d12a54ce866ffaabe5b", "uncommitted_changes": false}, "prefix_ids": [151643], "suffix_ids": [151643], "prefix_text": "<|endoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 151666, "pairs": 2532}
+  n=3: 9 pairs done (0 s)
+  n=4: 99 pairs done (3 s)
+  n=5: 256 pairs done (16 s)
+  n=6: 534 pairs done (73 s)
+  n=7: 805 pairs done (247 s)
+  n=8: 829 pairs done (633 s)
+{
+  "pairs": 2532,
+  "table_rows_run": 713512,
+  "seconds": 633,
+  "accuracy_on_sample": {
+    "pll": 87.3,
+    "duel_l2r": 81.2,
+    "duel_conf": 80.4,
+    "elbo_exact": 84.5,
+    "elbo_mc32_seed0": 82.5,
+    "elbo_mc128_seed0": 83.8
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 14.49,
+    "pll vs duel_conf": 16.03,
+    "pll vs elbo_exact": 8.77,
+    "duel_l2r vs duel_conf": 16.55,
+    "duel_l2r vs elbo_exact": 11.49,
+    "duel_conf vs elbo_exact": 13.74
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 11.48,
+    "K=128": 5.74
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 8.14,
+    "K=128": 3.99
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 2.9894691109657288,
+    "l2r_max_abs_diff": 3.0350563526153564,
+    "pll_judgment_flips": 5,
+    "l2r_judgment_flips": 13
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 1.70480215549469,
+    "max": 2.467153310775757
+  },
+  "confidence_first_is_left_to_right": 0.0002,
+  "share_orders_good_wins": {
+    "mean": 0.7994,
+    "pairs_all_orders_agree": 0.1106
+  },
+  "order_std_nats": {
+    "median": 2.187,
+    "p90": 2.917
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/startopts_dream_dev__start-eos__end-eos
+
+##### run: startopts_dream_dev__start-bos+prompt__end-none
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "2a5d9fd33f649742cbc45d12a54ce866ffaabe5b", "uncommitted_changes": false}, "prefix_ids": [151665, 8420, 374, 264, 11652, 510], "suffix_ids": [], "prefix_text": "<|beginoftext|>Here is a sentence:\n", "suffix_text": "", "mask_token_id": 151666, "pairs": 2532}
+  n=3: 9 pairs done (0 s)
+  n=4: 99 pairs done (4 s)
+  n=5: 256 pairs done (24 s)
+  n=6: 534 pairs done (105 s)
+  n=7: 805 pairs done (348 s)
+  n=8: 829 pairs done (874 s)
+{
+  "pairs": 2532,
+  "table_rows_run": 713512,
+  "seconds": 874,
+  "accuracy_on_sample": {
+    "pll": 90.2,
+    "duel_l2r": 84.7,
+    "duel_conf": 83.9,
+    "elbo_exact": 87.9,
+    "elbo_mc32_seed0": 86.3,
+    "elbo_mc128_seed0": 87.8
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 11.57,
+    "pll vs duel_conf": 12.16,
+    "pll vs elbo_exact": 7.94,
+    "duel_l2r vs duel_conf": 6.28,
+    "duel_l2r vs elbo_exact": 8.93,
+    "duel_conf vs elbo_exact": 9.12
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 9.71,
+    "K=128": 4.98
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 6.99,
+    "K=128": 3.45
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 1.1297378111630678,
+    "l2r_max_abs_diff": 0.8375658988952637,
+    "pll_judgment_flips": 4,
+    "l2r_judgment_flips": 13
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 0.3074030876159668,
+    "max": 0.3204989433288574
+  },
+  "confidence_first_is_left_to_right": 0.331,
+  "share_orders_good_wins": {
+    "mean": 0.8495,
+    "pairs_all_orders_agree": 0.3092
+  },
+  "order_std_nats": {
+    "median": 1.744,
+    "p90": 2.365
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/startopts_dream_dev__start-bos+prompt__end-none
+
+##### run: startopts_dream_dev__start-bos+prompt__end-eos
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "2a5d9fd33f649742cbc45d12a54ce866ffaabe5b", "uncommitted_changes": false}, "prefix_ids": [151665, 8420, 374, 264, 11652, 510], "suffix_ids": [151643], "prefix_text": "<|beginoftext|>Here is a sentence:\n", "suffix_text": "<|endoftext|>", "mask_token_id": 151666, "pairs": 2532}
+  n=3: 9 pairs done (0 s)
+  n=4: 99 pairs done (5 s)
+  n=5: 256 pairs done (26 s)
+  n=6: 534 pairs done (112 s)
+  n=7: 805 pairs done (377 s)
+  n=8: 829 pairs done (936 s)
+{
+  "pairs": 2532,
+  "table_rows_run": 713512,
+  "seconds": 936,
+  "accuracy_on_sample": {
+    "pll": 90.1,
+    "duel_l2r": 83.5,
+    "duel_conf": 84.0,
+    "elbo_exact": 87.3,
+    "elbo_mc32_seed0": 86.3,
+    "elbo_mc128_seed0": 87.4
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 1,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 12.72,
+    "pll vs duel_conf": 12.4,
+    "pll vs elbo_exact": 7.74,
+    "duel_l2r vs duel_conf": 14.53,
+    "duel_l2r vs elbo_exact": 9.48,
+    "duel_conf vs elbo_exact": 10.27
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 9.59,
+    "K=128": 4.74
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 6.81,
+    "K=128": 3.38
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 1.0368522927165031,
+    "l2r_max_abs_diff": 0.8978668302297592,
+    "pll_judgment_flips": 5,
+    "l2r_judgment_flips": 8
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 1.0553964376449585,
+    "max": 1.4809370040893555
+  },
+  "confidence_first_is_left_to_right": 0.0012,
+  "share_orders_good_wins": {
+    "mean": 0.8467,
+    "pairs_all_orders_agree": 0.2824
+  },
+  "order_std_nats": {
+    "median": 1.897,
+    "p90": 2.515
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/startopts_dream_dev__start-bos+prompt__end-eos
+
+##### run: startopts_dream_dev__start-eos+prompt__end-none
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "adaa776e3c0a848148fd3312de301be08a3ebed2", "uncommitted_changes": false}, "prefix_ids": [151643, 8420, 374, 264, 11652, 510], "suffix_ids": [], "prefix_text": "<|endoftext|>Here is a sentence:\n", "suffix_text": "", "mask_token_id": 151666, "pairs": 2532}
+  n=3: 9 pairs done (0 s)
+  n=4: 99 pairs done (4 s)
+  n=5: 256 pairs done (24 s)
+  n=6: 534 pairs done (104 s)
+  n=7: 805 pairs done (348 s)
+  n=8: 829 pairs done (874 s)
+{
+  "pairs": 2532,
+  "table_rows_run": 713512,
+  "seconds": 874,
+  "accuracy_on_sample": {
+    "pll": 90.0,
+    "duel_l2r": 84.4,
+    "duel_conf": 84.5,
+    "elbo_exact": 88.1,
+    "elbo_mc32_seed0": 86.6,
+    "elbo_mc128_seed0": 87.4
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 10.86,
+    "pll vs duel_conf": 11.18,
+    "pll vs elbo_exact": 7.11,
+    "duel_l2r vs duel_conf": 6.32,
+    "duel_l2r vs elbo_exact": 8.25,
+    "duel_conf vs elbo_exact": 8.89
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 9.51,
+    "K=128": 4.8
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 6.91,
+    "K=128": 3.35
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 2.5775098502635956,
+    "l2r_max_abs_diff": 0.5998754501342773,
+    "pll_judgment_flips": 10,
+    "l2r_judgment_flips": 8
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 0.5539467334747314,
+    "max": 0.6113207340240479
+  },
+  "confidence_first_is_left_to_right": 0.1576,
+  "share_orders_good_wins": {
+    "mean": 0.8486,
+    "pairs_all_orders_agree": 0.3128
+  },
+  "order_std_nats": {
+    "median": 1.729,
+    "p90": 2.333
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/startopts_dream_dev__start-eos+prompt__end-none
+
+##### run: startopts_dream_dev__start-eos+prompt__end-eos
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "adaa776e3c0a848148fd3312de301be08a3ebed2", "uncommitted_changes": false}, "prefix_ids": [151643, 8420, 374, 264, 11652, 510], "suffix_ids": [151643], "prefix_text": "<|endoftext|>Here is a sentence:\n", "suffix_text": "<|endoftext|>", "mask_token_id": 151666, "pairs": 2532}
+  n=3: 9 pairs done (0 s)
+  n=4: 99 pairs done (5 s)
+  n=5: 256 pairs done (26 s)
+  n=6: 534 pairs done (112 s)
+  n=7: 805 pairs done (377 s)
+  n=8: 829 pairs done (935 s)
+{
+  "pairs": 2532,
+  "table_rows_run": 713512,
+  "seconds": 935,
+  "accuracy_on_sample": {
+    "pll": 90.2,
+    "duel_l2r": 84.1,
+    "duel_conf": 84.5,
+    "elbo_exact": 87.6,
+    "elbo_mc32_seed0": 86.1,
+    "elbo_mc128_seed0": 87.6
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 11.81,
+    "pll vs duel_conf": 11.41,
+    "pll vs elbo_exact": 7.58,
+    "duel_l2r vs duel_conf": 11.22,
+    "duel_l2r vs elbo_exact": 8.65,
+    "duel_conf vs elbo_exact": 8.89
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 9.64,
+    "K=128": 4.54
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 6.84,
+    "K=128": 3.19
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 2.4022920727729797,
+    "l2r_max_abs_diff": 1.1500167548656464,
+    "pll_judgment_flips": 4,
+    "l2r_judgment_flips": 14
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 1.0825458765029907,
+    "max": 1.3880969285964966
+  },
+  "confidence_first_is_left_to_right": 0.002,
+  "share_orders_good_wins": {
+    "mean": 0.8443,
+    "pairs_all_orders_agree": 0.2697
+  },
+  "order_std_nats": {
+    "median": 1.904,
+    "p90": 2.505
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/startopts_dream_dev__start-eos+prompt__end-eos
+peak GPU memory: 25.1 GB
+##### exit code: 0   done: Tue Dec  1 03:48:18 AM UTC 2026

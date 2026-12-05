@@ -1,0 +1,3 @@
+one_prefix_method,pairs,flip_pll|elbo_exact,flip_pll|duel_l2r,flip_elbo_exact|duel_l2r,flip_duel_l2r|duel_conf,acc_pll,acc_duel_l2r
+False,14093,9.2,15.7,12.8,17.1,85.8,78.4
+True,8708,6.9,12.9,10.6,13.3,90.1,84.9

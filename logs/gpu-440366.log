@@ -1,0 +1,177 @@
+host: DGX-H100-11  start: Tue Dec  1 02:07:32 AM UTC 2026
+NVIDIA H100 80GB HBM3, 81559 MiB, 0 MiB
+##### scripts/score_direct.py dream --subset dev --start eos --end eos --run-name direct_dream_dev  (env: dream)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.19it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:04,  2.05s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.97s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.42s/it]
+loaded dream in 23 s on NVIDIA H100 80GB HBM3
+
+##### run: direct_dream_dev__start-eos__end-eos
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA H100 80GB HBM3", "git": {"commit": "2a5d9fd33f649742cbc45d12a54ce866ffaabe5b", "uncommitted_changes": false}, "prefix_ids": [151643], "suffix_ids": [151643], "prefix_text": "<|endoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 151666, "pairs": 6700, "scores": ["pll", "l2r", "conf", "mc"]}
+  good n=3: 12 sentences done (2 s)
+  good n=4: 137 sentences done (17 s)
+  good n=5: 329 sentences done (57 s)
+  good n=6: 654 sentences done (151 s)
+  good n=7: 940 sentences done (300 s)
+  good n=8: 955 sentences done (468 s)
+  good n=9: 906 sentences done (641 s)
+  good n=10: 704 sentences done (791 s)
+  good n=11: 519 sentences done (909 s)
+  good n=12: 360 sentences done (997 s)
+  good n=13: 287 sentences done (1072 s)
+  good n=14: 179 sentences done (1123 s)
+  good n=15: 209 sentences done (1186 s)
+  good n=16: 133 sentences done (1229 s)
+  good n=17: 125 sentences done (1272 s)
+  good n=18: 99 sentences done (1307 s)
+  good n=19: 57 sentences done (1328 s)
+  good n=20: 44 sentences done (1346 s)
+  good n=21: 21 sentences done (1355 s)
+  good n=22: 14 sentences done (1361 s)
+  good n=23: 4 sentences done (1363 s)
+  good n=24: 5 sentences done (1366 s)
+  good n=25: 5 sentences done (1369 s)
+  good n=27: 1 sentences done (1370 s)
+  good n=29: 1 sentences done (1371 s)
+  bad n=3: 12 sentences done (1372 s)
+  bad n=4: 116 sentences done (1385 s)
+  bad n=5: 329 sentences done (1425 s)
+  bad n=6: 656 sentences done (1519 s)
+  bad n=7: 936 sentences done (1668 s)
+  bad n=8: 948 sentences done (1835 s)
+  bad n=9: 916 sentences done (2010 s)
+  bad n=10: 717 sentences done (2163 s)
+  bad n=11: 509 sentences done (2278 s)
+  bad n=12: 372 sentences done (2369 s)
+  bad n=13: 277 sentences done (2442 s)
+  bad n=14: 181 sentences done (2493 s)
+  bad n=15: 210 sentences done (2557 s)
+  bad n=16: 142 sentences done (2602 s)
+  bad n=17: 134 sentences done (2648 s)
+  bad n=18: 89 sentences done (2680 s)
+  bad n=19: 66 sentences done (2705 s)
+  bad n=20: 36 sentences done (2719 s)
+  bad n=21: 24 sentences done (2729 s)
+  bad n=22: 13 sentences done (2735 s)
+  bad n=23: 7 sentences done (2739 s)
+  bad n=24: 2 sentences done (2740 s)
+  bad n=25: 5 sentences done (2742 s)
+  bad n=26: 1 sentences done (2743 s)
+  bad n=28: 2 sentences done (2745 s)
+{
+  "pairs": 6700,
+  "model_calls": 7246057,
+  "seconds": 2745,
+  "by_length_group": {
+    "all": {
+      "pairs": 6700,
+      "accuracy": {
+        "pll": 81.15,
+        "duel_l2r": 76.33,
+        "duel_conf": 74.76,
+        "elbo_mc512": 78.88
+      },
+      "ties": {
+        "pll": 1,
+        "duel_l2r": 1,
+        "duel_conf": 1,
+        "elbo_mc512": 1
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 21.03,
+        "pll vs duel_conf": 21.76,
+        "pll vs elbo_mc512": 16.93,
+        "duel_l2r vs duel_conf": 17.3,
+        "duel_l2r vs elbo_mc512": 14.37,
+        "duel_conf vs elbo_mc512": 16.21
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 18.86,
+        "K=128": 10.91
+      }
+    },
+    "equal, <= 8 tokens": {
+      "pairs": 2532,
+      "accuracy": {
+        "pll": 87.2,
+        "duel_l2r": 81.08,
+        "duel_conf": 81.95,
+        "elbo_mc512": 84.36
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "duel_conf": 0,
+        "elbo_mc512": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 14.57,
+        "pll vs duel_conf": 14.1,
+        "pll vs elbo_mc512": 9.08,
+        "duel_l2r vs duel_conf": 14.45,
+        "duel_l2r vs elbo_mc512": 11.73,
+        "duel_conf vs elbo_mc512": 12.05
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 11.53,
+        "K=128": 5.38
+      }
+    },
+    "equal, > 8 tokens": {
+      "pairs": 3268,
+      "accuracy": {
+        "pll": 79.56,
+        "duel_l2r": 73.23,
+        "duel_conf": 70.13,
+        "elbo_mc512": 76.22
+      },
+      "ties": {
+        "pll": 1,
+        "duel_l2r": 1,
+        "duel_conf": 1,
+        "elbo_mc512": 1
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 20.47,
+        "pll vs duel_conf": 22.34,
+        "pll vs elbo_mc512": 15.64,
+        "duel_l2r vs duel_conf": 19.0,
+        "duel_l2r vs elbo_mc512": 16.4,
+        "duel_conf vs elbo_mc512": 18.57
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 20.39,
+        "K=128": 12.51
+      }
+    },
+    "unequal length": {
+      "pairs": 900,
+      "accuracy": {
+        "pll": 69.89,
+        "duel_l2r": 74.22,
+        "duel_conf": 71.33,
+        "elbo_mc512": 73.11
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "duel_conf": 0,
+        "elbo_mc512": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 41.22,
+        "pll vs duel_conf": 41.22,
+        "pll vs elbo_mc512": 43.67,
+        "duel_l2r vs duel_conf": 19.11,
+        "duel_l2r vs elbo_mc512": 14.44,
+        "duel_conf vs elbo_mc512": 19.33
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 33.95,
+        "K=128": 20.65
+      }
+    }
+  },
+  "confidence_first_is_left_to_right": 0.0049
+}
+saved: /mnt/home/minseo/new-project/results/runs/direct_dream_dev__start-eos__end-eos
+peak GPU memory: 46.1 GB
+##### exit code: 0   done: Tue Dec  1 02:53:52 AM UTC 2026

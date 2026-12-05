@@ -1,0 +1,12 @@
+phenomenon,pairs,full,left,right,none
+anaphor_agreement,1762,98.7,99.0,35.8,35.1
+argument_structure,2645,80.8,65.4,68.0,52.1
+binding,831,86.6,81.2,57.2,60.5
+control_raising,665,70.2,52.3,59.8,47.2
+determiner_noun_agreement,5045,96.6,71.0,73.1,49.5
+filler_gap_dependency,128,28.1,26.6,18.8,10.2
+irregular_forms,1678,95.1,71.4,71.2,40.9
+island_effects,250,86.0,85.6,79.2,0.4
+npi_licensing,2472,84.4,70.8,74.5,72.4
+quantifiers,714,95.1,80.0,85.2,69.0
+subject_verb_agreement,3034,94.2,70.2,71.3,48.1

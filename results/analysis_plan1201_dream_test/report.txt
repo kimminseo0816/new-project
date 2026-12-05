@@ -1,0 +1,158 @@
+model: dream | subset: test, start and end <|endoftext|> | pairs: 60300 | confidence-first in float32
+bootstrap: 2000 resamples of pairs, 95% intervals
+
+======================================================================================================================
+E1. Length effect or paradigm mix? Equal-length pairs, short (<= 8 tokens) against long (> 8)
+======================================================================================================================
+paradigms with at least 20 short and 20 long pairs: 50 of 67 (21341 short pairs, 17387 long pairs)
+                          all short  all long  shared short  shared long, short's mix  standardised diff        95% CI  mean within-paradigm diff       95% CI  paradigms long > short  sign test p  points per extra token      95% CI  
+outcome (%)                                                                                                                                                                                                                              
+flip pll|duel_l2r              14.6      20.2          14.8                      15.5                0.6  [-0.6, +1.9]                        0.9  [-0.3, +2.0]                  29/50        0.322                    0.32  [+0.1, +0.5]
+flip pll|elbo_mc512             8.7      14.9           8.8                      10.5                1.7  [+0.8, +2.7]                        2.4  [+1.5, +3.3]                  32/50        0.065                    0.76  [+0.6, +0.9]
+flip elbo_mc512|duel_l2r       12.2      15.5          12.4                      11.8               -0.6  [-1.6, +0.5]                       -0.7  [-1.7, +0.3]                  26/50        0.775                    0.08  [-0.1, +0.2]
+accuracy pll                   87.5      80.7          87.4                      86.4               -1.0  [-2.0, -0.1]                       -1.0  [-2.0, +0.0]                  21/50        0.322                   -0.08  [-0.3, +0.1]
+accuracy elbo_mc512            83.9      78.4          83.8                      84.2                0.4  [-0.6, +1.3]                        0.1  [-1.0, +1.1]                  29/50        0.144                   -0.11  [-0.3, +0.1]
+accuracy duel_l2r              80.9      75.4          80.7                      81.2                0.5  [-0.7, +1.7]                       -0.0  [-1.2, +1.1]                  25/50        1.000                   -0.06  [-0.2, +0.1]
+accuracy duel_conf             80.1      72.5          79.9                      79.4               -0.6  [-1.7, +0.5]                       -1.3  [-2.4, -0.1]                  16/50        0.021                   -0.26  [-0.5, -0.1]
+
+'all' = every equal-length pair. 'shared' = the paradigms above, weighted by their share of the short pairs.
+standardised diff = long minus short with the paradigm mix held fixed. Slope: all equal-length pairs, paradigm means removed.
+
+Per paradigm, flip pll|duel_l2r (%):
+                                                   short pairs  long pairs  flip pll|duel_l2r short  flip pll|duel_l2r long
+UID                                                                                                                        
+adjunct_island                                             116         784                      9.5                    17.9
+anaphor_number_agreement                                   863          37                      3.9                    13.5
+animate_subject_passive                                    227         450                      9.7                    18.7
+animate_subject_trans                                      458          54                      9.8                    13.0
+causative                                                  409          94                     25.4                    25.5
+coordinate_structure_constraint_object_extraction          610         290                     13.0                    32.4
+determiner_noun_agreement_1                                688         108                      2.6                     0.0
+determiner_noun_agreement_2                                763         137                      6.6                     3.6
+determiner_noun_agreement_irregular_1                      559          74                     12.5                    12.2
+determiner_noun_agreement_irregular_2                      758         142                     11.6                     9.2
+determiner_noun_agreement_with_adj_2                       518         382                     10.2                     6.8
+determiner_noun_agreement_with_adj_irregular_1             385         225                      8.3                    10.2
+determiner_noun_agreement_with_adj_irregular_2             523         377                     12.8                    10.1
+determiner_noun_agreement_with_adjective_1                 492         306                      5.9                     3.9
+distractor_agreement_relational_noun                       145         681                     17.2                    18.4
+distractor_agreement_relative_clause                        37         769                     35.1                    30.3
+drop_argument                                              359          24                     22.8                    25.0
+existential_there_quantifiers_1                            495         405                      4.8                     6.4
+existential_there_quantifiers_2                            489         411                     31.7                    33.3
+existential_there_subject_raising                           28         737                      7.1                    13.0
+intransitive                                               377          33                     20.4                    12.1
+irregular_past_participle_adjectives                       856          44                      5.3                     2.3
+irregular_past_participle_verbs                            851          22                     14.2                     0.0
+irregular_plural_subject_verb_agreement_1                  616         170                     12.7                    14.7
+irregular_plural_subject_verb_agreement_2                  691          39                     16.1                    15.4
+left_branch_island_echo_question                           436          58                     25.9                    32.8
+left_branch_island_simple_question                         805          95                     16.0                    24.2
+matrix_question_npi_licensor_present                       441         135                     32.7                    32.6
+npi_present_1                                              605         295                     30.4                    31.2
+npi_present_2                                              710         190                     26.2                    28.9
+only_npi_licensor_present                                  628         272                     14.3                     9.2
+passive_1                                                  176         358                     15.9                    18.2
+passive_2                                                  471          68                     13.6                    10.3
+principle_A_c_command                                       41         859                     41.5                    25.3
+principle_A_case_1                                          82         818                      0.0                     0.5
+principle_A_case_2                                         197         572                     10.7                     8.9
+principle_A_domain_1                                       111         789                      8.1                     8.5
+principle_A_domain_2                                       272         628                     27.9                    27.5
+principle_A_domain_3                                       146         233                     32.9                    38.2
+principle_A_reconstruction                                 439         461                     23.2                    34.5
+regular_plural_subject_verb_agreement_1                    691         104                     11.6                     7.7
+regular_plural_subject_verb_agreement_2                    759          34                     15.0                    14.7
+sentential_negation_npi_licensor_present                   456         444                      2.0                     2.3
+superlative_quantifiers_1                                  183         717                     33.3                    32.1
+superlative_quantifiers_2                                  187         713                     25.1                    28.1
+tough_vs_raising_1                                         397         438                     15.4                    16.4
+tough_vs_raising_2                                         172         666                     12.8                    19.5
+transitive                                                 280         188                     19.6                    20.2
+wh_island                                                  243         657                     21.0                    22.8
+wh_vs_that_with_gap                                        100         800                     21.0                    26.5
+
+======================================================================================================================
+E2. Flips against the Monte Carlo ELBO with the sampling noise taken out
+======================================================================================================================
+                     pairs  raw flips %  noise-corrected %  sure flips % (|ELBO margin| > 2 SE, other > 0.5)  flips against the exact ELBO %
+other score group                                                                                                                           
+pll         short    22801          8.7                9.0                                               3.7                             8.3
+            long     29395         14.9               15.6                                               5.5                             NaN
+            unequal   8104         44.6               44.1                                              22.0                             NaN
+duel_l2r    short    22801         12.2               12.5                                               5.4                            12.0
+            long     29395         15.5               16.1                                               4.9                             NaN
+            unequal   8104         16.6               18.3                                               2.4                             NaN
+duel_conf   short    22801         11.8               11.9                                               5.0                            11.5
+            long     29395         17.9               18.5                                               6.6                             NaN
+            unequal   8104         19.2               20.7                                               4.1                             NaN
+
+noise-corrected = expected share of pairs where the noise-free ELBO and the other score disagree, taking the ELBO margin as
+normal with its paired standard error. Check: on short pairs it should match the last column (the exact ELBO from the table).
+
+Raw numbers by the number of Monte Carlo samples K (the 512 samples cut into 512/K chunks, averaged over chunks):
+      ELBO accuracy %               flips vs pll %               flips vs duel_l2r %              
+group            long short unequal           long short unequal                long short unequal
+K                                                                                                 
+32               74.3  82.2    65.0           20.6  12.0    44.2                20.9  14.9    28.4
+64               76.0  83.2    67.6           18.4  10.5    43.8                18.7  13.7    24.5
+128              77.2  83.7    69.8           16.7   9.5    43.9                17.2  13.0    20.9
+256              78.0  83.8    71.4           15.5   9.0    44.3                16.1  12.5    18.3
+512              78.4  83.9    72.2           14.9   8.7    44.6                15.5  12.2    16.6
+
+======================================================================================================================
+E3-1. Pairs of unequal length: score sums against per-token means
+======================================================================================================================
+pairs: good sentence longer 3403, bad sentence longer 4701
+                           good sentence longer  bad sentence longer  all unequal  gap (bad longer - good longer)          95% CI
+score      compared as                                                                                                           
+pll        sum                             93.4                 53.5         70.2                           -39.9  [-41.5, -38.2]
+           mean per token                  98.2                 29.5         58.4                           -68.7  [-70.0, -67.3]
+elbo_mc512 sum                             44.9                 91.9         72.2                            47.0  [+45.1, +48.9]
+           mean per token                  97.3                 26.9         56.5                           -70.4  [-71.7, -68.9]
+duel_l2r   sum                             50.2                 91.0         73.9                            40.9  [+39.0, +42.6]
+           mean per token                  95.3                 32.7         59.0                           -62.6  [-64.0, -61.1]
+duel_conf  sum                             48.2                 86.1         70.2                            37.9  [+36.0, +39.8]
+           mean per token                  94.0                 29.6         56.6                           -64.4  [-65.9, -62.9]
+qwen       sum                             64.2                 90.9         79.7                            26.7  [+24.8, +28.5]
+           mean per token                  97.4                 35.0         61.2                           -62.4  [-63.8, -61.0]
+
+Accuracy (%). A score with no length bias has a gap near the one that comes from the paradigms alone; qwen (a true
+left-to-right probability, compared as a sum) shows what that looks like. The two subsets hold different paradigms.
+
+For reference, accuracy on equal-length pairs: pll 83.7, elbo_mc512 80.8, duel_l2r 77.8, duel_conf 75.8
+
+Paradigms with at least 20 unequal-length pairs (accuracy %, scores compared as sums):
+                                                pairs  good longer %   pll  elbo_mc512  duel_l2r  duel_conf   qwen
+UID                                                                                                               
+expletive_it_object_raising                     616.0           42.0  77.3        73.7      74.7       72.6   76.6
+principle_A_domain_3                            521.0           59.7  70.8        63.3      59.7       60.7   72.6
+drop_argument                                   517.0           17.4  66.9        77.0      80.1       68.3   80.1
+intransitive                                    490.0           33.9  71.2        70.2      76.5       68.4   82.4
+transitive                                      432.0           44.0  72.5        83.8      85.0       82.2   88.0
+left_branch_island_echo_question                406.0           74.6  80.0        42.4      46.6       40.4   56.9
+causative                                       397.0           59.7  79.8        60.7      59.9       60.2   68.5
+animate_subject_trans                           388.0           24.7  83.5        88.1      89.4       86.9   86.9
+inchoative                                      378.0           64.6  75.4        41.5      51.9       46.6   65.9
+passive_1                                       366.0           19.7  57.7        89.9      87.4       86.6   88.3
+passive_2                                       361.0           17.7  74.2        88.1      83.9       88.4   88.4
+ellipsis_n_bar_2                                355.0           91.3  96.1        90.1      93.5       87.3   90.1
+matrix_question_npi_licensor_present            324.0           11.1  35.5        65.4      71.3       62.3   64.5
+determiner_noun_agreement_with_adj_irregular_1  290.0           52.4  79.7        61.7      60.3       61.7   76.9
+existential_there_object_raising                270.0           20.0  42.2        81.1      82.2       78.9   87.8
+determiner_noun_agreement_irregular_1           267.0           44.2  69.3        73.0      78.3       69.7   89.1
+animate_subject_passive                         223.0           25.6  51.1        78.0      77.6       80.3   79.4
+only_npi_scope                                  213.0            0.0  36.2        64.3      72.3       57.3   84.0
+irregular_plural_subject_verb_agreement_2       170.0           38.2  46.5        70.0      74.7       67.6   84.1
+existential_there_subject_raising               135.0           39.3  77.8        90.4      89.6       91.1   92.6
+principle_A_case_2                              131.0           55.7  83.2        87.8      84.0       84.7   87.8
+irregular_plural_subject_verb_agreement_1       114.0           61.4  66.7        76.3      76.3       67.5   89.5
+regular_plural_subject_verb_agreement_2         107.0           57.0  94.4        64.5      61.7       58.9   86.9
+regular_plural_subject_verb_agreement_1         105.0           57.1  73.3        69.5      71.4       65.7   87.6
+determiner_noun_agreement_1                     104.0           44.2  78.8        90.4      78.8       83.7   99.0
+determiner_noun_agreement_with_adjective_1      102.0           44.1  82.4        86.3      92.2       85.3   96.1
+distractor_agreement_relative_clause             94.0           52.1  55.3        56.4      58.5       61.7   67.0
+distractor_agreement_relational_noun             74.0           58.1  77.0        67.6      73.0       70.3   85.1
+tough_vs_raising_1                               65.0          100.0  72.3        12.3      20.0       13.8   16.9
+tough_vs_raising_2                               62.0            0.0  90.3        98.4      98.4       98.4   98.4
+irregular_past_participle_verbs                  27.0            0.0  22.2       100.0      96.3       96.3  100.0

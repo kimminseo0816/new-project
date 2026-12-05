@@ -1,0 +1,10 @@
+other score,group,pairs,raw flips %,noise-corrected %,"sure flips % (|ELBO margin| > 2 SE, other > 0.5)",flips against the exact ELBO %
+pll,short,2532,9.1,9.3,3.9,8.8
+pll,long,3268,15.6,16.2,5.7,
+pll,unequal,900,43.7,42.5,21.6,
+duel_l2r,short,2532,11.7,11.9,5.0,11.8
+duel_l2r,long,3268,16.4,16.8,5.0,
+duel_l2r,unequal,900,14.4,17.1,3.0,
+duel_conf,short,2532,12.2,12.4,5.3,12.0
+duel_conf,long,3268,18.4,18.7,6.2,
+duel_conf,unequal,900,19.0,20.2,3.4,

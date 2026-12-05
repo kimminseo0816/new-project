@@ -1,0 +1,4 @@
+group,pairs,flips,flip %,critical terms differ in sign %,"PLL right, its critical term right %",PLL right among flips %,"l2r critical term wrong, PLL critical term right %"
+short,2149,210,9.77,37.62,53.33,79.52,31.9
+long,1869,289,15.46,32.18,35.64,66.78,25.95
+all,4018,499,12.42,34.47,43.09,72.14,28.46

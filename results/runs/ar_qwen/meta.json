@@ -1,0 +1,41 @@
+{
+  "run": "ar_qwen",
+  "method": "ar",
+  "model": "qwen",
+  "repo": "Qwen/Qwen2.5-7B",
+  "dtype": "bf16",
+  "batch_size": 512,
+  "seed": 0,
+  "args": {
+    "method": "ar",
+    "model": "qwen",
+    "per_paradigm": 0,
+    "sample": 0,
+    "max_len": 8,
+    "start": "auto",
+    "end": "none",
+    "prompt_text": "Here is a sentence:\n",
+    "subset": "all",
+    "append_eos": false,
+    "dtype": null,
+    "batch_size": 512,
+    "seed": 0,
+    "mc_k": [
+      32,
+      128
+    ],
+    "mc_seeds": 20,
+    "run_name": null
+  },
+  "git": {
+    "commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627",
+    "uncommitted_changes": true
+  },
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.2",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "started": "2026-11-20 10:48:31 KST",
+  "start_token_id": 151643,
+  "start_token": "<|endoftext|>",
+  "append_eos": false
+}

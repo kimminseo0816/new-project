@@ -1,0 +1,21 @@
+UID,short pairs,long pairs,flip pll|duel_l2r short,flip pll|duel_l2r long,flip pll|elbo_mc512 short,flip pll|elbo_mc512 long,flip elbo_mc512|duel_l2r short,flip elbo_mc512|duel_l2r long,accuracy pll short,accuracy pll long,accuracy elbo_mc512 short,accuracy elbo_mc512 long,accuracy duel_l2r short,accuracy duel_l2r long,accuracy duel_conf short,accuracy duel_conf long
+animate_subject_passive,29,50,6.9,12.0,3.4,14.0,3.4,10.0,96.6,86.0,93.1,80.0,89.7,86.0,93.1,74.0
+coordinate_structure_constraint_object_extraction,69,31,1.4,6.5,4.3,16.1,5.8,9.7,94.2,93.5,89.9,77.4,95.7,87.1,87.0,71.0
+determiner_noun_agreement_with_adj_2,65,35,9.2,5.7,3.1,2.9,6.2,8.6,98.5,94.3,98.5,91.4,92.3,88.6,92.3,77.1
+determiner_noun_agreement_with_adj_irregular_2,56,44,12.5,6.8,7.1,0.0,5.4,6.8,96.4,100.0,92.9,100.0,87.5,93.2,83.9,97.7
+determiner_noun_agreement_with_adjective_1,66,26,7.6,0.0,4.5,0.0,6.1,0.0,97.0,100.0,98.5,100.0,92.4,100.0,92.4,100.0
+existential_there_quantifiers_1,64,36,6.2,5.6,1.6,2.8,7.8,2.8,98.4,97.2,100.0,100.0,92.2,97.2,96.9,94.4
+existential_there_quantifiers_2,53,47,15.1,31.9,20.8,19.1,17.0,25.5,15.1,34.0,17.0,23.4,0.0,6.4,13.2,25.5
+matrix_question_npi_licensor_present,56,23,32.1,34.8,17.9,17.4,17.9,17.4,85.7,73.9,67.9,56.5,60.7,47.8,66.1,47.8
+npi_present_1,74,26,23.0,26.9,27.0,15.4,12.2,19.2,66.2,73.1,66.2,65.4,67.6,53.8,63.5,65.4
+only_npi_licensor_present,63,37,1.6,5.4,0.0,2.7,1.6,2.7,100.0,97.3,100.0,100.0,98.4,97.3,100.0,91.9
+principle_A_case_2,30,49,6.7,6.1,0.0,4.1,6.7,6.1,100.0,95.9,100.0,91.8,93.3,93.9,93.3,85.7
+principle_A_domain_2,37,63,21.6,27.0,10.8,15.9,21.6,20.6,86.5,69.8,91.9,69.8,70.3,55.6,83.8,57.1
+principle_A_domain_3,28,25,50.0,48.0,14.3,24.0,42.9,32.0,75.0,64.0,75.0,64.0,53.6,48.0,75.0,52.0
+principle_A_reconstruction,44,56,38.6,42.9,22.7,41.1,25.0,26.8,45.5,37.5,45.5,39.3,65.9,51.8,65.9,46.4
+sentential_negation_npi_licensor_present,52,48,1.9,0.0,1.9,0.0,0.0,0.0,98.1,100.0,100.0,100.0,100.0,100.0,100.0,100.0
+superlative_quantifiers_1,20,80,35.0,52.5,10.0,15.0,35.0,55.0,90.0,86.2,100.0,86.2,65.0,43.8,75.0,60.0
+superlative_quantifiers_2,21,79,33.3,26.6,0.0,12.7,33.3,26.6,81.0,79.7,81.0,82.3,66.7,68.4,90.5,73.4
+tough_vs_raising_1,44,54,22.7,11.1,13.6,16.7,18.2,13.0,63.6,79.6,59.1,70.4,72.7,75.9,59.1,63.0
+tough_vs_raising_2,20,73,15.0,16.4,10.0,9.6,15.0,12.3,100.0,93.2,90.0,86.3,85.0,82.2,80.0,83.6
+wh_island,29,71,6.9,18.3,10.3,18.3,10.3,11.3,89.7,71.8,93.1,84.5,96.6,87.3,86.2,78.9

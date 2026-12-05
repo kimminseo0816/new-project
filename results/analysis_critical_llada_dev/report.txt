@@ -1,0 +1,112 @@
+model: llada | subset: dev | equal-length pairs differing at exactly one position: 4018 (short 2149, long 1869)
+check: left-to-right terms before c should be exactly 0; largest absolute value 3.12e-01
+
+====================================================================================================
+A1. Accuracy (%) of each part of the margin alone (part > 0), and of the whole margin
+====================================================================================================
+group score  pairs  critical token  tokens before c  tokens after c  context (before + after)  whole margin  judgment = sign of critical term  mean critical term (nats)  mean context term (nats)
+short   pll   2149           90.51            76.92           72.45                     89.58         93.67                             93.02                       3.44                      3.75
+short   l2r   2149           73.52              NaN           71.06                     71.06         87.90                             79.57                       1.78                      1.52
+short  elbo   2149           81.67            77.06           73.57                     92.51         91.48                             88.69                       1.68                      1.72
+ long   pll   1869           79.94            63.67           66.83                     78.06         83.84                             86.68                       2.98                      2.64
+ long   l2r   1869           67.79              NaN           66.08                     66.08         78.65                             81.22                       1.59                      1.43
+ long  elbo   1869           72.50            69.56           70.30                     84.06         81.38                             88.66                       1.61                      1.35
+  all   pll   4018           85.59            70.76           69.84                     84.22         89.10                             90.07                       3.23                      3.23
+  all   l2r   4018           70.86              NaN           68.74                     68.74         83.60                             80.34                       1.69                      1.48
+  all  elbo   4018           77.40            73.57           72.05                     88.58         86.78                             88.68                       1.65                      1.55
+(left-to-right has no 'before' part: those terms are zero by construction)
+
+====================================================================================================
+A2. Pairs where PLL and left-to-right disagree: which part differs in sign?
+====================================================================================================
+group  pairs  flips  flip %  critical terms differ in sign %  PLL right, its critical term right %  PLL right among flips %  l2r critical term wrong, PLL critical term right %
+short   2149    210    9.77                            37.62                                 53.33                    79.52                                               31.90
+ long   1869    289   15.46                            32.18                                 35.64                    66.78                                               25.95
+  all   4018    499   12.42                            34.47                                 43.09                    72.14                                               28.46
+
+====================================================================================================
+A3. Critical-token accuracy (%) by phenomenon: whole sentence (PLL) against left context only (left-to-right)
+====================================================================================================
+                                 pairs  crit, whole sentence  crit, left only  PLL context part  l2r after part    PLL    l2r
+phenomenon                group                                                                                              
+anaphor_agreement         long       1                 100.0            100.0               0.0             0.0  100.0  100.0
+                          short    199                  99.0             99.5              92.5            25.1   99.5   99.0
+argument_structure        long     111                  88.3             82.0              72.1            66.7   87.4   88.3
+                          short    302                  80.8             65.6              85.4            80.5   89.1   83.4
+binding                   long     383                  81.7             82.5              74.7            48.3   84.6   82.0
+                          short     96                  88.5             84.4              85.4            40.6   90.6   81.2
+control_raising           long     300                  85.3             64.0              78.3            77.3   87.7   81.3
+                          short     69                  71.0             62.3              78.3            73.9   76.8   78.3
+determiner_noun_agreement long     152                  96.1             71.7              96.7            84.9   98.0   94.1
+                          short    587                  96.9             70.7              98.1            87.9   99.0   94.5
+filler_gap_dependency     long     388                  57.7             50.0              78.6            71.6   72.7   62.9
+                          short     12                  25.0             16.7              50.0            58.3   41.7   25.0
+irregular_forms           long       6                 100.0             66.7             100.0            66.7  100.0   66.7
+                          short    188                  95.2             76.1              92.6            66.0   98.4   80.9
+island_effects            long      71                  85.9             53.5              66.2            91.5   71.8   87.3
+                          short     29                  82.8             89.7              82.8            79.3   89.7   96.6
+npi_licensing             long     130                  90.8             69.2              76.2            67.7   90.0   82.3
+                          short    270                  82.2             71.9              77.4            70.4   84.1   78.5
+quantifiers               long     115                  86.1             55.7              69.6            67.8   85.2   77.4
+                          short     85                  92.9             80.0              85.9            62.4   94.1   85.9
+subject_verb_agreement    long     212                  81.1             79.2              82.1            48.1   84.4   77.4
+                          short    312                  94.2             67.9              91.3            74.0   96.8   91.3
+
+====================================================================================================
+A4. Critical-token accuracy (%) by position of c (thirds), whole sentence against left context only
+====================================================================================================
+              pairs  crit, whole sentence  crit, left only   gap
+group third                                                     
+long  start     672                  78.3             61.5  16.8
+      middle    742                  82.5             66.7  15.8
+      end       455                  78.2             78.9  -0.7
+short start     595                  91.9             67.4  24.5
+      middle    824                  87.7             65.0  22.7
+      end       730                  92.5             88.1   4.4
+
+gap (whole sentence minus left only, points) with paradigm means removed:
+third  start  middle   end
+group                     
+long    15.5    17.3  12.2
+short   12.3    14.8  14.8
+
+====================================================================================================
+B1. Preference for the grammatical token at c, by what the model sees (tables, <= 8 tokens)
+====================================================================================================
+pairs: 2149 | check: alt_good equals logp_bad wherever c is masked, largest difference 0.00e+00
+                                      accuracy %  mean preference (nats)
+whole sentence (PLL's critical term)       90.46                    3.44
+left context only (left-to-right's)        73.29                    1.78
+right context only                         68.82                    1.35
+nothing visible                            52.49                    0.20
+
+left only right while whole sentence wrong: 1.7% | whole sentence right while left only wrong: 18.9%
+
+====================================================================================================
+B2. By phenomenon (accuracy %, tables)
+====================================================================================================
+                           pairs  full  left  right  none
+phenomenon                                               
+anaphor_agreement            199  99.0  99.5   39.7  39.2
+argument_structure           302  80.1  65.2   64.2  48.3
+binding                       96  88.5  84.4   56.2  55.2
+control_raising               69  71.0  62.3   65.2  46.4
+determiner_noun_agreement    587  96.9  70.7   75.8  52.0
+filler_gap_dependency         12  25.0  16.7   25.0  16.7
+irregular_forms              188  95.2  74.5   70.7  46.8
+island_effects                29  82.8  89.7   75.9   0.0
+npi_licensing                270  82.6  71.9   74.4  77.8
+quantifiers                   85  92.9  80.0   85.9  63.5
+subject_verb_agreement       312  94.2  67.6   73.7  51.3
+
+====================================================================================================
+B3. Share of mask patterns under which the grammatical token is preferred at c, by number of visible tokens (mean over pairs, %)
+====================================================================================================
+visible     0     1     2     3     4     5     6     7
+n                                                      
+3        36.4  50.0  72.7   NaN   NaN   NaN   NaN   NaN
+4        47.6  58.1  72.3  85.5   NaN   NaN   NaN   NaN
+5        52.0  58.5  69.4  79.5  88.7   NaN   NaN   NaN
+6        54.4  61.0  69.1  78.2  85.9  93.2   NaN   NaN
+7        55.4  60.4  66.3  72.9  79.1  85.3  91.3   NaN
+8        49.3  57.7  63.8  68.4  73.4  79.1  84.2  89.4

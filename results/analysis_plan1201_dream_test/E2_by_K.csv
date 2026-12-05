@@ -1,0 +1,8 @@
+,ELBO accuracy %,ELBO accuracy %,ELBO accuracy %,flips vs pll %,flips vs pll %,flips vs pll %,flips vs duel_l2r %,flips vs duel_l2r %,flips vs duel_l2r %
+group,long,short,unequal,long,short,unequal,long,short,unequal
+K,,,,,,,,,
+32,74.3,82.2,65.0,20.6,12.0,44.2,20.9,14.9,28.4
+64,76.0,83.2,67.6,18.4,10.5,43.8,18.7,13.7,24.5
+128,77.2,83.7,69.8,16.7,9.5,43.9,17.2,13.0,20.9
+256,78.0,83.8,71.4,15.5,9.0,44.3,16.1,12.5,18.3
+512,78.4,83.9,72.2,14.9,8.7,44.6,15.5,12.2,16.6

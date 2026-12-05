@@ -1,0 +1,169 @@
+group: table_dream_test | primary setting: start-eos__end-eos | pairs: 22801 | settings: 1
+Held-out pairs (not in the development subset): equal-length pairs of at most 8 tokens.
+
+====================================================================================================
+A. Accuracy (%) and cross-score flip rate (%) by phenomenon, primary setting
+====================================================================================================
+                           pairs  acc_pll  acc_elbo_exact  acc_duel_l2r  acc_duel_conf  flip_pll|elbo_exact  flip_pll|duel_l2r  flip_elbo_exact|duel_l2r  flip_duel_l2r|duel_conf
+anaphor_agreement           1756     98.5            99.4          95.8           97.0                  1.5                5.1                       3.8                      4.6
+argument_structure          3274     81.1            76.1          76.1           72.8                 15.0               17.9                      14.0                     16.8
+binding                     1288     75.5            73.2          73.2           68.9                 11.3               21.2                      18.9                     21.4
+control_raising              598     73.1            66.1          67.9           64.9                 11.7               14.2                      10.9                     18.7
+determiner_noun_agreement   4686     97.5            95.6          90.9           90.5                  3.6                8.7                       6.9                      9.8
+filler_gap_dependency        136     49.3            47.1          50.0           47.8                  9.6               16.9                      13.2                     18.4
+irregular_forms             1707     93.8            92.7          90.6           87.6                  4.3                9.6                       8.8                     13.2
+island_effects              2223     85.3            78.8          73.9           72.1                 10.2               17.4                      14.0                     20.4
+npi_licensing               2840     80.5            73.4          70.6           67.0                 14.2               21.6                      17.1                     23.4
+quantifiers                 1354     67.3            67.8          66.5           65.3                  9.4               21.2                      20.4                     21.9
+subject_verb_agreement      2939     95.7            93.2          84.8           88.1                  5.1               14.4                      11.3                     14.7
+ALL                        22801     87.4            84.2          80.9           79.5                  8.3               14.6                      12.0                     15.7
+
+Paradigms with the highest PLL vs left-to-right flip rate (at least 20 pairs):
+                                      pairs  acc_pll  acc_elbo_exact  acc_duel_l2r  acc_duel_conf  flip_pll|duel_l2r
+UID                                                                                                                 
+principle_A_c_command                  41.0     48.8            56.1          65.9           51.2               41.5
+distractor_agreement_relative_clause   37.0     73.0            70.3          70.3           73.0               35.1
+superlative_quantifiers_1             183.0     77.0            94.0          71.0           79.2               33.3
+principle_A_domain_3                  146.0     80.1            80.8          62.3           61.6               32.9
+matrix_question_npi_licensor_present  441.0     82.1            59.9          61.7           44.0               32.7
+existential_there_quantifiers_2       489.0     22.5            18.2          34.2           29.2               31.7
+npi_present_1                         605.0     59.8            49.9          50.6           42.5               30.4
+principle_A_domain_2                  272.0     89.3            89.7          73.9           72.8               27.9
+npi_present_2                         710.0     69.6            61.4          61.7           56.5               26.2
+left_branch_island_echo_question      436.0     54.8            40.1          39.4           41.3               25.9
+causative                             409.0     82.4            76.3          73.1           73.6               25.4
+superlative_quantifiers_2             187.0     90.4            90.4          70.6           65.8               25.1
+
+====================================================================================================
+B. Flip rate (%) by pair property, primary setting
+====================================================================================================
+
+by position of the first differing token:
+              pairs  flip_pll|elbo_exact  flip_pll|duel_l2r  flip_elbo_exact|duel_l2r  flip_duel_l2r|duel_conf  acc_pll  acc_duel_l2r
+position                                                                                                                             
+start third    8274                  8.4               16.2                      13.4                     18.7     86.8          77.9
+middle third   8297                  9.8               16.3                      13.4                     17.2     84.3          78.0
+end third      6230                  6.3               10.3                       8.2                      9.6     92.6          88.6
+
+by number of differing token positions:
+        pairs  flip_pll|elbo_exact  flip_pll|duel_l2r  flip_elbo_exact|duel_l2r  flip_duel_l2r|duel_conf  acc_pll  acc_duel_l2r
+n_diff                                                                                                                         
+1       18252                  6.8               12.8                      10.3                     13.5     90.9          84.3
+2        1250                 15.4               20.6                      18.6                     21.8     76.2          74.1
+3+       3299                 14.1               22.5                      18.9                     25.5     72.6          64.4
+
+by sentence length in tokens:
+          pairs  flip_pll|elbo_exact  flip_pll|duel_l2r  flip_elbo_exact|duel_l2r  flip_duel_l2r|duel_conf  acc_pll  acc_duel_l2r
+n_tokens                                                                                                                         
+3            86                 16.3               19.8                      22.1                     32.6     67.4          59.3
+4           908                 11.6               22.9                      17.7                     21.0     85.7          71.8
+5          2323                  9.1               15.6                      13.3                     14.5     88.0          80.9
+6          5013                  7.3               13.4                      11.1                     13.5     89.7          82.3
+7          7227                  7.4               13.2                      10.6                     16.7     88.1          82.4
+8          7244                  9.1               15.5                      12.7                     15.6     85.5          79.8
+
+by BLiMP one_prefix flag (pairs share a prefix):
+                   pairs  flip_pll|elbo_exact  flip_pll|duel_l2r  flip_elbo_exact|duel_l2r  flip_duel_l2r|duel_conf  acc_pll  acc_duel_l2r
+one_prefix_method                                                                                                                         
+False              14093                  9.2               15.7                      12.8                     17.1     85.8          78.4
+True                8708                  6.9               12.9                      10.6                     13.3     90.1          84.9
+
+====================================================================================================
+C. How large are the margins? (margin = score(good) - score(bad), nats), primary setting
+====================================================================================================
+                         pll  elbo_exact  duel_l2r  duel_conf
+|margin| quantile 0.05  0.79        0.35      0.31       0.32
+|margin| quantile 0.1   1.60        0.67      0.62       0.64
+|margin| quantile 0.25  3.66        1.60      1.52       1.60
+|margin| quantile 0.5   6.63        2.96      3.05       3.14
+|margin| quantile 0.75  9.81        4.40      4.84       4.92
+
+Flips between two scores, and how many survive a margin threshold:
+                       flips  flip_%  median smaller |margin|  % of pairs flipping with both |margins| > 0.25  % of pairs flipping with both |margins| > 0.5  % of pairs flipping with both |margins| > 1.0  % of pairs flipping with both |margins| > 2.0
+scores                                                                                                                                                                                                                                                    
+pll | elbo_exact        1898     8.3                     0.50                                             5.9                                            4.2                                            1.9                                            0.3
+pll | duel_l2r          3337    14.6                     0.81                                            11.9                                            9.7                                            6.1                                            2.3
+elbo_exact | duel_l2r   2731    12.0                     0.49                                             8.5                                            6.0                                            2.7                                            0.4
+duel_l2r | duel_conf    3573    15.7                     0.65                                            12.0                                            9.3                                            5.3                                            1.5
+
+====================================================================================================
+D. Monte Carlo ELBO read from the tables: seed noise by K, two samplers, primary setting
+====================================================================================================
+seed-flip = two seeds disagree on a pair. Both sentences of a pair share their masks. 'official' = LLaDA's batch-of-16 scheme.
+        seed-flip %          flips against exact ELBO %         
+sampler independent official                independent official
+K                                                               
+16            15.89    15.16                      11.30    10.84
+32            11.24    10.86                       7.98     7.77
+64             7.99     7.69                       5.63     5.50
+128            5.70     5.54                       4.06     4.03
+256            3.98     3.88                       2.79     2.86
+512            2.79     2.71                       1.96     2.09
+
+Bias of the official sampler (what it converges to, minus the exact ELBO), nats per sentence:
+           pairs  mean bias  mean |bias|  max |bias|  judgments changed by the bias alone
+n_tokens                                                                                 
+3           86.0     0.0787       0.0848      0.2075                                  0.0
+4          908.0    -0.4312       0.4413      1.3161                                 19.0
+5         2323.0     0.0920       0.0942      0.3004                                 10.0
+6         5013.0    -0.2494       0.2500      0.7123                                 11.0
+7         7227.0     0.1704       0.1704      0.4261                                 16.0
+8         7244.0    -1.1816       1.1817      2.5890                                 85.0
+all lengths: mean |bias| 0.5119, max |bias| 2.5890, judgments changed 141 of 22801
+
+====================================================================================================
+E. Accuracy change (points) from the context, by phenomenon
+====================================================================================================
+                           pairs
+phenomenon                      
+anaphor_agreement           1756
+argument_structure          3274
+binding                     1288
+control_raising              598
+determiner_noun_agreement   4686
+filler_gap_dependency        136
+irregular_forms             1707
+island_effects              2223
+npi_licensing               2840
+quantifiers                 1354
+subject_verb_agreement      2939
+
+====================================================================================================
+F. Flip rate (%) between scores, in every setting
+====================================================================================================
+                    pll|elbo_exact  pll|duel_l2r  elbo_exact|duel_l2r  duel_l2r|duel_conf  pll|duel_conf  elbo_exact|duel_conf
+setting                                                                                                                       
+start-eos__end-eos             8.3          14.6                 12.0                15.7           15.3                  12.0
+range over settings:
+                       min   max
+pll|elbo_exact         8.3   8.3
+pll|duel_l2r          14.6  14.6
+elbo_exact|duel_l2r   12.0  12.0
+duel_l2r|duel_conf    15.7  15.7
+pll|duel_conf         15.3  15.3
+elbo_exact|duel_conf  12.0  12.0
+
+====================================================================================================
+G. Share of unmasking orders under which the grammatical sentence wins, primary setting
+====================================================================================================
+share_orders_good_wins
+0 (never)       0.2
+0 to 0.25       7.2
+0.25 to 0.5     8.6
+0.5 to 0.75    12.4
+0.75 to <1     61.3
+1 (always)     10.3
+mean share: 0.796 | pairs where a majority of orders is right: 83.9% | left-to-right right: 80.9%
+                           mean share  pairs where all orders agree
+phenomenon                                                         
+anaphor_agreement               0.954                         0.258
+argument_structure              0.721                         0.121
+binding                         0.685                         0.034
+control_raising                 0.631                         0.057
+determiner_noun_agreement       0.902                         0.089
+filler_gap_dependency           0.462                         0.000
+irregular_forms                 0.868                         0.145
+island_effects                  0.710                         0.005
+npi_licensing                   0.701                         0.053
+quantifiers                     0.695                         0.113
+subject_verb_agreement          0.875                         0.167

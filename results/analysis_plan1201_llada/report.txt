@@ -1,0 +1,114 @@
+model: llada | development subset, start and end <|endoftext|> | pairs: 6700 | confidence-first in float32
+bootstrap: 2000 resamples of pairs, 95% intervals
+
+======================================================================================================================
+E1. Length effect or paradigm mix? Equal-length pairs, short (<= 8 tokens) against long (> 8)
+======================================================================================================================
+paradigms with at least 20 short and 20 long pairs: 20 of 67 (920 short pairs, 953 long pairs)
+                          all short  all long  shared short  shared long, short's mix  standardised diff        95% CI  mean within-paradigm diff        95% CI  paradigms long > short  sign test p  points per extra token      95% CI  
+outcome (%)                                                                                                                                                                                                                               
+flip pll|duel_l2r              11.9      20.2          15.2                      16.6                1.4  [-2.0, +4.9]                        1.8   [-1.7, +5.4]                  11/20        0.824                    0.55  [+0.1, +1.1]
+flip pll|elbo_mc512             7.3      14.6           9.5                      11.3                1.8  [-1.0, +4.8]                        3.2   [+0.4, +6.2]                  12/20        0.503                    0.73  [+0.3, +1.2]
+flip elbo_mc512|duel_l2r        9.4      16.5          12.1                      12.8                0.8  [-2.2, +4.0]                        0.8   [-2.5, +4.2]                  10/20        1.000                    0.18  [-0.2, +0.7]
+accuracy pll                   90.6      81.1          83.6                      82.5               -1.1  [-4.2, +2.0]                       -2.5   [-5.6, +0.7]                   6/20        0.115                   -0.06  [-0.6, +0.4]
+accuracy elbo_mc512            87.8      78.3          82.4                      78.8               -3.5  [-6.9, -0.2]                       -4.5   [-7.8, -1.2]                   5/20        0.143                   -0.39  [-0.9, +0.1]
+accuracy duel_l2r              84.0      73.1          78.4                      74.9               -3.4  [-7.0, +0.2]                       -4.1   [-7.8, -0.3]                   7/20        0.359                   -0.35  [-0.9, +0.2]
+accuracy duel_conf             85.2      72.8          79.7                      73.6               -6.1  [-9.7, -2.3]                       -7.6  [-11.2, -3.7]                   6/20        0.167                   -0.50  [-1.0, +0.1]
+
+'all' = every equal-length pair. 'shared' = the paradigms above, weighted by their share of the short pairs.
+standardised diff = long minus short with the paradigm mix held fixed. Slope: all equal-length pairs, paradigm means removed.
+
+Per paradigm, flip pll|duel_l2r (%):
+                                                   short pairs  long pairs  flip pll|duel_l2r short  flip pll|duel_l2r long
+UID                                                                                                                        
+animate_subject_passive                                     29          50                      6.9                    12.0
+coordinate_structure_constraint_object_extraction           69          31                      1.4                     6.5
+determiner_noun_agreement_with_adj_2                        65          35                      9.2                     5.7
+determiner_noun_agreement_with_adj_irregular_2              56          44                     12.5                     6.8
+determiner_noun_agreement_with_adjective_1                  66          26                      7.6                     0.0
+existential_there_quantifiers_1                             64          36                      6.2                     5.6
+existential_there_quantifiers_2                             53          47                     15.1                    31.9
+matrix_question_npi_licensor_present                        56          23                     32.1                    34.8
+npi_present_1                                               74          26                     23.0                    26.9
+only_npi_licensor_present                                   63          37                      1.6                     5.4
+principle_A_case_2                                          30          49                      6.7                     6.1
+principle_A_domain_2                                        37          63                     21.6                    27.0
+principle_A_domain_3                                        28          25                     50.0                    48.0
+principle_A_reconstruction                                  44          56                     38.6                    42.9
+sentential_negation_npi_licensor_present                    52          48                      1.9                     0.0
+superlative_quantifiers_1                                   20          80                     35.0                    52.5
+superlative_quantifiers_2                                   21          79                     33.3                    26.6
+tough_vs_raising_1                                          44          54                     22.7                    11.1
+tough_vs_raising_2                                          20          73                     15.0                    16.4
+wh_island                                                   29          71                      6.9                    18.3
+
+======================================================================================================================
+E2. Flips against the Monte Carlo ELBO with the sampling noise taken out
+======================================================================================================================
+                     pairs  raw flips %  noise-corrected %  sure flips % (|ELBO margin| > 2 SE, other > 0.5)  flips against the exact ELBO %
+other score group                                                                                                                           
+pll         short     2671          7.3                7.3                                               2.8                             6.7
+            long      3195         14.6               15.3                                               4.9                             NaN
+            unequal    834         38.0               38.1                                              18.6                             NaN
+duel_l2r    short     2671          9.4                9.5                                               4.0                             8.7
+            long      3195         16.5               17.0                                               6.1                             NaN
+            unequal    834         15.6               17.2                                               2.6                             NaN
+duel_conf   short     2671          8.6                8.7                                               3.9                             8.4
+            long      3195         16.4               17.3                                               6.0                             NaN
+            unequal    834         20.3               21.2                                               4.6                             NaN
+
+noise-corrected = expected share of pairs where the noise-free ELBO and the other score disagree, taking the ELBO margin as
+normal with its paired standard error. Check: on short pairs it should match the last column (the exact ELBO from the table).
+
+Raw numbers by the number of Monte Carlo samples K (the 512 samples cut into 512/K chunks, averaged over chunks):
+      ELBO accuracy %               flips vs pll %               flips vs duel_l2r %              
+group            long short unequal           long short unequal                long short unequal
+K                                                                                                 
+32               74.2  86.6    69.0           20.1   9.4    40.1                21.5  11.7    28.1
+64               75.9  87.6    73.1           17.9   8.1    39.4                19.6  10.6    23.6
+128              76.8  87.8    76.4           16.5   7.7    38.1                18.0   9.7    20.0
+256              77.5  87.9    79.0           15.2   7.3    38.1                16.7   9.4    17.1
+512              78.3  87.8    79.6           14.6   7.3    38.0                16.5   9.4    15.6
+
+======================================================================================================================
+E3-1. Pairs of unequal length: score sums against per-token means
+======================================================================================================================
+pairs: good sentence longer 302, bad sentence longer 532
+                           good sentence longer  bad sentence longer  all unequal  gap (bad longer - good longer)          95% CI
+score      compared as                                                                                                           
+pll        sum                             95.0                 55.3         69.7                           -39.8  [-44.7, -34.8]
+           mean per token                  98.3                 33.3         56.8                           -65.1  [-69.3, -60.8]
+elbo_mc512 sum                             58.3                 91.7         79.6                            33.5  [+27.5, +39.3]
+           mean per token                  97.4                 31.8         55.5                           -65.6  [-69.8, -61.3]
+duel_l2r   sum                             57.6                 88.7         77.5                            31.1  [+24.7, +37.2]
+           mean per token                  96.0                 31.4         54.8                           -64.6  [-69.0, -60.2]
+duel_conf  sum                             59.6                 85.5         76.1                            25.9  [+19.9, +32.0]
+           mean per token                  94.4                 37.4         58.0                           -57.0  [-61.6, -52.0]
+qwen       sum                             66.6                 91.7         82.6                            25.2  [+19.7, +31.0]
+           mean per token                  90.7                 42.7         60.1                           -48.1  [-53.5, -42.8]
+
+Accuracy (%). A score with no length bias has a gap near the one that comes from the paradigms alone; qwen (a true
+left-to-right probability, compared as a sum) shows what that looks like. The two subsets hold different paradigms.
+
+For reference, accuracy on equal-length pairs: pll 85.5, elbo_mc512 82.6, duel_l2r 78.1, duel_conf 78.5
+
+Paradigms with at least 20 unequal-length pairs (accuracy %, scores compared as sums):
+                                                pairs  good longer %   pll  elbo_mc512  duel_l2r  duel_conf  qwen
+UID                                                                                                              
+expletive_it_object_raising                      75.0           32.0  77.3        82.7      85.3       84.0  86.7
+drop_argument                                    63.0            7.9  52.4        90.5      82.5       79.4  90.5
+animate_subject_trans                            52.0           13.5  90.4        94.2      90.4       92.3  84.6
+intransitive                                     48.0           16.7  77.1        77.1      83.3       72.9  89.6
+transitive                                       47.0           40.4  74.5        87.2      87.2       87.2  91.5
+principle_A_domain_3                             47.0           53.2  59.6        63.8      46.8       63.8  61.7
+passive_2                                        45.0           33.3  64.4        77.8      77.8       68.9  84.4
+causative                                        42.0           59.5  81.0        71.4      76.2       71.4  81.0
+left_branch_island_echo_question                 39.0           56.4  84.6        76.9      59.0       76.9  59.0
+ellipsis_n_bar_2                                 38.0           92.1  97.4        92.1      94.7       92.1  92.1
+passive_1                                        36.0           22.2  44.4        88.9      77.8       77.8  88.9
+inchoative                                       35.0           62.9  80.0        51.4      45.7       48.6  60.0
+determiner_noun_agreement_with_adj_irregular_1   29.0           41.4  82.8        69.0      86.2       79.3  89.7
+existential_there_object_raising                 24.0            8.3  33.3        87.5      95.8       83.3  87.5
+animate_subject_passive                          21.0           38.1  76.2        71.4      76.2       76.2  61.9
+matrix_question_npi_licensor_present             21.0            0.0  23.8        57.1      47.6       66.7  61.9
+principle_A_case_2                               21.0           23.8  52.4        81.0      61.9       85.7  76.2

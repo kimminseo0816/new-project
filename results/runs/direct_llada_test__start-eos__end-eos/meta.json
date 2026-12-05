@@ -1,0 +1,47 @@
+{
+  "run": "direct_llada_test__start-eos__end-eos",
+  "method": "direct",
+  "model": "llada",
+  "repo": "GSAI-ML/LLaDA-8B-Base",
+  "dtype": "bf16",
+  "batch_size": 512,
+  "seed": 0,
+  "args": {
+    "model": "llada",
+    "scores": "pll,l2r,conf,mc",
+    "subset": "test",
+    "per_paradigm": 0,
+    "start": "eos",
+    "end": "eos",
+    "mc_k": 512,
+    "dtype": null,
+    "batch_size": 512,
+    "seed": 0,
+    "run_name": "direct_llada_test",
+    "method": "direct"
+  },
+  "git": {
+    "commit": "033ee3fc034c7f228ea23323b3acb027b040ee6f",
+    "uncommitted_changes": false
+  },
+  "torch": "2.5.1+cu124",
+  "transformers": "4.38.2",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "started": "2026-12-01 04:25:26 UTC",
+  "prefix_ids": [
+    126081
+  ],
+  "suffix_ids": [
+    126081
+  ],
+  "prefix_text": "<|endoftext|>",
+  "suffix_text": "<|endoftext|>",
+  "mask_token_id": 126336,
+  "pairs": 60300,
+  "scores": [
+    "pll",
+    "l2r",
+    "conf",
+    "mc"
+  ]
+}

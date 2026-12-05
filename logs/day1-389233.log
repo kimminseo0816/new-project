@@ -1,0 +1,246 @@
+host: A100-Zebra  start: Tue Nov 17 02:53:45 AM UTC 2026
+name, memory.total [MiB], memory.used [MiB], driver_version
+NVIDIA A100 80GB PCIe, 81920 MiB, 0 MiB, 580.95.05
+dream env: 2.5.1+cu124 4.46.2 True
+llada env: 2.5.1+cu124 4.38.2 True
+
+##### token_stats qwen  (env: dream)  02:54:16
+{
+  "tokenizer": "qwen",
+  "pairs": 67000,
+  "tokens_min": 3,
+  "tokens_median": 9,
+  "tokens_p90": 15,
+  "tokens_p99": 20,
+  "tokens_max": 30,
+  "tokens_mean": 9.59,
+  "share_pairs_equal_length": 0.8656,
+  "share_pairs_both_le_6_tokens": 0.1595,
+  "share_pairs_equal_and_le_6_tokens": 0.1377,
+  "share_pairs_both_le_8_tokens": 0.4385,
+  "share_pairs_equal_and_le_8_tokens": 0.3781,
+  "share_pairs_both_le_10_tokens": 0.6854,
+  "share_pairs_equal_and_le_10_tokens": 0.5931,
+  "share_pairs_both_le_12_tokens": 0.8205,
+  "share_pairs_equal_and_le_12_tokens": 0.7145,
+  "share_pairs_both_le_14_tokens": 0.8921,
+  "share_pairs_equal_and_le_14_tokens": 0.7786,
+  "share_pairs_both_le_16_tokens": 0.9422,
+  "share_pairs_equal_and_le_16_tokens": 0.8217
+}
+
+10 paradigms with the lowest share of equal-length pairs:
+                                  mean_len_good  max_len  share_equal_len
+UID                                                                      
+expletive_it_object_raising              16.623       29            0.310
+drop_argument                             5.667       12            0.423
+principle_A_domain_3                      9.260       19            0.424
+intransitive                              5.934       12            0.458
+transitive                                8.192       17            0.524
+left_branch_island_echo_question          7.441       13            0.548
+causative                                 7.466       13            0.559
+animate_subject_trans                     6.908       12            0.562
+inchoative                                5.613       12            0.582
+passive_2                                 6.549       13            0.595
+
+Example row: {'UID': 'adjunct_island', 'sentence_good': 'Who should Derek hug after shocking Richard?', 'sentence_bad': 'Who should Derek hug Richard after shocking?'}
+##### exit code: 0
+
+##### token_stats dream  (env: dream)  02:54:34
+{
+  "tokenizer": "dream",
+  "pairs": 67000,
+  "tokens_min": 3,
+  "tokens_median": 9,
+  "tokens_p90": 15,
+  "tokens_p99": 20,
+  "tokens_max": 30,
+  "tokens_mean": 9.59,
+  "share_pairs_equal_length": 0.8656,
+  "share_pairs_both_le_6_tokens": 0.1595,
+  "share_pairs_equal_and_le_6_tokens": 0.1377,
+  "share_pairs_both_le_8_tokens": 0.4385,
+  "share_pairs_equal_and_le_8_tokens": 0.3781,
+  "share_pairs_both_le_10_tokens": 0.6854,
+  "share_pairs_equal_and_le_10_tokens": 0.5931,
+  "share_pairs_both_le_12_tokens": 0.8205,
+  "share_pairs_equal_and_le_12_tokens": 0.7145,
+  "share_pairs_both_le_14_tokens": 0.8921,
+  "share_pairs_equal_and_le_14_tokens": 0.7786,
+  "share_pairs_both_le_16_tokens": 0.9422,
+  "share_pairs_equal_and_le_16_tokens": 0.8217
+}
+
+10 paradigms with the lowest share of equal-length pairs:
+                                  mean_len_good  max_len  share_equal_len
+UID                                                                      
+expletive_it_object_raising              16.623       29            0.310
+drop_argument                             5.667       12            0.423
+principle_A_domain_3                      9.260       19            0.424
+intransitive                              5.934       12            0.458
+transitive                                8.192       17            0.524
+left_branch_island_echo_question          7.441       13            0.548
+causative                                 7.466       13            0.559
+animate_subject_trans                     6.908       12            0.562
+inchoative                                5.613       12            0.582
+passive_2                                 6.549       13            0.595
+
+Example row: {'UID': 'adjunct_island', 'sentence_good': 'Who should Derek hug after shocking Richard?', 'sentence_bad': 'Who should Derek hug Richard after shocking?'}
+##### exit code: 0
+
+##### token_stats llada  (env: llada)  02:54:44
+/mnt/home/minseo/envs/llada/lib/python3.11/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+{
+  "tokenizer": "llada",
+  "pairs": 67000,
+  "tokens_min": 3,
+  "tokens_median": 9,
+  "tokens_p90": 14,
+  "tokens_p99": 20,
+  "tokens_max": 30,
+  "tokens_mean": 9.43,
+  "share_pairs_equal_length": 0.875,
+  "share_pairs_both_le_6_tokens": 0.1776,
+  "share_pairs_equal_and_le_6_tokens": 0.1525,
+  "share_pairs_both_le_8_tokens": 0.4599,
+  "share_pairs_equal_and_le_8_tokens": 0.3977,
+  "share_pairs_both_le_10_tokens": 0.7004,
+  "share_pairs_equal_and_le_10_tokens": 0.6114,
+  "share_pairs_both_le_12_tokens": 0.8284,
+  "share_pairs_equal_and_le_12_tokens": 0.7284,
+  "share_pairs_both_le_14_tokens": 0.8991,
+  "share_pairs_equal_and_le_14_tokens": 0.7921,
+  "share_pairs_both_le_16_tokens": 0.9475,
+  "share_pairs_equal_and_le_16_tokens": 0.8344
+}
+
+10 paradigms with the lowest share of equal-length pairs:
+                             mean_len_good  max_len  share_equal_len
+UID                                                                 
+expletive_it_object_raising         16.318       29            0.318
+drop_argument                        5.451       12            0.415
+intransitive                         5.726       12            0.467
+animate_subject_trans                6.682       13            0.479
+principle_A_domain_3                 8.968       19            0.510
+transitive                           7.962       17            0.517
+passive_2                            6.414       13            0.580
+passive_1                            9.703       18            0.593
+causative                            7.224       13            0.596
+inchoative                           5.460       11            0.602
+
+Example row: {'UID': 'adjunct_island', 'sentence_good': 'Who should Derek hug after shocking Richard?', 'sentence_bad': 'Who should Derek hug Richard after shocking?'}
+##### exit code: 0
+
+##### smoke_test gpt2  (env: dream)  02:54:59
+torch 2.5.1+cu124 | cuda available: True
+transformers 4.46.2
+gpu: NVIDIA A100 80GB PCIe
+loaded gpt2 in 17 s | parameters: 0.12 B | GPU memory after load: 0.5 GB
+next token after the prefix: [(' Paris', 0.064), (' London', 0.046), (' Amsterdam', 0.034), (' New', 0.032), (' Berlin', 0.026)]
+start token: 50256 ('<|endoftext|>', from tokenizer.bos_token_id)
+good=-25.83 bad=-32.51  'The cats are sleeping.' vs 'The cats is sleeping.'
+good=-45.32 bad=-48.64  'The boy who likes the girls is tall.' vs 'The boy who likes the girls are tall.'
+RESULT: PASS
+peak GPU memory: 0.5 GB
+##### exit code: 0
+
+##### smoke_test qwen  (env: dream)  02:55:21
+torch 2.5.1+cu124 | cuda available: True
+transformers 4.46.2
+gpu: NVIDIA A100 80GB PCIe
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:10<00:30, 10.19s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:22<00:22, 11.47s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:35<00:11, 11.99s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:43<00:00, 10.43s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:43<00:00, 10.80s/it]
+loaded qwen in 200 s | parameters: 7.62 B | GPU memory after load: 15.3 GB
+next token after the prefix: [(' Paris', 0.412), (' ____', 0.161), (' __', 0.111), (' ______', 0.049), (' ___', 0.041)]
+start token: 151643 ('<|endoftext|>', from config.bos_token_id)
+good=-22.50 bad=-27.82  'The cats are sleeping.' vs 'The cats is sleeping.'
+good=-39.67 bad=-41.41  'The boy who likes the girls is tall.' vs 'The boy who likes the girls are tall.'
+RESULT: PASS
+peak GPU memory: 15.3 GB
+##### exit code: 0
+
+##### smoke_test dream  (env: dream)  02:58:46
+A new version of the following files was downloaded from https://huggingface.co/Dream-org/Dream-v0-Base-7B:
+- generation_utils.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+torch 2.5.1+cu124 | cuda available: True
+transformers 4.46.2
+gpu: NVIDIA A100 80GB PCIe
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:12<00:36, 12.27s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:26<00:27, 13.63s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:39<00:13, 13.36s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:40<00:00,  8.18s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:40<00:00, 10.03s/it]
+loaded dream in 199 s | parameters: 7.62 B | GPU memory after load: 15.3 GB
+default tokenization, first 4 ids: [785, 468, 3092, 301] -> ['The', ' E', 'iff', 'el']
+tokenizer.bos_token_id: 151665 | config.bos_token_id: 151643
+mask_token_id: 151666
+start token candidates: [('tokenizer.bos_token_id', 151665, '<|beginoftext|>'), ('config.bos_token_id', 151643, '<|endoftext|>')]
+[start=tokenizer.bos_token_id] input: ['<|beginoftext|>', 'The', ' E', 'iff', 'el', ' Tower', ' is', ' located', ' in', ' the', ' city', ' of', '<|mask|>', ',', ' the', ' capital', ' of', ' France', '.']
+[start=tokenizer.bos_token_id] top-5 at the masked position (shift=True): [(' Paris', 0.999), (' paris', 0.0), ('Paris', 0.0), (' France', 0.0), (' Lyon', 0.0)]
+[start=tokenizer.bos_token_id] top-5 at the masked position (shift=False): [(',', 0.988), ('.', 0.003), (' Paris', 0.003), (' ,', 0.001), (' the', 0.001)]
+[start=config.bos_token_id] input: ['<|endoftext|>', 'The', ' E', 'iff', 'el', ' Tower', ' is', ' located', ' in', ' the', ' city', ' of', '<|mask|>', ',', ' the', ' capital', ' of', ' France', '.']
+[start=config.bos_token_id] top-5 at the masked position (shift=True): [(' Paris', 0.999), (' paris', 0.0), ('Paris', 0.0), (' France', 0.0), (' Lyon', 0.0)]
+[start=config.bos_token_id] top-5 at the masked position (shift=False): [(',', 0.987), ('.', 0.003), (' Paris', 0.002), (' ,', 0.002), (' the', 0.001)]
+RESULT: PASS ('Paris' in top-5)
+Expected: shift=True gives 'Paris'; shift=False gives the NEXT token (',').
+If the start candidates give different top-5 probabilities, note which is higher.
+peak GPU memory: 15.3 GB
+##### exit code: 0
+
+##### smoke_test llada  (env: llada)  03:02:10
+/mnt/home/minseo/envs/llada/lib/python3.11/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+/mnt/home/minseo/envs/llada/lib/python3.11/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+torch 2.5.1+cu124 | cuda available: True
+transformers 4.38.2
+gpu: NVIDIA A100 80GB PCIe
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:25<02:07, 25.46s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [01:05<02:16, 34.16s/it]Loading checkpoint shards:  50%|█████     | 3/6 [01:43<01:48, 36.01s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [02:23<01:14, 37.46s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [02:57<00:36, 36.31s/it]Loading checkpoint shards: 100%|██████████| 6/6 [03:23<00:00, 32.75s/it]Loading checkpoint shards: 100%|██████████| 6/6 [03:23<00:00, 33.95s/it]
+loaded llada in 223 s | parameters: 8.02 B | GPU memory after load: 16.0 GB
+default tokenization, first 4 ids: [678, 505, 120037, 28838] -> ['The', ' E', 'iffel', ' Tower']
+tokenizer.bos_token_id: 126080 | config.bos_token_id: None
+mask_token_id: 126336
+start token candidates: [('tokenizer.bos_token_id', 126080, '<|startoftext|>'), ('tokenizer.eos_token_id', 126081, '<|endoftext|>')]
+[no start token] input: ['The', ' E', 'iffel', ' Tower', ' is', ' located', ' in', ' the', ' city', ' of', '<|mdm_mask|>', ',', ' the', ' capital', ' of', ' France', '.']
+[no start token] top-5 at the masked position (prediction): [(' Paris', 1.0), ('巴黎', 0.0), ('Paris', 0.0), (' France', 0.0), (' Lyon', 0.0)]
+[start=tokenizer.bos_token_id] input: ['<|startoftext|>', 'The', ' E', 'iffel', ' Tower', ' is', ' located', ' in', ' the', ' city', ' of', '<|mdm_mask|>', ',', ' the', ' capital', ' of', ' France', '.']
+[start=tokenizer.bos_token_id] top-5 at the masked position (prediction): [(' Paris', 1.0), ('巴黎', 0.0), ('Paris', 0.0), (' France', 0.0), (' Lyon', 0.0)]
+RESULT: PASS ('Paris' in top-5)
+peak GPU memory: 16.0 GB
+##### exit code: 0
+
+##### throughput qwen  (env: dream)  03:05:57
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 13.87it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:13<00:00,  3.98s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:13<00:00,  3.39s/it]
+gpu: NVIDIA A100 80GB PCIe | memory after load: 15.3 GB
+batch 32: 810 sentences/s | 9,723 tokens/s | peak memory 15.4 GB
+batch 128: 989 sentences/s | 11,865 tokens/s | peak memory 15.9 GB
+batch 512: 1,071 sentences/s | 12,848 tokens/s | peak memory 17.5 GB
+batch 2048: 1,096 sentences/s | 13,155 tokens/s | peak memory 24.3 GB
+##### exit code: 0
+
+##### throughput dream  (env: dream)  03:08:17
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 12.35it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.91it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.81it/s]
+gpu: NVIDIA A100 80GB PCIe | memory after load: 15.3 GB
+batch 32: 804 sentences/s | 9,651 tokens/s | peak memory 15.5 GB
+batch 128: 975 sentences/s | 11,700 tokens/s | peak memory 16.2 GB
+batch 512: 1,053 sentences/s | 12,633 tokens/s | peak memory 19.0 GB
+batch 2048: 1,086 sentences/s | 13,030 tokens/s | peak memory 30.2 GB
+
+ESTIMATE: full BLiMP, all 6 scores, dream: about 7 GPU-hours (at 1,086 sentences/s, 12-token inputs)
+##### exit code: 0
+
+##### throughput llada  (env: llada)  03:09:12
+/mnt/home/minseo/envs/llada/lib/python3.11/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/mnt/home/minseo/envs/llada/lib/python3.11/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:01<00:05,  1.03s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [00:02<00:04,  1.16s/it]Loading checkpoint shards:  50%|█████     | 3/6 [00:03<00:03,  1.19s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:04<00:02,  1.20s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:06<00:01,  1.27s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:07<00:00,  1.17s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:07<00:00,  1.18s/it]
+gpu: NVIDIA A100 80GB PCIe | memory after load: 16.0 GB
+batch 32: 758 sentences/s | 9,094 tokens/s | peak memory 16.1 GB
+batch 128: 875 sentences/s | 10,500 tokens/s | peak memory 16.4 GB
+batch 512: 917 sentences/s | 11,001 tokens/s | peak memory 17.6 GB
+batch 2048: 944 sentences/s | 11,330 tokens/s | peak memory 22.5 GB
+
+ESTIMATE: full BLiMP, all 6 scores, llada: about 8 GPU-hours (at 944 sentences/s, 12-token inputs)
+##### exit code: 0
+
+done: Tue Nov 17 03:10:18 AM UTC 2026

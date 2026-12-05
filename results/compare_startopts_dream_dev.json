@@ -1,0 +1,444 @@
+{
+  "group": "startopts_dream_dev",
+  "pairs": 2532,
+  "per_run": [
+    {
+      "run": "start-bos__end-eos",
+      "acc_pll": 88.7,
+      "acc_duel_l2r": 81.8,
+      "acc_duel_conf": 80.8,
+      "acc_elbo_exact": 85.2,
+      "seed_flip_K128": 5.48,
+      "all_masked_conf_range": 1.7279,
+      "conf_is_l2r": 0.0,
+      "all_orders_agree": 0.141,
+      "order_std": 2.203,
+      "batch_diff_max": 2.959
+    },
+    {
+      "run": "start-bos__end-none",
+      "acc_pll": 89.3,
+      "acc_duel_l2r": 82.1,
+      "acc_duel_conf": 79.5,
+      "acc_elbo_exact": 85.7,
+      "seed_flip_K128": 5.52,
+      "all_masked_conf_range": 0.3497,
+      "conf_is_l2r": 0.002,
+      "all_orders_agree": 0.1544,
+      "order_std": 2.106,
+      "batch_diff_max": 3.133
+    },
+    {
+      "run": "start-bos+prompt__end-eos",
+      "acc_pll": 90.1,
+      "acc_duel_l2r": 83.5,
+      "acc_duel_conf": 84.0,
+      "acc_elbo_exact": 87.3,
+      "seed_flip_K128": 4.74,
+      "all_masked_conf_range": 1.0554,
+      "conf_is_l2r": 0.0012,
+      "all_orders_agree": 0.2824,
+      "order_std": 1.897,
+      "batch_diff_max": 1.037
+    },
+    {
+      "run": "start-bos+prompt__end-none",
+      "acc_pll": 90.2,
+      "acc_duel_l2r": 84.7,
+      "acc_duel_conf": 83.9,
+      "acc_elbo_exact": 87.9,
+      "seed_flip_K128": 4.98,
+      "all_masked_conf_range": 0.3074,
+      "conf_is_l2r": 0.331,
+      "all_orders_agree": 0.3092,
+      "order_std": 1.744,
+      "batch_diff_max": 1.13
+    },
+    {
+      "run": "start-eos__end-eos",
+      "acc_pll": 87.3,
+      "acc_duel_l2r": 81.2,
+      "acc_duel_conf": 80.4,
+      "acc_elbo_exact": 84.5,
+      "seed_flip_K128": 5.74,
+      "all_masked_conf_range": 1.7048,
+      "conf_is_l2r": 0.0002,
+      "all_orders_agree": 0.1106,
+      "order_std": 2.187,
+      "batch_diff_max": 3.035
+    },
+    {
+      "run": "start-eos__end-none",
+      "acc_pll": 88.2,
+      "acc_duel_l2r": 82.5,
+      "acc_duel_conf": 79.3,
+      "acc_elbo_exact": 84.9,
+      "seed_flip_K128": 5.66,
+      "all_masked_conf_range": 0.3434,
+      "conf_is_l2r": 0.0598,
+      "all_orders_agree": 0.124,
+      "order_std": 2.191,
+      "batch_diff_max": 4.054
+    },
+    {
+      "run": "start-eos+prompt__end-eos",
+      "acc_pll": 90.2,
+      "acc_duel_l2r": 84.1,
+      "acc_duel_conf": 84.5,
+      "acc_elbo_exact": 87.6,
+      "seed_flip_K128": 4.54,
+      "all_masked_conf_range": 1.0825,
+      "conf_is_l2r": 0.002,
+      "all_orders_agree": 0.2697,
+      "order_std": 1.904,
+      "batch_diff_max": 2.402
+    },
+    {
+      "run": "start-eos+prompt__end-none",
+      "acc_pll": 90.0,
+      "acc_duel_l2r": 84.4,
+      "acc_duel_conf": 84.5,
+      "acc_elbo_exact": 88.1,
+      "seed_flip_K128": 4.8,
+      "all_masked_conf_range": 0.5539,
+      "conf_is_l2r": 0.1576,
+      "all_orders_agree": 0.3128,
+      "order_std": 1.729,
+      "batch_diff_max": 2.578
+    }
+  ],
+  "flips_between_runs": {
+    "pll": {
+      "start-bos__end-eos": {
+        "start-bos__end-eos": 0.0,
+        "start-bos__end-none": 7.6,
+        "start-bos+prompt__end-eos": 7.4,
+        "start-bos+prompt__end-none": 8.1,
+        "start-eos__end-eos": 6.7,
+        "start-eos__end-none": 8.1,
+        "start-eos+prompt__end-eos": 7.7,
+        "start-eos+prompt__end-none": 7.9
+      },
+      "start-bos__end-none": {
+        "start-bos__end-eos": 7.6,
+        "start-bos__end-none": 0.0,
+        "start-bos+prompt__end-eos": 7.0,
+        "start-bos+prompt__end-none": 6.2,
+        "start-eos__end-eos": 7.8,
+        "start-eos__end-none": 6.2,
+        "start-eos+prompt__end-eos": 7.0,
+        "start-eos+prompt__end-none": 6.1
+      },
+      "start-bos+prompt__end-eos": {
+        "start-bos__end-eos": 7.4,
+        "start-bos__end-none": 7.0,
+        "start-bos+prompt__end-eos": 0.0,
+        "start-bos+prompt__end-none": 4.3,
+        "start-eos__end-eos": 8.5,
+        "start-eos__end-none": 8.5,
+        "start-eos+prompt__end-eos": 2.0,
+        "start-eos+prompt__end-none": 4.7
+      },
+      "start-bos+prompt__end-none": {
+        "start-bos__end-eos": 8.1,
+        "start-bos__end-none": 6.2,
+        "start-bos+prompt__end-eos": 4.3,
+        "start-bos+prompt__end-none": 0.0,
+        "start-eos__end-eos": 8.7,
+        "start-eos__end-none": 7.7,
+        "start-eos+prompt__end-eos": 4.5,
+        "start-eos+prompt__end-none": 2.6
+      },
+      "start-eos__end-eos": {
+        "start-bos__end-eos": 6.7,
+        "start-bos__end-none": 7.8,
+        "start-bos+prompt__end-eos": 8.5,
+        "start-bos+prompt__end-none": 8.7,
+        "start-eos__end-eos": 0.0,
+        "start-eos__end-none": 7.8,
+        "start-eos+prompt__end-eos": 8.5,
+        "start-eos+prompt__end-none": 8.2
+      },
+      "start-eos__end-none": {
+        "start-bos__end-eos": 8.1,
+        "start-bos__end-none": 6.2,
+        "start-bos+prompt__end-eos": 8.5,
+        "start-bos+prompt__end-none": 7.7,
+        "start-eos__end-eos": 7.8,
+        "start-eos__end-none": 0.0,
+        "start-eos+prompt__end-eos": 8.7,
+        "start-eos+prompt__end-none": 7.3
+      },
+      "start-eos+prompt__end-eos": {
+        "start-bos__end-eos": 7.7,
+        "start-bos__end-none": 7.0,
+        "start-bos+prompt__end-eos": 2.0,
+        "start-bos+prompt__end-none": 4.5,
+        "start-eos__end-eos": 8.5,
+        "start-eos__end-none": 8.7,
+        "start-eos+prompt__end-eos": 0.0,
+        "start-eos+prompt__end-none": 4.5
+      },
+      "start-eos+prompt__end-none": {
+        "start-bos__end-eos": 7.9,
+        "start-bos__end-none": 6.1,
+        "start-bos+prompt__end-eos": 4.7,
+        "start-bos+prompt__end-none": 2.6,
+        "start-eos__end-eos": 8.2,
+        "start-eos__end-none": 7.3,
+        "start-eos+prompt__end-eos": 4.5,
+        "start-eos+prompt__end-none": 0.0
+      }
+    },
+    "pll__same_in_all_runs_pct": 82.9,
+    "duel_l2r": {
+      "start-bos__end-eos": {
+        "start-bos__end-eos": 0.0,
+        "start-bos__end-none": 11.7,
+        "start-bos+prompt__end-eos": 12.4,
+        "start-bos+prompt__end-none": 13.2,
+        "start-eos__end-eos": 10.1,
+        "start-eos__end-none": 13.2,
+        "start-eos+prompt__end-eos": 12.8,
+        "start-eos+prompt__end-none": 13.1
+      },
+      "start-bos__end-none": {
+        "start-bos__end-eos": 11.7,
+        "start-bos__end-none": 0.0,
+        "start-bos+prompt__end-eos": 12.0,
+        "start-bos+prompt__end-none": 11.0,
+        "start-eos__end-eos": 12.1,
+        "start-eos__end-none": 8.8,
+        "start-eos+prompt__end-eos": 11.9,
+        "start-eos+prompt__end-none": 10.9
+      },
+      "start-bos+prompt__end-eos": {
+        "start-bos__end-eos": 12.4,
+        "start-bos__end-none": 12.0,
+        "start-bos+prompt__end-eos": 0.0,
+        "start-bos+prompt__end-none": 8.2,
+        "start-eos__end-eos": 13.8,
+        "start-eos__end-none": 13.3,
+        "start-eos+prompt__end-eos": 4.3,
+        "start-eos+prompt__end-none": 8.2
+      },
+      "start-bos+prompt__end-none": {
+        "start-bos__end-eos": 13.2,
+        "start-bos__end-none": 11.0,
+        "start-bos+prompt__end-eos": 8.2,
+        "start-bos+prompt__end-none": 0.0,
+        "start-eos__end-eos": 13.5,
+        "start-eos__end-none": 12.0,
+        "start-eos+prompt__end-eos": 8.5,
+        "start-eos+prompt__end-none": 2.9
+      },
+      "start-eos__end-eos": {
+        "start-bos__end-eos": 10.1,
+        "start-bos__end-none": 12.1,
+        "start-bos+prompt__end-eos": 13.8,
+        "start-bos+prompt__end-none": 13.5,
+        "start-eos__end-eos": 0.0,
+        "start-eos__end-none": 13.2,
+        "start-eos+prompt__end-eos": 12.8,
+        "start-eos+prompt__end-none": 13.3
+      },
+      "start-eos__end-none": {
+        "start-bos__end-eos": 13.2,
+        "start-bos__end-none": 8.8,
+        "start-bos+prompt__end-eos": 13.3,
+        "start-bos+prompt__end-none": 12.0,
+        "start-eos__end-eos": 13.2,
+        "start-eos__end-none": 0.0,
+        "start-eos+prompt__end-eos": 12.7,
+        "start-eos+prompt__end-none": 12.0
+      },
+      "start-eos+prompt__end-eos": {
+        "start-bos__end-eos": 12.8,
+        "start-bos__end-none": 11.9,
+        "start-bos+prompt__end-eos": 4.3,
+        "start-bos+prompt__end-none": 8.5,
+        "start-eos__end-eos": 12.8,
+        "start-eos__end-none": 12.7,
+        "start-eos+prompt__end-eos": 0.0,
+        "start-eos+prompt__end-none": 8.3
+      },
+      "start-eos+prompt__end-none": {
+        "start-bos__end-eos": 13.1,
+        "start-bos__end-none": 10.9,
+        "start-bos+prompt__end-eos": 8.2,
+        "start-bos+prompt__end-none": 2.9,
+        "start-eos__end-eos": 13.3,
+        "start-eos__end-none": 12.0,
+        "start-eos+prompt__end-eos": 8.3,
+        "start-eos+prompt__end-none": 0.0
+      }
+    },
+    "duel_l2r__same_in_all_runs_pct": 72.1,
+    "duel_conf": {
+      "start-bos__end-eos": {
+        "start-bos__end-eos": 0.0,
+        "start-bos__end-none": 20.9,
+        "start-bos+prompt__end-eos": 17.3,
+        "start-bos+prompt__end-none": 17.9,
+        "start-eos__end-eos": 20.3,
+        "start-eos__end-none": 20.5,
+        "start-eos+prompt__end-eos": 18.4,
+        "start-eos+prompt__end-none": 17.1
+      },
+      "start-bos__end-none": {
+        "start-bos__end-eos": 20.9,
+        "start-bos__end-none": 0.0,
+        "start-bos+prompt__end-eos": 19.2,
+        "start-bos+prompt__end-none": 17.2,
+        "start-eos__end-eos": 20.7,
+        "start-eos__end-none": 18.6,
+        "start-eos+prompt__end-eos": 18.5,
+        "start-eos+prompt__end-none": 17.5
+      },
+      "start-bos+prompt__end-eos": {
+        "start-bos__end-eos": 17.3,
+        "start-bos__end-none": 19.2,
+        "start-bos+prompt__end-eos": 0.0,
+        "start-bos+prompt__end-none": 14.5,
+        "start-eos__end-eos": 18.1,
+        "start-eos__end-none": 19.1,
+        "start-eos+prompt__end-eos": 12.4,
+        "start-eos+prompt__end-none": 14.6
+      },
+      "start-bos+prompt__end-none": {
+        "start-bos__end-eos": 17.9,
+        "start-bos__end-none": 17.2,
+        "start-bos+prompt__end-eos": 14.5,
+        "start-bos+prompt__end-none": 0.0,
+        "start-eos__end-eos": 16.8,
+        "start-eos__end-none": 16.3,
+        "start-eos+prompt__end-eos": 10.9,
+        "start-eos+prompt__end-none": 6.2
+      },
+      "start-eos__end-eos": {
+        "start-bos__end-eos": 20.3,
+        "start-bos__end-none": 20.7,
+        "start-bos+prompt__end-eos": 18.1,
+        "start-bos+prompt__end-none": 16.8,
+        "start-eos__end-eos": 0.0,
+        "start-eos__end-none": 19.5,
+        "start-eos+prompt__end-eos": 15.6,
+        "start-eos+prompt__end-none": 15.9
+      },
+      "start-eos__end-none": {
+        "start-bos__end-eos": 20.5,
+        "start-bos__end-none": 18.6,
+        "start-bos+prompt__end-eos": 19.1,
+        "start-bos+prompt__end-none": 16.3,
+        "start-eos__end-eos": 19.5,
+        "start-eos__end-none": 0.0,
+        "start-eos+prompt__end-eos": 16.9,
+        "start-eos+prompt__end-none": 15.9
+      },
+      "start-eos+prompt__end-eos": {
+        "start-bos__end-eos": 18.4,
+        "start-bos__end-none": 18.5,
+        "start-bos+prompt__end-eos": 12.4,
+        "start-bos+prompt__end-none": 10.9,
+        "start-eos__end-eos": 15.6,
+        "start-eos__end-none": 16.9,
+        "start-eos+prompt__end-eos": 0.0,
+        "start-eos+prompt__end-none": 11.5
+      },
+      "start-eos+prompt__end-none": {
+        "start-bos__end-eos": 17.1,
+        "start-bos__end-none": 17.5,
+        "start-bos+prompt__end-eos": 14.6,
+        "start-bos+prompt__end-none": 6.2,
+        "start-eos__end-eos": 15.9,
+        "start-eos__end-none": 15.9,
+        "start-eos+prompt__end-eos": 11.5,
+        "start-eos+prompt__end-none": 0.0
+      }
+    },
+    "duel_conf__same_in_all_runs_pct": 56.6,
+    "elbo_exact": {
+      "start-bos__end-eos": {
+        "start-bos__end-eos": 0.0,
+        "start-bos__end-none": 4.8,
+        "start-bos+prompt__end-eos": 5.4,
+        "start-bos+prompt__end-none": 5.6,
+        "start-eos__end-eos": 3.2,
+        "start-eos__end-none": 4.5,
+        "start-eos+prompt__end-eos": 5.3,
+        "start-eos+prompt__end-none": 5.3
+      },
+      "start-bos__end-none": {
+        "start-bos__end-eos": 4.8,
+        "start-bos__end-none": 0.0,
+        "start-bos+prompt__end-eos": 5.1,
+        "start-bos+prompt__end-none": 5.2,
+        "start-eos__end-eos": 5.1,
+        "start-eos__end-none": 3.1,
+        "start-eos+prompt__end-eos": 5.3,
+        "start-eos+prompt__end-none": 4.7
+      },
+      "start-bos+prompt__end-eos": {
+        "start-bos__end-eos": 5.4,
+        "start-bos__end-none": 5.1,
+        "start-bos+prompt__end-eos": 0.0,
+        "start-bos+prompt__end-none": 2.4,
+        "start-eos__end-eos": 6.1,
+        "start-eos__end-none": 6.1,
+        "start-eos+prompt__end-eos": 0.9,
+        "start-eos+prompt__end-none": 2.5
+      },
+      "start-bos+prompt__end-none": {
+        "start-bos__end-eos": 5.6,
+        "start-bos__end-none": 5.2,
+        "start-bos+prompt__end-eos": 2.4,
+        "start-bos+prompt__end-none": 0.0,
+        "start-eos__end-eos": 6.3,
+        "start-eos__end-none": 5.8,
+        "start-eos+prompt__end-eos": 2.5,
+        "start-eos+prompt__end-none": 0.9
+      },
+      "start-eos__end-eos": {
+        "start-bos__end-eos": 3.2,
+        "start-bos__end-none": 5.1,
+        "start-bos+prompt__end-eos": 6.1,
+        "start-bos+prompt__end-none": 6.3,
+        "start-eos__end-eos": 0.0,
+        "start-eos__end-none": 4.4,
+        "start-eos+prompt__end-eos": 5.9,
+        "start-eos+prompt__end-none": 5.9
+      },
+      "start-eos__end-none": {
+        "start-bos__end-eos": 4.5,
+        "start-bos__end-none": 3.1,
+        "start-bos+prompt__end-eos": 6.1,
+        "start-bos+prompt__end-none": 5.8,
+        "start-eos__end-eos": 4.4,
+        "start-eos__end-none": 0.0,
+        "start-eos+prompt__end-eos": 6.0,
+        "start-eos+prompt__end-none": 5.5
+      },
+      "start-eos+prompt__end-eos": {
+        "start-bos__end-eos": 5.3,
+        "start-bos__end-none": 5.3,
+        "start-bos+prompt__end-eos": 0.9,
+        "start-bos+prompt__end-none": 2.5,
+        "start-eos__end-eos": 5.9,
+        "start-eos__end-none": 6.0,
+        "start-eos+prompt__end-eos": 0.0,
+        "start-eos+prompt__end-none": 2.5
+      },
+      "start-eos+prompt__end-none": {
+        "start-bos__end-eos": 5.3,
+        "start-bos__end-none": 4.7,
+        "start-bos+prompt__end-eos": 2.5,
+        "start-bos+prompt__end-none": 0.9,
+        "start-eos__end-eos": 5.9,
+        "start-eos__end-none": 5.5,
+        "start-eos+prompt__end-eos": 2.5,
+        "start-eos+prompt__end-none": 0.0
+      }
+    },
+    "elbo_exact__same_in_all_runs_pct": 89.0
+  }
+}

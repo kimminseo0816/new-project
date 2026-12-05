@@ -1,0 +1,108 @@
+host: A100-Zebra  start: Sat Dec  5 03:08:45 AM UTC 2026
+NVIDIA A100 80GB PCIe, 81920 MiB, 0 MiB
+##### scripts/score_direct.py dream --subset test --per-paradigm 100 --start eos --end eos --scores orders --orders 32 --batch-size 1024 --run-name direct_dream_test_orders  (env: dream)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:22<01:08, 22.69s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:47<00:48, 24.17s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [01:20<00:27, 27.81s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:21<00:00, 17.28s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:21<00:00, 20.29s/it]
+loaded dream in 345 s on NVIDIA A100 80GB PCIe
+
+##### run: direct_dream_test_orders__start-eos__end-eos
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "bf16", "batch_size": 1024, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "a5c9288a8e16b0ef8e6fb8fa50f85062605e6e6e", "uncommitted_changes": true}, "prefix_ids": [151643], "suffix_ids": [151643], "prefix_text": "<|endoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 151666, "pairs": 6700, "scores": ["orders"]}
+  good n=3: 14 sentences done (1 s)
+  good n=4: 129 sentences done (9 s)
+  good n=5: 334 sentences done (40 s)
+  good n=6: 653 sentences done (122 s)
+  good n=7: 959 sentences done (285 s)
+  good n=8: 917 sentences done (478 s)
+  good n=9: 894 sentences done (713 s)
+  good n=10: 733 sentences done (943 s)
+  good n=11: 533 sentences done (1145 s)
+  good n=12: 349 sentences done (1297 s)
+  good n=13: 266 sentences done (1432 s)
+  good n=14: 201 sentences done (1548 s)
+  good n=15: 198 sentences done (1678 s)
+  good n=16: 137 sentences done (1779 s)
+  good n=17: 119 sentences done (1880 s)
+  good n=18: 98 sentences done (1971 s)
+  good n=19: 58 sentences done (2031 s)
+  good n=20: 41 sentences done (2078 s)
+  good n=21: 23 sentences done (2106 s)
+  good n=22: 21 sentences done (2135 s)
+  good n=23: 14 sentences done (2156 s)
+  good n=24: 3 sentences done (2161 s)
+  good n=25: 1 sentences done (2164 s)
+  good n=26: 4 sentences done (2172 s)
+  good n=30: 1 sentences done (2176 s)
+  bad n=3: 9 sentences done (2176 s)
+  bad n=4: 123 sentences done (2184 s)
+  bad n=5: 322 sentences done (2215 s)
+  bad n=6: 663 sentences done (2299 s)
+  bad n=7: 944 sentences done (2459 s)
+  bad n=8: 911 sentences done (2651 s)
+  bad n=9: 911 sentences done (2890 s)
+  bad n=10: 736 sentences done (3121 s)
+  bad n=11: 537 sentences done (3324 s)
+  bad n=12: 348 sentences done (3475 s)
+  bad n=13: 262 sentences done (3609 s)
+  bad n=14: 205 sentences done (3727 s)
+  bad n=15: 209 sentences done (3864 s)
+  bad n=16: 133 sentences done (3962 s)
+  bad n=17: 119 sentences done (4062 s)
+  bad n=18: 102 sentences done (4157 s)
+  bad n=19: 56 sentences done (4215 s)
+  bad n=20: 44 sentences done (4265 s)
+  bad n=21: 26 sentences done (4298 s)
+  bad n=22: 21 sentences done (4326 s)
+  bad n=23: 10 sentences done (4341 s)
+  bad n=24: 2 sentences done (4344 s)
+  bad n=25: 4 sentences done (4351 s)
+  bad n=26: 2 sentences done (4355 s)
+  bad n=29: 1 sentences done (4357 s)
+{
+  "pairs": 6700,
+  "model_calls": 4118944,
+  "seconds": 4357,
+  "by_length_group": {
+    "all": {
+      "pairs": 6700,
+      "accuracy": {
+        "order_mean": 80.21
+      },
+      "ties": {
+        "order_mean": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "equal, <= 8 tokens": {
+      "pairs": 2506,
+      "accuracy": {
+        "order_mean": 84.16
+      },
+      "ties": {
+        "order_mean": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "equal, > 8 tokens": {
+      "pairs": 3298,
+      "accuracy": {
+        "order_mean": 79.14
+      },
+      "ties": {
+        "order_mean": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "unequal length": {
+      "pairs": 896,
+      "accuracy": {
+        "order_mean": 73.1
+      },
+      "ties": {
+        "order_mean": 0
+      },
+      "flip_rate_between_scores": {}
+    }
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/direct_dream_test_orders__start-eos__end-eos
+peak GPU memory: 61.8 GB
+##### exit code: 0   done: Sat Dec  5 04:27:35 AM UTC 2026

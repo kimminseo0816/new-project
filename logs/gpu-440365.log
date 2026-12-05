@@ -1,0 +1,74 @@
+host: A100-Zebra  start: Tue Dec  1 02:07:32 AM UTC 2026
+NVIDIA A100 80GB PCIe, 81920 MiB, 0 MiB
+##### scripts/score_blimp.py table dream --subset dev --start eos --end eos --dtype fp32 --run-name startopts_dream_dev_fp32  (env: dream)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:07,  2.63s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.53s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.15s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.50s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.82s/it]
+loaded dream in 14 s on NVIDIA A100 80GB PCIe
+eligible pairs (equal length, 2..8 tokens): 2532 of 6700
+
+##### run: startopts_dream_dev_fp32__start-eos__end-eos
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "fp32", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "2a5d9fd33f649742cbc45d12a54ce866ffaabe5b", "uncommitted_changes": false}, "prefix_ids": [151643], "suffix_ids": [151643], "prefix_text": "<|endoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 151666, "pairs": 2532}
+  n=3: 9 pairs done (1 s)
+  n=4: 99 pairs done (25 s)
+  n=5: 256 pairs done (150 s)
+  n=6: 534 pairs done (689 s)
+  n=7: 805 pairs done (2407 s)
+  n=8: 829 pairs done (6110 s)
+{
+  "pairs": 2532,
+  "table_rows_run": 713512,
+  "seconds": 6110,
+  "accuracy_on_sample": {
+    "pll": 87.4,
+    "duel_l2r": 81.2,
+    "duel_conf": 81.3,
+    "elbo_exact": 84.3,
+    "elbo_mc32_seed0": 82.4,
+    "elbo_mc128_seed0": 83.8
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 14.65,
+    "pll vs duel_conf": 14.69,
+    "pll vs elbo_exact": 8.81,
+    "duel_l2r vs duel_conf": 14.26,
+    "duel_l2r vs elbo_exact": 11.61,
+    "duel_conf vs elbo_exact": 12.28
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 11.44,
+    "K=128": 5.63
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 8.04,
+    "K=128": 3.95
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 0.0017597675323486328,
+    "l2r_max_abs_diff": 0.0007691383361816406,
+    "pll_judgment_flips": 0,
+    "l2r_judgment_flips": 0
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 1.5209906101226807,
+    "max": 2.497126817703247
+  },
+  "confidence_first_is_left_to_right": 0.0093,
+  "share_orders_good_wins": {
+    "mean": 0.7994,
+    "pairs_all_orders_agree": 0.1106
+  },
+  "order_std_nats": {
+    "median": 2.186,
+    "p90": 2.913
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/startopts_dream_dev_fp32__start-eos__end-eos
+peak GPU memory: 42.4 GB
+##### exit code: 0   done: Tue Dec  1 03:49:41 AM UTC 2026

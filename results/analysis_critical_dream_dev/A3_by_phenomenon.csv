@@ -1,0 +1,23 @@
+phenomenon,group,pairs,"crit, whole sentence","crit, left only",PLL context part,l2r after part,PLL,l2r
+anaphor_agreement,long,1,100.0,100.0,100.0,0.0,100.0,100.0
+anaphor_agreement,short,199,96.0,96.5,87.4,50.3,98.0,95.0
+argument_structure,long,116,77.6,67.2,64.7,69.8,81.9,80.2
+argument_structure,short,295,74.2,62.7,80.0,75.9,83.1,78.3
+binding,long,404,86.1,86.9,70.3,50.0,83.7,86.9
+binding,short,76,77.6,78.9,81.6,46.1,82.9,73.7
+control_raising,long,302,82.1,61.6,77.2,77.2,86.8,80.5
+control_raising,short,60,63.3,63.3,76.7,65.0,73.3,63.3
+determiner_noun_agreement,long,187,94.7,66.8,94.1,85.6,96.8,92.5
+determiner_noun_agreement,short,537,96.1,70.9,95.2,84.4,98.0,91.8
+filler_gap_dependency,long,389,57.1,49.9,73.8,69.4,68.6,59.1
+filler_gap_dependency,short,11,18.2,18.2,63.6,63.6,45.5,54.5
+irregular_forms,long,8,100.0,100.0,87.5,87.5,100.0,100.0
+irregular_forms,short,186,92.5,90.3,84.4,68.8,95.7,89.8
+island_effects,long,69,75.4,50.7,65.2,82.6,75.4,81.2
+island_effects,short,31,67.7,74.2,90.3,61.3,87.1,80.6
+npi_licensing,long,139,80.6,76.3,72.7,66.9,85.6,80.6
+npi_licensing,short,261,78.2,72.0,71.3,66.3,75.9,74.3
+quantifiers,long,119,93.3,56.3,71.4,68.1,92.4,76.5
+quantifiers,short,81,93.8,82.7,75.3,59.3,96.3,87.7
+subject_verb_agreement,long,210,82.9,81.0,80.5,42.9,85.2,72.4
+subject_verb_agreement,short,306,91.8,64.7,89.9,71.2,95.4,84.3

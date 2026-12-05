@@ -1,0 +1,4 @@
+position,pairs,flip_pll|elbo_exact,flip_pll|duel_l2r,flip_elbo_exact|duel_l2r,flip_duel_l2r|duel_conf,acc_pll,acc_duel_l2r
+start third,8864,8.0,16.2,12.1,14.8,90.3,77.8
+middle third,8644,7.6,12.4,10.3,12.4,87.6,82.8
+end third,6464,5.4,7.8,5.9,6.8,93.5,90.3

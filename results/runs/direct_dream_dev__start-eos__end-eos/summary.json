@@ -1,0 +1,116 @@
+{
+  "pairs": 6700,
+  "model_calls": 7246057,
+  "seconds": 2745,
+  "by_length_group": {
+    "all": {
+      "pairs": 6700,
+      "accuracy": {
+        "pll": 81.15,
+        "duel_l2r": 76.33,
+        "duel_conf": 74.76,
+        "elbo_mc512": 78.88
+      },
+      "ties": {
+        "pll": 1,
+        "duel_l2r": 1,
+        "duel_conf": 1,
+        "elbo_mc512": 1
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 21.03,
+        "pll vs duel_conf": 21.76,
+        "pll vs elbo_mc512": 16.93,
+        "duel_l2r vs duel_conf": 17.3,
+        "duel_l2r vs elbo_mc512": 14.37,
+        "duel_conf vs elbo_mc512": 16.21
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 18.86,
+        "K=128": 10.91
+      }
+    },
+    "equal, <= 8 tokens": {
+      "pairs": 2532,
+      "accuracy": {
+        "pll": 87.2,
+        "duel_l2r": 81.08,
+        "duel_conf": 81.95,
+        "elbo_mc512": 84.36
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "duel_conf": 0,
+        "elbo_mc512": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 14.57,
+        "pll vs duel_conf": 14.1,
+        "pll vs elbo_mc512": 9.08,
+        "duel_l2r vs duel_conf": 14.45,
+        "duel_l2r vs elbo_mc512": 11.73,
+        "duel_conf vs elbo_mc512": 12.05
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 11.53,
+        "K=128": 5.38
+      }
+    },
+    "equal, > 8 tokens": {
+      "pairs": 3268,
+      "accuracy": {
+        "pll": 79.56,
+        "duel_l2r": 73.23,
+        "duel_conf": 70.13,
+        "elbo_mc512": 76.22
+      },
+      "ties": {
+        "pll": 1,
+        "duel_l2r": 1,
+        "duel_conf": 1,
+        "elbo_mc512": 1
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 20.47,
+        "pll vs duel_conf": 22.34,
+        "pll vs elbo_mc512": 15.64,
+        "duel_l2r vs duel_conf": 19.0,
+        "duel_l2r vs elbo_mc512": 16.4,
+        "duel_conf vs elbo_mc512": 18.57
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 20.39,
+        "K=128": 12.51
+      }
+    },
+    "unequal length": {
+      "pairs": 900,
+      "accuracy": {
+        "pll": 69.89,
+        "duel_l2r": 74.22,
+        "duel_conf": 71.33,
+        "elbo_mc512": 73.11
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "duel_conf": 0,
+        "elbo_mc512": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 41.22,
+        "pll vs duel_conf": 41.22,
+        "pll vs elbo_mc512": 43.67,
+        "duel_l2r vs duel_conf": 19.11,
+        "duel_l2r vs elbo_mc512": 14.44,
+        "duel_conf vs elbo_mc512": 19.33
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 33.95,
+        "K=128": 20.65
+      }
+    }
+  },
+  "confidence_first_is_left_to_right": 0.0049
+}

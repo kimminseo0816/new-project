@@ -1,0 +1,75 @@
+host: A100-Zebra  start: Wed Dec  2 03:25:03 AM UTC 2026
+NVIDIA A100 80GB PCIe, 81920 MiB, 0 MiB
+##### scripts/score_blimp.py table llada --subset test --start eos --end eos --run-name table_llada_test  (env: llada)
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:00<00:03,  1.27it/s]Loading checkpoint shards:  33%|███▎      | 2/6 [00:01<00:03,  1.06it/s]Loading checkpoint shards:  50%|█████     | 3/6 [00:02<00:03,  1.01s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:03<00:02,  1.02s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:04<00:01,  1.02s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:05<00:00,  1.07it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:05<00:00,  1.04it/s]
+loaded llada in 12 s on NVIDIA A100 80GB PCIe
+eligible pairs (equal length, 2..8 tokens): 23972 of 60300
+
+##### run: table_llada_test__start-eos__end-eos
+{"repo": "GSAI-ML/LLaDA-8B-Base", "dtype": "bf16", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "da69aeee8176ef70b07f6366c012d21db3865967", "uncommitted_changes": false}, "prefix_ids": [126081], "suffix_ids": [126081], "prefix_text": "<|endoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 126336, "pairs": 23972}
+  n=3: 120 pairs done (2 s)
+  n=4: 1061 pairs done (32 s)
+  n=5: 2569 pairs done (185 s)
+  n=6: 5460 pairs done (828 s)
+  n=7: 7507 pairs done (2672 s)
+  n=8: 7255 pairs done (6399 s)
+{
+  "pairs": 23972,
+  "table_rows_run": 6487576,
+  "seconds": 6399,
+  "accuracy_on_sample": {
+    "pll": 90.2,
+    "duel_l2r": 83.0,
+    "duel_conf": 84.0,
+    "elbo_exact": 87.4,
+    "elbo_mc32_seed0": 85.8,
+    "elbo_mc128_seed0": 87.0
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 10,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 12.54,
+    "pll vs duel_conf": 11.88,
+    "pll vs elbo_exact": 7.15,
+    "duel_l2r vs duel_conf": 11.8,
+    "duel_l2r vs elbo_exact": 9.78,
+    "duel_conf vs elbo_exact": 9.39
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 9.34,
+    "K=128": 4.68
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 6.62,
+    "K=128": 3.3
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 3.4939000084996223,
+    "l2r_max_abs_diff": 1.431778907775879,
+    "pll_judgment_flips": 55,
+    "l2r_judgment_flips": 90
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 0.6730151176452637,
+    "max": 0.9716269969940186
+  },
+  "confidence_first_is_left_to_right": 0.0023,
+  "share_orders_good_wins": {
+    "mean": 0.8414,
+    "pairs_all_orders_agree": 0.2314
+  },
+  "order_std_nats": {
+    "median": 2.189,
+    "p90": 2.771
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/table_llada_test__start-eos__end-eos
+peak GPU memory: 23.5 GB
+##### exit code: 0   done: Wed Dec  2 05:12:03 AM UTC 2026

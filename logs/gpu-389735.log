@@ -1,0 +1,131 @@
+host: A100-Zebra  start: Tue Nov 17 04:35:08 AM UTC 2026
+NVIDIA A100 80GB PCIe, 81920 MiB, 0 MiB
+##### scripts/score_blimp.py table llada --max-len 8 --sample 300 --start none,tokenizer_bos --dtype fp32 --run-name table_llada_sample300_fp32  (env: llada)
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:01<00:05,  1.09s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [00:02<00:05,  1.30s/it]Loading checkpoint shards:  50%|█████     | 3/6 [00:04<00:04,  1.39s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:05<00:02,  1.40s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:06<00:01,  1.33s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:07<00:00,  1.19s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:07<00:00,  1.26s/it]
+loaded llada in 15 s on NVIDIA A100 80GB PCIe
+eligible pairs (equal length, 2..8 tokens): 26643 of 67000
+
+##### run: table_llada_sample300_fp32__start-none
+{"repo": "GSAI-ML/LLaDA-8B-Base", "dtype": "fp32", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627", "uncommitted_changes": true}, "start_token_id": null, "mask_token_id": 126336, "start_token": null, "pairs": 300}
+  n=3: 4 pairs done (4 s)
+  n=4: 13 pairs done (6 s)
+  n=5: 29 pairs done (17 s)
+  n=6: 69 pairs done (75 s)
+  n=7: 92 pairs done (236 s)
+  n=8: 93 pairs done (591 s)
+{
+  "pairs": 300,
+  "table_rows_run": 81736,
+  "seconds": 591,
+  "accuracy_on_sample": {
+    "pll": 86.7,
+    "duel_l2r": 79.3,
+    "duel_conf": 79.0,
+    "elbo_exact": 81.7,
+    "elbo_mc32_seed0": 81.7,
+    "elbo_mc128_seed0": 81.0
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 12.0,
+    "pll vs duel_conf": 15.0,
+    "pll vs elbo_exact": 7.67,
+    "duel_l2r vs duel_conf": 10.33,
+    "duel_l2r vs elbo_exact": 9.67,
+    "duel_conf vs elbo_exact": 11.33
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 11.03,
+    "K=128": 5.55
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 7.92,
+    "K=128": 4.1
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 0.0001392364501953125,
+    "l2r_max_abs_diff": 0.00013500452041625977,
+    "pll_judgment_flips": 0,
+    "l2r_judgment_flips": 0
+  },
+  "share_orders_good_wins": {
+    "mean": 0.7985,
+    "pairs_all_orders_agree": 0.1567
+  },
+  "order_std_nats": {
+    "median": 1.966,
+    "p90": 2.56
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/table_llada_sample300_fp32__start-none
+
+##### run: table_llada_sample300_fp32__start-tokenizer_bos
+{"repo": "GSAI-ML/LLaDA-8B-Base", "dtype": "fp32", "batch_size": 512, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "ff4f518c8a43aa94b316d7697fe1fd4841661627", "uncommitted_changes": true}, "start_token_id": 126080, "mask_token_id": 126336, "start_token": "<|startoftext|>", "pairs": 300}
+  n=3: 4 pairs done (1 s)
+  n=4: 13 pairs done (4 s)
+  n=5: 29 pairs done (17 s)
+  n=6: 69 pairs done (86 s)
+  n=7: 92 pairs done (270 s)
+  n=8: 93 pairs done (672 s)
+{
+  "pairs": 300,
+  "table_rows_run": 81736,
+  "seconds": 672,
+  "accuracy_on_sample": {
+    "pll": 86.3,
+    "duel_l2r": 79.7,
+    "duel_conf": 78.0,
+    "elbo_exact": 84.7,
+    "elbo_mc32_seed0": 83.0,
+    "elbo_mc128_seed0": 85.3
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 16.67,
+    "pll vs duel_conf": 17.0,
+    "pll vs elbo_exact": 9.67,
+    "duel_l2r vs duel_conf": 10.33,
+    "duel_l2r vs elbo_exact": 13.67,
+    "duel_conf vs elbo_exact": 15.33
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 12.14,
+    "K=128": 6.61
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 8.68,
+    "K=128": 4.95
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 0.00015294551849365234,
+    "l2r_max_abs_diff": 0.0001704692840576172,
+    "pll_judgment_flips": 0,
+    "l2r_judgment_flips": 0
+  },
+  "share_orders_good_wins": {
+    "mean": 0.7955,
+    "pairs_all_orders_agree": 0.0733
+  },
+  "order_std_nats": {
+    "median": 2.558,
+    "p90": 3.226
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/table_llada_sample300_fp32__start-tokenizer_bos
+peak GPU memory: 40.6 GB
+##### exit code: 0   done: Tue Nov 17 04:56:47 AM UTC 2026

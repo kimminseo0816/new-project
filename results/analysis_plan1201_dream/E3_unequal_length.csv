@@ -1,0 +1,11 @@
+score,compared as,good sentence longer,bad sentence longer,all unequal,gap (bad longer - good longer),95% CI
+pll,sum,92.5,54.8,69.9,-37.7,"[-42.7, -32.4]"
+pll,mean per token,98.3,31.9,58.4,-66.5,"[-70.7, -62.4]"
+elbo_mc512,sum,43.3,93.0,73.1,49.6,"[+44.0, +55.0]"
+elbo_mc512,mean per token,97.2,26.7,54.9,-70.6,"[-74.5, -66.5]"
+duel_l2r,sum,50.3,90.2,74.2,39.9,"[+34.0, +45.3]"
+duel_l2r,mean per token,96.1,33.7,58.7,-62.4,"[-66.7, -58.0]"
+duel_conf,sum,50.3,85.2,71.2,34.9,"[+28.8, +41.0]"
+duel_conf,mean per token,94.7,33.0,57.7,-61.8,"[-66.2, -57.3]"
+qwen,sum,70.6,91.7,83.2,21.1,"[+16.2, +26.4]"
+qwen,mean per token,95.3,37.0,60.3,-58.2,"[-63.0, -53.5]"

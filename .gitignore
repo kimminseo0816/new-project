@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+
+# Large per-run arrays (conditional tables, per-token log-probabilities). Kept on the cluster.
+results/runs/**/*.npz
+# Per-pair output of full-BLiMP runs (15-17 MB each). Regenerate with scripts/score_blimp.py.
+results/runs/ar_*/pairs.csv
+results/runs/pll_*/pairs.csv
+
+# Third-party code is fetched, not committed (see third_party/llada_official/README.md).
+third_party/llada_official/get_log_likelihood.py
+third_party/llada_official/COMMIT.txt

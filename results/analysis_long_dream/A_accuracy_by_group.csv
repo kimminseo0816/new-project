@@ -1,0 +1,5 @@
+,pairs,pll,elbo_mc512,duel_l2r,duel_conf,qwen
+"equal, <= 8 tokens",2532,87.2,84.4,81.1,81.3,85.0
+"equal, > 8 tokens",3268,79.6,76.2,73.2,69.8,78.8
+unequal length,900,69.9,73.1,74.2,71.2,83.2
+ALL,6700,81.1,78.9,76.3,74.3,81.8

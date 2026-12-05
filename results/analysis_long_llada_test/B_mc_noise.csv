@@ -1,0 +1,4 @@
+group,sampling-noise flip probability of elbo_mc512 (%),median margin SE (nats),seed-flip K=32 (%),seed-flip K=128 (%)
+"equal, <= 8 tokens",1.67,0.33,9.36,4.73
+"equal, > 8 tokens",4.35,0.47,19.73,11.65
+unequal length,8.17,1.34,33.43,21.05

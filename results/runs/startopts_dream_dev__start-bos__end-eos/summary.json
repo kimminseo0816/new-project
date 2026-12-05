@@ -1,0 +1,56 @@
+{
+  "pairs": 2532,
+  "table_rows_run": 713512,
+  "seconds": 633,
+  "accuracy_on_sample": {
+    "pll": 88.7,
+    "duel_l2r": 81.8,
+    "duel_conf": 80.8,
+    "elbo_exact": 85.2,
+    "elbo_mc32_seed0": 83.1,
+    "elbo_mc128_seed0": 84.4
+  },
+  "ties": {
+    "pll": 0,
+    "duel_l2r": 0,
+    "duel_conf": 0,
+    "elbo_exact": 0,
+    "elbo_mc32_seed0": 0,
+    "elbo_mc128_seed0": 0
+  },
+  "flip_rate_between_scores": {
+    "pll vs duel_l2r": 14.3,
+    "pll vs duel_conf": 14.85,
+    "pll vs elbo_exact": 8.81,
+    "duel_l2r vs duel_conf": 19.35,
+    "duel_l2r vs elbo_exact": 11.33,
+    "duel_conf vs elbo_exact": 14.1
+  },
+  "seed_flip_rate_mc_elbo": {
+    "K=32": 11.07,
+    "K=128": 5.48
+  },
+  "mc_vs_exact_flip_rate": {
+    "K=32": 7.97,
+    "K=128": 3.88
+  },
+  "numeric_check_direct_vs_table": {
+    "pll_max_abs_diff": 2.958876669406891,
+    "l2r_max_abs_diff": 2.335937738418579,
+    "pll_judgment_flips": 7,
+    "l2r_judgment_flips": 7
+  },
+  "all_masked_confidence_range_nats": {
+    "median": 1.7279319763183594,
+    "max": 2.2497775554656982
+  },
+  "confidence_first_is_left_to_right": 0.0,
+  "share_orders_good_wins": {
+    "mean": 0.8082,
+    "pairs_all_orders_agree": 0.141
+  },
+  "order_std_nats": {
+    "median": 2.203,
+    "p90": 2.952
+  }
+}

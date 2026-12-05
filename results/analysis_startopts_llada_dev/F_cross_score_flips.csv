@@ -1,0 +1,11 @@
+setting,pll|elbo_exact,pll|duel_l2r,elbo_exact|duel_l2r,duel_l2r|duel_conf,pll|duel_conf,elbo_exact|duel_conf
+start-bos+prompt__end-eos,6.9,11.2,9.5,10.4,10.1,8.1
+start-bos+prompt__end-none,7.3,12.7,9.8,7.9,12.5,10.2
+start-bos__end-eos,7.0,12.5,9.8,14.6,13.9,10.7
+start-bos__end-none,8.1,14.2,11.6,10.5,15.2,12.1
+start-eos__end-eos,6.5,11.9,8.9,11.2,10.5,8.2
+start-eos__end-none,7.5,12.7,9.1,8.7,13.4,10.4
+start-none__end-eos,6.8,13.8,11.2,15.0,13.6,11.2
+start-none__end-none,8.2,14.6,11.8,9.5,15.1,12.2
+start-prompt__end-eos,7.0,10.7,9.0,13.1,11.6,9.7
+start-prompt__end-none,7.2,12.6,9.6,7.6,12.5,9.7

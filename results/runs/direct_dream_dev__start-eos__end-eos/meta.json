@@ -1,0 +1,47 @@
+{
+  "run": "direct_dream_dev__start-eos__end-eos",
+  "method": "direct",
+  "model": "dream",
+  "repo": "Dream-org/Dream-v0-Base-7B",
+  "dtype": "bf16",
+  "batch_size": 512,
+  "seed": 0,
+  "args": {
+    "model": "dream",
+    "scores": "pll,l2r,conf,mc",
+    "subset": "dev",
+    "per_paradigm": 0,
+    "start": "eos",
+    "end": "eos",
+    "mc_k": 512,
+    "dtype": null,
+    "batch_size": 512,
+    "seed": 0,
+    "run_name": "direct_dream_dev",
+    "method": "direct"
+  },
+  "git": {
+    "commit": "2a5d9fd33f649742cbc45d12a54ce866ffaabe5b",
+    "uncommitted_changes": false
+  },
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.2",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "started": "2026-12-01 02:08:06 UTC",
+  "prefix_ids": [
+    151643
+  ],
+  "suffix_ids": [
+    151643
+  ],
+  "prefix_text": "<|endoftext|>",
+  "suffix_text": "<|endoftext|>",
+  "mask_token_id": 151666,
+  "pairs": 6700,
+  "scores": [
+    "pll",
+    "l2r",
+    "conf",
+    "mc"
+  ]
+}

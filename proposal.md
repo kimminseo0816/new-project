@@ -1,8 +1,8 @@
 # How Should We Score Diffusion Language Models on Minimal Pairs?
 
-Term project proposal · NLP Basics · Draft 1 (2026-11-16)
+Term project proposal · NLP Basics · Draft 2 (2026-11-17; Draft 1 was 2026-11-16)
 
-Status: research questions and design are drafted. Feasibility (§9) and timeline (§10) are filled in after the planning steps.
+Status: research questions, design and feasibility (§9) are drafted. Open design points after the 2026-11-17 review: the start tokens, the precision for confidence-first, and concrete thresholds for the noise floor and the RQ1c rule (see `decision_log.md`, "Review of the day's work"). Draft 2 adds the design fixes from the 2026-11-17 plan review (see `decision_log.md`): the conditional table, the three noise floors, the scoring rules, the correctness tests and the output format. The timeline (§10) is still to be written.
 
 ## 1. Summary
 
@@ -40,12 +40,13 @@ Open: nobody has measured whether the choice of score changes grammaticality jud
 Organized in tiers so the project stays complete if a later tier is dropped.
 
 **Tier 1 (must have)**
-- **RQ1a. Size.** How often do two scoring methods give opposite judgments on the same pair, compared with how often one stochastic method (ELBO) disagrees with itself across random seeds?
-- **RQ1c. Recommendation.** Which method agrees best with BLiMP gold labels, and at what compute cost? Agreement with the autoregressive parent model (Qwen2.5-7B) is a secondary reference only.
+- **RQ1a. Size.** How often do two scoring methods give opposite judgments on the same pair, beyond what noise explains? Noise has two sources, reported separately: seed noise (ELBO only, as a function of K) and numeric noise (precision and batching, all methods). A flip counts as real only when both score margins exceed the noise floor of their method (§5).
+- **RQ1c. Recommendation.** Which method agrees best with BLiMP gold labels, and at what compute cost? A method is recommended only if its ranking holds across BLiMP's phenomenon groups (`linguistics_term`) and on both diffusion models. Otherwise the result is "no clear winner", reported with the cost table. Agreement with the autoregressive parent model (Qwen2.5-7B) is a secondary reference only.
+- **RQ1d, short sentences (moved to Tier 1 on 2026-11-17).** For pairs where both sentences have at most 8 tokens (43.9% of BLiMP), compute all 2^n masked conditionals once per sentence (the conditional table, §5). This gives the exact likelihood under every unmasking order, the exact (noise-free) ELBO, and, per pair, the fraction of orders under which the grammatical sentence wins. It is also the reference that the other scores are tested against. Cost: at most 256 forward passes per sentence, close to the 200 budgeted for the six scores.
 
 **Tier 2 (should have)**
-- **RQ1b. Location.** Where do the flips concentrate? Candidate predictors: the paradigm, position of the critical token, distance and direction to its licensor, number of subword tokens in the critical word, sentence length.
-- **RQ1d. Exhaustive orders (adopted 2026-11-16).** For the shortest sentences (n ≤ about 10–12 tokens), compute all 2^n masked conditionals and derive the exact likelihood under every unmasking order. This gives, per pair, the fraction of orders under which the grammatical sentence wins, plus the exact (noise-free) ELBO. Left-to-right and confidence-first become two points in a full distribution. Prior-work check: the Chain-Rule Deviation paper compares a handful of named orders (one random seed) on 128-token C4 continuations with LLaDA-2.1-mini. It does not enumerate orders, compare sentence pairs, or use a linguistic benchmark (main text checked; the final part of the appendix was not read).
+- **RQ1b. Location.** Where do the flips concentrate? Run on the pairs that differ by exactly one word (65.2% of BLiMP), where the critical token is the differing position. Predictors available for all of these: the paradigm, position of the critical token, number of subword tokens in the critical word, sentence length. Distance to the licensor is added only for paradigms where a rule can find it (determiner–noun, subject–verb, anaphor, NPI). Direction is tested with the twin paradigms (for example `determiner_noun_agreement_1` and `_2`): in `_1` the differing word comes after its partner, in `_2` before it.
+- **RQ1d, longer sentences.** Extend the conditional table to 9–12 tokens (cumulative coverage: 68.5% of pairs at 10 tokens, 82.1% at 12). Cost grows as 2^n, so this is decided after the speed test. Left-to-right and confidence-first become two points in a full distribution. Prior-work check: the Chain-Rule Deviation paper compares a handful of named orders (one random seed) on 128-token C4 continuations with LLaDA-2.1-mini. It does not enumerate orders, compare sentence pairs, or use a linguistic benchmark (main text checked; the final part of the appendix was not read).
 
 **Tier 3 (stretch, decided by a pilot)**
 - **RQ3. Unmasking order.** On the confidence-first path, is the critical token unmasked later, or with lower confidence, in the ungrammatical sentence than in the grammatical one? Go only if the pilot shows that confidence-first order differs measurably from left-to-right.
@@ -59,30 +60,72 @@ Organized in tiers so the project stays complete if a later tier is dropped.
 | --- | --- | --- |
 | Dream-v0-Base-7B | Main diffusion model | Hugging Face, Apache-2.0 |
 | LLaDA-8B-Base | Second diffusion model (trained from scratch) | Hugging Face, MIT |
-| Qwen2.5-7B (base) | Autoregressive reference, parent of Dream | Hugging Face (to confirm in the data step) |
+| Qwen2.5-7B (base) | Autoregressive reference, parent of Dream | Hugging Face, Apache-2.0 |
 | GPT-2, RoBERTa | Code validation against published BLiMP numbers | Hugging Face |
 
 Base models, not instruct variants, because raw sentences are scored without a chat template.
 
-**Data.** BLiMP (`nyu-mll/blimp`, CC-BY-4.0): 67 paradigms × 1,000 pairs, with fields `sentence_good`, `sentence_bad`, `UID`, `linguistics_term`, `field`. Main analysis on pairs whose two sentences have the same token count. Critical-token positions are derived by diffing the two sentences.
+**Data.** BLiMP (`nyu-mll/blimp`, CC-BY-4.0): 67 paradigms × 1,000 pairs, with fields `sentence_good`, `sentence_bad`, `UID`, `linguistics_term`, `field`, and the flags `one_prefix_method` and `two_prefix_method`.
 
-**Scores (6)**
-1. ELBO, K = 32
-2. ELBO, K = 128 (both sentences of a pair share the same masks to reduce variance)
-3. PLL, original
-4. PLL, word-level left-to-right variant (Kauf & Ivanova)
-5. DUEL, left-to-right
-6. DUEL, confidence-first
+Measured on 2026-11-17 with the Qwen2.5 tokenizer (no special tokens):
 
-DUEL starts from the official reference implementation (Apache-2.0), which ships a LLaDA example only. Other models need a wrapper in which position *l* predicts token *l*. Dream needs its own wrapper, and whether its logits are shifted by one position (inherited from its autoregressive parent) must be confirmed in its code.
+| Measurement | Result |
+| --- | --- |
+| Tokens per sentence | median 9, mean 9.6, 90th percentile 15, max 30 |
+| Pairs with equal token count | 86.6% (under 50% in 4 paradigms: `drop_argument`, `intransitive`, `expletive_it_object_raising`, `principle_A_domain_3`) |
+| Pairs with both sentences ≤ 8 / ≤ 10 / ≤ 12 tokens | 43.9% / 68.5% / 82.1% |
+| Pairs that differ by exactly one word | 65.2% |
+| Pairs that differ in the first word | 11.9% (8 paradigms, nearly every pair) |
+| Paradigms flagged `one_prefix_method` | 20 of 67 |
+
+Which pairs each analysis uses:
+- Accuracy (RQ1c, and the comparison with published numbers): all pairs.
+- Pair-level flips (RQ1a): pairs with equal token count, with a per-paradigm coverage table. The four low-coverage paradigms are flagged. Results on all pairs are reported next to them as a check.
+- Location (RQ1b): pairs that differ by exactly one word. The critical token is the differing position.
+
+**Scores (5 methods)**
+1. ELBO, Monte Carlo, at two noise levels: K = 32 and K = 128. Both sentences of an equal-length pair share the same masks to reduce variance. Unequal-length pairs use independent masks and are marked as such. K = 32 and K = 128 estimate the same quantity, so they count as one method.
+2. PLL, original
+3. PLL, word-level left-to-right variant (Kauf & Ivanova)
+4. DUEL, left-to-right
+5. DUEL, confidence-first
+
+DUEL starts from the official reference implementation (Apache-2.0), which ships a LLaDA example only. Other models need a wrapper in which position *l* predicts token *l*. Dream shifts its logits one position to the right (confirmed in its `generation_utils.py`), so it needs its own wrapper.
+
+**Scoring rules (all models)**
+- Start token: one fixed start token is put in front of every sentence. Every sentence token is scored. The start token is never masked or scored. For Qwen and GPT-2 it is `<|endoftext|>`. For LLaDA the recommended start token is `<|startoftext|>` (to be confirmed): its default tokenization adds none, and without one the model gives identical predictions at every position when all tokens are masked, so position is undefined in that state (measured 2026-11-17). For Dream the tokenizer (`<|beginoftext|>`) and the model config (`<|endoftext|>`) disagree; the choice is open. Start tokens are chosen on grounds such as this one or the model's own usage, never by which gives the higher BLiMP accuracy.
+- No padding: a batch holds only sentences of the same token length (lengths run from 3 to 30).
+- Ties: score(good) = score(bad) counts as wrong, and the number of ties is reported.
+- Precision (tested on LLaDA with the primary setting, 2,671 development pairs scored in both precisions, 2026-11-20): BF16 for Monte Carlo ELBO, both PLL variants, DUEL left-to-right and the conditional table; float32 for DUEL confidence-first. BF16 flipped 0.3% of judgments for PLL and the exact ELBO and 0.8% for left-to-right, and all but one of these have a margin under 0.5 nats. For confidence-first BF16 flipped 4.0%, mostly with larger margins, because rounding changes the order it follows. Float32 everywhere was rejected on cost. The check is repeated on Dream in the pilot.
+
+**Conditional table (short sentences).** For a sentence of n tokens, run the model once for each of the 2^n mask patterns and store, for each pattern, the log-probability of the true token at every masked position. All scores are then read from the table without further model calls: PLL (patterns with one token masked), DUEL under any order (one path through the table), the exact ELBO (a weighted sum over the table), and Monte Carlo ELBO at any K with any number of seeds (patterns sampled from the table). Assumption to confirm in the pilot: Dream's shifted outputs are valid under arbitrary mask patterns, not only those its own sampler produces.
+
+**Correctness tests (before any full run)**
+- GPT-2 and RoBERTa on BLiMP against published numbers (tests the harness).
+- The mean of the DUEL likelihood over all unmasking orders equals the exact ELBO. Tested first on a synthetic table, with no GPU.
+- PLL and DUEL from the direct code match the table on short sentences.
+- Monte Carlo ELBO converges to the exact ELBO as K grows.
+- Our ELBO matches LLaDA's official `get_log_likelihood.py` on the same inputs, and our DUEL matches the reference implementation on LLaDA.
+
+**Noise floors**
+- Seed noise (ELBO only): flip rate between runs that differ only in seed, as a curve over K. On short sentences the curve comes from the table, and the exact ELBO is its zero-noise end.
+- Numeric noise (all methods): flip rate between BF16 and float32, and between batch sizes. Measured once so far (LLaDA, 300 short pairs): 0–4 of 300 judgments for PLL, left-to-right and the exact ELBO; in float32, batch size changes a score by at most 0.00015 nats.
+- Margin: for every pair and method, score(good) − score(bad) is saved. A cross-method flip counts as real only when both margins exceed the noise floor of their method.
 
 **Measures**
 - Accuracy per paradigm and per method, with bootstrap 95% confidence intervals.
-- Flip rate: share of pairs where two methods give opposite judgments.
-- Noise baseline: flip rate between ELBO runs that differ only in seed.
+- Flip rate: share of pairs where two methods give opposite judgments, reported raw and after the margin filter.
 - Agreement between methods (Cohen's κ).
 - Paired tests per paradigm (McNemar, Holm-corrected).
-- RQ1b: regression of "flipped or not" on the pair properties listed above.
+- RQ1b: regression of "flipped or not" on the pair properties listed in §4.
+- RQ1c: stability of the method ranking across phenomenon groups and across the two diffusion models.
+
+**Saved output (fixed before any full run)**
+- Per sentence: token ids and the start token.
+- Short sentences: the full conditional table.
+- Longer sentences: per-token log-probabilities for each method, the ELBO mask patterns, and the DUEL unmasking order.
+- At the positions where the two sentences of a pair differ: also the log-probability of the other sentence's token.
+- Per run: model, precision, batch size, seed and code commit.
 
 ## 6. What each outcome would mean
 
@@ -96,7 +139,7 @@ All three are reportable.
 
 ## 7. Contributions (draft, to be revised after the pilot)
 
-1. For 7–8B diffusion LLMs, a measurement of how often grammaticality judgments on minimal pairs change with the scoring method, against a seed-noise baseline.
+1. For 7–8B diffusion LLMs, a measurement of how often grammaticality judgments on minimal pairs change with the scoring method, separated from seed noise and numeric noise.
 2. A recommendation on which score to use, based on agreement with gold labels and compute cost.
 3. An account of which phenomena and pair properties drive the disagreement.
 4. Exact order-sensitivity of judgments on short sentences by exhaustive enumeration.
@@ -131,6 +174,10 @@ Total is roughly 270M token-forwards per diffusion model on full BLiMP. At an as
 
 Memory: each model is about 15 GB in BF16, so a 24 GB card is the minimum. A 16 GB card would force quantization, which changes the model under study.
 
+Update 2026-11-17: the server is a Slurm cluster with 80 GB H100 cards, so float32 (about 30 GB per model) also fits. The measured token length (median 9, mean 9.6) supports the "about 10 tokens" assumption. The conditional table for sentences of at most 8 tokens costs at most 256 forward passes per sentence.
+
+Measured cost (T6, BF16, 12-token inputs, A100 80 GB): about 7 GPU-hours for Dream and 8 for LLaDA for full BLiMP at 200 passes per sentence, far under the 48-hour threshold, so everything runs on full BLiMP. The short-sentence table for LLaDA is about 1 more GPU-hour in BF16. If confidence-first runs in float32, it adds a few GPU-hours (float32 peaks at about 41 GB; its slowdown is not yet measured on a single card). Expected total: roughly 10–17 GPU-hours per diffusion model, not counting seed reruns of Monte Carlo ELBO for sentences too long for the table, which could double or triple it.
+
 **Engineering**
 
 | Task | Estimate | Risk |
@@ -149,7 +196,8 @@ Memory: each model is about 15 GB in BF16, so a 24 GB card is the minimum. A 16 
 | --- | --- | --- |
 | Tier 1 (RQ1a, RQ1c, Qwen baseline) | Feasible with margin | |
 | Tier 2, RQ1b | Feasible if the Dream wrapper works within week 2 | Needs no extra runs if per-token log-probabilities are saved from the first run |
-| Tier 2, exhaustive orders | Tight. Realistic for the extension | Cost grows as 2^n. Needs the token-length distribution of BLiMP first |
+| Tier 1, conditional table at ≤ 8 tokens | Feasible if the speed test confirms the estimate | 43.9% of pairs, at most 256 passes per sentence |
+| Tier 2, conditional table at 9–12 tokens | Tight. Realistic for the extension | Cost grows as 2^n. Decided after the speed test |
 | Tier 3, RQ3 | Data is free, analysis is extra | The confidence-first DUEL run records the unmasking order as a by-product |
 
 What cannot be compressed by working harder: GPU wall-clock time, server queueing, and debugging the Dream wrapper.

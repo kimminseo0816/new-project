@@ -1,0 +1,9 @@
+,seed-flip %,seed-flip %,flips against exact ELBO %,flips against exact ELBO %
+sampler,independent,official,independent,official
+K,,,,
+16,15.93,15.25,11.27,10.87
+32,11.57,10.8,8.1,7.62
+64,8.06,7.8,5.8,5.55
+128,5.61,5.39,3.87,3.89
+256,3.95,3.73,2.76,2.77
+512,2.77,2.66,1.98,2.02
