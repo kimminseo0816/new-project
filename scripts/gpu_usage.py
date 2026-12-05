@@ -27,7 +27,9 @@ WHAT = {
     "np-analyze-test": "보류 집합 분석 (GPU 없음)",
     "np-llada-test-p32": "LLaDA PLL·왼쪽부터 float32 재측정 (보류 집합 20,100쌍)",
     "np-dream-test-p32": "Dream PLL·왼쪽부터 float32 재측정 (보류 집합 20,100쌍)",
-    "np-position-test": "위치 효과 점검, 보류 집합 (GPU 없음)", "np-recommend-test": "권고 규칙 재분석, 보류 집합 (GPU 없음)",
+    "np-llada-test-ord": "LLaDA 무작위 순서 32개 (보류 집합 6,700쌍)", "np-dream-test-ord": "Dream 무작위 순서 32개 (보류 집합 6,700쌍)",
+    "np-critical-test": "핵심 토큰 분석, 보류 집합 (GPU 없음)", "np-orders-test": "순서 표본 분석 (GPU 없음)",
+    "np-position-test":"위치 효과 점검, 보류 집합 (GPU 없음)", "np-recommend-test": "권고 규칙 재분석, 보류 집합 (GPU 없음)",
 }
 STATE = {"COMPLETED": "완료", "RUNNING": "실행 중", "PENDING": "대기", "FAILED": "실패", "TIMEOUT": "시간 초과"}
 

@@ -1,0 +1,5 @@
+,accuracy %,mean preference (nats)
+whole sentence (PLL's critical term),90.55,3.45
+left context only (left-to-right's),72.7,1.76
+right context only,67.71,1.39
+nothing visible,50.73,0.23

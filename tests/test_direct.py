@@ -91,6 +91,22 @@ def test_monte_carlo_samples():
     assert (again == masks[0]).all() and not (sd.pair_masks(N_TOK, K, 1, 7)[0] == again).all()
 
 
+def test_random_orders_match_the_table():
+    p, fn, T = setup()
+    pairs = np.array([7, 7, 8, 9])
+    R = 6
+    totals, tok, orders = sd.order_scores(fn, SENTS, pairs, MASK, R, seed=0, chunk=3, batch_size=7, **KW)
+    assert (orders[0] == orders[1]).all() and not (orders[0] == orders[2]).all()
+    assert all(sorted(o) == list(range(N_TOK)) for o in orders.reshape(-1, N_TOK))
+    for k in range(len(SENTS)):
+        for r in range(R):
+            order = list(orders[k, r])
+            for t, i in enumerate(order):
+                S = sum(1 << j for j in order[t:])          # masked when i is revealed: i and every later position
+                assert np.isclose(tok[k, r, i], T["logp"][k, S, i], atol=1e-4)
+            assert np.isclose(totals[k, r], tb.duel(T["logp"][k], order), atol=1e-4)
+
+
 if __name__ == "__main__":
     tests = [(k, v) for k, v in sorted(globals().items()) if k.startswith("test_")]
     for name, fn in tests:

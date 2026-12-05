@@ -34,7 +34,36 @@ from common import DIFFUSION, MODELS, get_logits, load_blimp, load_model, load_t
 from score_blimp import PROMPT_TEXT, apply_subset, buckets, finish_run, resolve_prefix, seed_flip_rate, start_run, subsample, tokenize
 
 ALL_SCORES = ("pll", "l2r", "conf", "mc")
+EXTRA_SCORES = ("orders",)          # only when asked for with --scores
 MC_CHUNKS = (32, 128)
+
+
+def pair_orders(n, R, seed, pair):
+    """R random unmasking orders (R, n) for one sentence: order[r, t] is the position revealed at step t.
+    Same (seed, pair, n) -> same orders, so equal-length pairs share them (as pair_masks does for masks)."""
+    rng = np.random.default_rng([seed, int(pair), n, 1])
+    return np.stack([rng.permutation(n) for _ in range(R)]).astype(np.int16)
+
+
+def order_patterns(orders):
+    """(..., R, n) orders -> (..., R*n, n) masks. Row r*n + i scores position i under order r:
+    masked are the positions revealed at the same step as i or later."""
+    rank = np.argsort(orders, -1)                                    # rank[..., r, pos] = step
+    pat = rank[..., :, None, :] >= rank[..., :, :, None]             # [..., r, i, j]
+    return pat.reshape(*orders.shape[:-2], orders.shape[-2] * orders.shape[-1], orders.shape[-1])
+
+
+def order_scores(logits_fn, ids, pairs, mask_id, R, seed, chunk=256, **kw):
+    """Exact log-likelihood under R random orders per sentence: (N, R) totals, (N, R, n) per-token
+    log-probabilities by position, and the orders (N, R, n)."""
+    N, n = ids.shape
+    orders = np.stack([pair_orders(n, R, seed, p) for p in pairs])
+    tok = np.zeros((N, R, n), np.float32)
+    d = np.arange(n)
+    for s in range(0, N, chunk):
+        r = scoring.score_patterns(logits_fn, ids[s:s + chunk], order_patterns(orders[s:s + chunk]), mask_id, **kw)["logp"]
+        tok[s:s + chunk] = r.reshape(len(r), R, n, n)[:, :, d, d]
+    return tok.astype(np.float64).sum(-1), tok, orders
 
 
 def pair_masks(n, K, seed, pair):
@@ -112,7 +141,8 @@ def summarise(df, names, mc_seeds):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("model", choices=list(DIFFUSION))
-    ap.add_argument("--scores", default=",".join(ALL_SCORES), help="comma-separated subset of: " + ", ".join(ALL_SCORES))
+    ap.add_argument("--scores", default=",".join(ALL_SCORES), help="comma-separated subset of: " + ", ".join(ALL_SCORES + EXTRA_SCORES))
+    ap.add_argument("--orders", type=int, default=32, help="random unmasking orders per sentence (score 'orders')")
     ap.add_argument("--subset", choices=["all", "dev", "test"], default="dev")
     ap.add_argument("--per-paradigm", type=int, default=0, help="score only this many pairs per paradigm (seeded)")
     ap.add_argument("--start", default="eos", help="what precedes the sentence (see score_blimp.py)")
@@ -125,8 +155,8 @@ def main():
     args = ap.parse_args()
     args.method = "direct"
     want = args.scores.split(",")
-    if set(want) - set(ALL_SCORES):
-        raise SystemExit(f"--scores takes: {ALL_SCORES}")
+    if set(want) - set(ALL_SCORES + EXTRA_SCORES):
+        raise SystemExit(f"--scores takes: {ALL_SCORES + EXTRA_SCORES}")
 
     df = subsample(apply_subset(load_blimp(), args.subset), args.per_paradigm, args.seed)
     tok = load_tokenizer(args.model)
@@ -148,6 +178,7 @@ def main():
 
     cols = {}
     mc_all = {w: np.zeros((len(df), args.mc_k)) for w in ("good", "bad")}
+    ord_all = {w: np.zeros((len(df), args.orders)) for w in ("good", "bad")}
     t0, calls = time.time(), 0
     for w in ("good", "bad"):
         for n, rows in buckets(df[f"len_{w}"]).items():
@@ -178,13 +209,23 @@ def main():
                 for K in MC_CHUNKS:
                     if K < args.mc_k:
                         put(f"elbo_mc{K}_seed0", samples[:, :K].mean(1))
+            if "orders" in want:
+                totals, save["logp_orders"], save["orders"] = order_scores(logits_fn, ids, pairs, mask_id, args.orders, args.seed, **kw)
+                save["order_totals"] = totals.astype(np.float32)
+                ord_all[w][rows] = totals
+                put("order_mean", totals.mean(1))
             np.savez_compressed(os.path.join(out, f"tokens_{w}_n{n}.npz"), **save)
-            calls += len(rows) * (n * sum(s in want for s in ("pll", "l2r", "conf")) + args.mc_k * ("mc" in want))
+            calls += len(rows) * (n * sum(s in want for s in ("pll", "l2r", "conf")) + args.mc_k * ("mc" in want)
+                                  + args.orders * n * ("orders" in want))
             print(f"  {w} n={n}: {len(rows)} sentences done ({time.time() - t0:.0f} s)", flush=True)
 
     for name, v in cols.items():
         df[name] = v
-    names = [s for s in ("pll", "duel_l2r", "duel_conf", f"elbo_mc{args.mc_k}") if f"{s}_good" in df]
+    names = [s for s in ("pll", "duel_l2r", "duel_conf", f"elbo_mc{args.mc_k}", "order_mean") if f"{s}_good" in df]
+    if "orders" in want:
+        # share of the sampled orders under which the grammatical sentence wins (meaningful for equal-length pairs,
+        # whose two sentences share their orders)
+        df["orders_won"] = (ord_all["good"] > ord_all["bad"]).mean(1)
     mc_seeds = {}
     if "mc" in want:
         # paired standard error of the margin, where the two sentences share their masks
