@@ -6,7 +6,7 @@ Paper draft · NLP Basics term project · 2026-12-04
 
 ## Abstract
 
-Minimal-pair benchmarks test grammatical knowledge by asking whether a model gives a grammatical sentence a higher score than its ungrammatical twin. For an autoregressive model the score is the sentence probability. A masked diffusion language model fills tokens in any order, so several different quantities can play that role: a Monte Carlo ELBO, a pseudo-log-likelihood (PLL), and exact likelihoods along one unmasking order (DUEL). We score two 7–8B diffusion models, LLaDA and Dream, on BLiMP with these scores and ask whether the choice changes the verdict. It does. On 60,300 held-out pairs, PLL and left-to-right DUEL give opposite judgments on 12–20% of equal-length pairs, and about two thirds of those disagreements are not near-ties. The accuracy order is the same in both models and at both sentence lengths: PLL, then the ELBO, then the two DUEL orders; on development data it was also the same in every context setting. For sentences of at most 8 tokens we compute every masked conditional, which gives the exact ELBO and the likelihood under every unmasking order: all orders agree on only 11–23% of pairs. Two things besides the score also move judgments by a comparable amount: the tokens placed around the sentence (development data), and, for the Monte Carlo ELBO at its default sample count, the random seed. Most of the apparent effect of sentence length is the mix of paradigms; with the mix held fixed a small increase in disagreement remains, clear for LLaDA and not for Dream. By a rule fixed before the held-out run, we recommend PLL for equal-length minimal pairs. It should not be used to compare sentences of different length.
+Minimal-pair benchmarks test grammatical knowledge by asking whether a model gives a grammatical sentence a higher score than its ungrammatical twin. For an autoregressive model the score is the sentence probability. A masked diffusion language model fills tokens in any order, so several different quantities can play that role: a Monte Carlo ELBO, a pseudo-log-likelihood (PLL), and exact likelihoods along one unmasking order (DUEL). We score two 7–8B diffusion models, LLaDA and Dream, on BLiMP with these scores and ask whether the choice changes the verdict. It does. On 60,300 held-out pairs, PLL and left-to-right DUEL give opposite judgments on 12–20% of equal-length pairs, and about two thirds of those disagreements are not near-ties. The accuracy order is the same in both models and at both sentence lengths: PLL, then the ELBO, then the two DUEL orders; on development data it was also the same in every context setting. For sentences of at most 8 tokens we compute every masked conditional, which gives the exact ELBO and the likelihood under every unmasking order: all orders agree on only 11–23% of pairs. Two things besides the score also move judgments by a comparable amount: the tokens placed around the sentence (development data), and, for the Monte Carlo ELBO at its default sample count, the random seed. Most of the apparent effect of sentence length is the mix of paradigms; with the mix held fixed a small increase in disagreement remains, clear for LLaDA and not for Dream. By a rule fixed before the held-out run, we recommend PLL for equal-length minimal pairs. It should not be used to compare sentences of different length. On pairs that differ in one token, the reason is visible directly: the grammaticality signal sits at the differing token, and the model judges that token correctly 87–91% of the time when it sees the whole sentence, 73% when it sees only the left context, and at chance with nothing visible. PLL's judgment follows that one full-context term; the likelihood-type scores also judge the token in heavily masked states.
 
 ## 1. Introduction
 
@@ -24,6 +24,7 @@ The question of this paper is practical. If a researcher wants to say that a dif
 4. Two further sources of variation that a user of these scores has to control: the context tokens around the sentence, and the sampler and sample count of the Monte Carlo ELBO (including a bias in the mask-count sampler of LLaDA's released likelihood script).
 5. A control for the mix of paradigms: most of the apparent effect of sentence length, and on short pairs all of the apparent effect of the position of the differing token, comes from which paradigms are long or early.
 6. A recommendation on which score to use, by a rule fixed before the held-out run: PLL, for equal-length pairs.
+7. An explanation of the ranking from the critical token: with only one token differing, both sentences give the model the same input once that token is masked, so the model's preference at the critical token can be read in every context (whole sentence, left only, right only, nothing) and each score's margin can be split into the critical term and the terms of the tokens that see it.
 
 ## 2. Background and related work
 
@@ -48,7 +49,7 @@ The question of this paper is practical. If a researcher wants to say that a dif
 | H3 | Disagreement concentrates in particular phenomena. | Supported. The ranking of phenomena agrees between short and long pairs (rank correlation 0.69 and 0.70; development had 0.40 and 0.52). |
 | H4 | Judgments depend on the unmasking order. | Supported on sentences of at most 8 tokens. Not measured beyond that. |
 | H5 | The Monte Carlo ELBO at common sample counts is noisy enough to change judgments. | Supported; worse on long pairs. |
-| H6 | Disagreement is larger when the differing token is early (left-to-right scoring has not yet seen the right context). | Not supported on short pairs, where the raw effect is large: it disappears within paradigms (held-out and development). On long pairs a weak within-paradigm trend in this direction remains (intervals just excluding zero), not visible in left-to-right accuracy. |
+| H6 | Disagreement is larger when the differing token is early (left-to-right scoring has not yet seen the right context). | Partly. As a pattern in the flips: not supported on short pairs, where the raw effect disappears within paradigms; a weak trend on long pairs. As a mechanism: supported at the critical token, which left-to-right judges from the left context only and gets right 11–17 points less often at every position (§5.9); the tokens after it recover much of the loss. |
 | H7 | Disagreement grows with sentence length. | Partly supported. With the paradigm mix fixed, a small increase remains: PLL vs ELBO in both models, PLL vs left-to-right in LLaDA only. Development data could not detect it. |
 | H8 (not planned) | The tokens placed around the sentence change judgments. | Supported, both models (development only). |
 
@@ -233,6 +234,37 @@ Long pairs are a little more sensitive than short ones, and Dream more than LLaD
 
 On the 60,300 held-out pairs Qwen2.5-7B scores 82.1%. Dream scores 81.9% with PLL, 79.7% with the ELBO, 77.2% left-to-right and 75.1% confidence-first, and judges 16–21% of pairs differently from Qwen. Per-paradigm accuracies correlate 0.91–0.95. Descriptive only: Dream was trained further, so no causal reading.
 
+### 5.9 Why PLL wins: the critical token
+
+Pairs whose sentences have the same length and differ at exactly one position *c* (36,060 held-out pairs for LLaDA, 35,710 for Dream, about 69% of equal-length pairs). When *c* is masked, the two sentences give the model the same input, so the log-probability of the grammatical against the ungrammatical token at *c* is the model's preference in that context (`scripts/analyze_critical.py`).
+
+The critical token in different contexts (conditional tables, at most 8 tokens):
+
+| The model sees | LLaDA, grammatical token preferred | Dream | The term of |
+| --- | --- | --- | --- |
+| The whole sentence | 90.6% | 87.2% | PLL |
+| Left context only | 72.7% | 73.5% | DUEL left-to-right |
+| Right context only | 67.7% | 63.4% | |
+| Nothing | 50.7% | 51.0% | |
+
+The share rises steadily with the number of visible tokens (8-token sentences: 49% → 90% for LLaDA, 53% → 87% for Dream). The left context alone is right while the whole sentence is wrong on only 1.9% and 3.0% of pairs; the reverse happens on 19.8% and 16.7%. Anaphor agreement is the one group where the left context suffices: the antecedent is on the left, the left context alone gives 99% and 96%, and the right context alone is below chance (36% and 28%).
+
+Each score's margin split into the critical term, the terms before *c* and the terms after *c* (direct runs, every length):
+
+| | LLaDA short | LLaDA long | Dream short | Dream long |
+| --- | --- | --- | --- | --- |
+| PLL, critical term alone correct | 90.6 | 80.7 | 87.2 | 81.2 |
+| PLL judgment has the sign of its critical term | 93.2 | 87.1 | 91.0 | 87.2 |
+| ELBO (512 samples), critical term alone correct | 81.7 | 73.9 | 77.7 | 72.6 |
+| Left-to-right, critical term alone correct | 72.7 | 68.6 | 73.5 | 70.1 |
+| Left-to-right, terms after *c* alone correct | 70.4 | 66.5 | 69.7 | 66.2 |
+| Left-to-right, whole margin correct | 87.6 | 79.9 | 84.3 | 79.2 |
+| Pairs where PLL and left-to-right disagree: PLL right | 76.5 | 65.4 | 75.8 | 63.5 |
+
+(Left-to-right terms before *c* are zero, as they must be: exactly zero on 99.3–99.4% of pairs, the rest BF16 batching noise.)
+
+So PLL's judgment is, in effect, the model's full-context judgment of the critical token. The ELBO averages that judgment over all masking levels, including heavily masked states where it is near chance; left-to-right takes it from the left context only and recovers part of the loss through the tokens that come after *c* and see it. This links §5.5: at the critical token the cost of missing the right context is 11–17 points at every position with paradigm means removed, but because later tokens compensate, it leaves only a weak trace in the flip rates by position.
+
 ## 6. Discussion
 
 **Takeaways**
@@ -267,7 +299,7 @@ Both models give the same verdict, so by the rule **we recommend PLL for equal-l
 
 The Monte Carlo ELBO is second in accuracy and fails C2 at both sample counts. Confidence-first is the least accurate on long pairs and needs float32.
 
-**Why would a non-likelihood win?** Not answered here. One reading (a hypothesis): PLL asks the model about one token with the whole sentence visible, the condition closest to low-noise training, while the DUEL orders score tokens in heavily masked states. The saved tables hold, for every mask pattern, the probability of the grammatical and the ungrammatical token at the differing position, so this can be tested directly by masking the left or the right context. Not done.
+**Why does a non-likelihood win?** Because a minimal pair puts the grammaticality signal at one token, and a masked diffusion model judges that token best when it sees the whole sentence (§5.9). PLL asks exactly that question; the likelihoods answer it in part from masked states. This is a statement about pair judgments, not about likelihood as a quantity: the exact likelihoods remain the right tool where a probability is needed. The analysis is correlational and limited to one-token pairs; it does not look inside the model.
 
 ## 7. Limitations
 
@@ -290,7 +322,9 @@ The Monte Carlo ELBO is second in accuracy and fails C2 at both sample counts. C
 - [ ] Confirm the reading of criterion C1 (Dream passes with exactly 9 groups).
 - [x] Repeat the within-paradigm position check on held-out data (§5.5).
 - [x] Measure PLL and left-to-right precision noise on long pairs (§5.6).
-- [ ] Optional: critical-token analysis from the tables; sampled unmasking orders on long sentences.
+- [x] Critical-token analysis (§5.9).
+- [ ] Sampled unmasking orders on long sentences (§5.2): jobs 447781 and 447782 running on 2026-12-05.
+- Experiments frozen on 2026-12-05; what remains is writing.
 - [ ] Figures: accuracy by score and model; flip matrix; distribution of the share of orders won; seed noise against K.
 - [ ] Check the references marked B and the figures quoted from other papers.
 

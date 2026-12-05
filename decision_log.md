@@ -852,3 +852,31 @@ Jobs 447070 (LLaDA) and 447071 (Dream): `score_direct.py --subset test --per-par
 - PENDING (for the user, unchanged): the reading of C1 (Dream passes with exactly 9 groups).
 - DONE: precision re-measurement on long pairs; within-paradigm position check on held-out data; report header fix.
 - PENDING: figures; check the B-status references; optional critical-token analysis.
+
+## 2026-12-05 · Session 7: Why PLL wins (critical token), sampled orders on long sentences, experiments frozen
+
+### Critical-token analysis (FINDING)
+`scripts/analyze_critical.py`, no GPU (job 447784 for held-out data; development data run locally). Pairs whose sentences have the same length and differ at exactly one position c: 36,060 (LLaDA) and 35,710 (Dream) held-out pairs. With c masked the two sentences are the same input, so the model's preference between the grammatical and the ungrammatical token at c can be read in any context.
+
+| The model sees (tables, <= 8 tokens) | LLaDA | Dream |
+| --- | --- | --- |
+| whole sentence (PLL's critical term) | 90.6% | 87.2% |
+| left context only (left-to-right's critical term) | 72.7% | 73.5% |
+| right context only | 67.7% | 63.4% |
+| nothing | 50.7% | 51.0% |
+
+- The share of mask patterns under which the grammatical token is preferred rises monotonically with the number of visible tokens (8 tokens: 49 → 90%, 53 → 87%).
+- PLL's judgment has the sign of its critical term on 93.2 / 87.1% (LLaDA short / long) and 91.0 / 87.2% (Dream) of pairs. ELBO critical term: 81.7 / 73.9 and 77.7 / 72.6%. Left-to-right critical term: 72.7 / 68.6 and 73.5 / 70.1%; its terms after c recover part of the loss (whole margin 87.6 / 79.9 and 84.3 / 79.2%).
+- Where PLL and left-to-right disagree, PLL is right in 76.5 / 65.4% (LLaDA) and 75.8 / 63.5% (Dream).
+- Critical-term gap, whole sentence minus left only, with paradigm means removed: 10.8–16.7 points in every third of the sentence. This is the mechanism behind H6, and it is consistent with the weak position effect in the flips: later tokens compensate.
+- Development data gives the same picture within 1–2 points.
+- Check: left-to-right terms before c are exactly zero on 99.3–99.4% of pairs (identical inputs); the rest is BF16 batching noise (largest 0.76 nats).
+- Reading: PLL wins because a minimal pair puts the signal at one token and the model judges that token best with the whole sentence visible. Correlational; one-token pairs only.
+
+### Sampled orders on long sentences
+`score_direct.py --scores orders --orders 32` (new score, unit-tested against the table), 6,700 held-out pairs (100 per paradigm), jobs 447781 and 447782 (A100). Results below.
+
+### Decisions
+- DECIDED (user, 2026-12-05): no more scattered experiments. Experiments are frozen after the two order jobs; what remains is writing (conclusions first), figures and references. The user asked for a clear conclusion and research direction.
+- New summary `1205_종합정리.md` replaces `1204_종합정리.md`, organised around three conclusions: (1) the score changes judgments beyond noise, (2) PLL for equal-length pairs by the fixed rule, (3) why: the critical token is judged best in full context.
+- PENDING (user): the reading of C1.
