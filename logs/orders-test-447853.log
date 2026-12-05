@@ -1,0 +1,98 @@
+model: llada | subset: test | equal-length pairs: 5874 (short 2659, long 3215) | sampled orders per sentence: 32
+
+====================================================================================================
+1. Validation on short pairs: the same orders from the conditional tables
+====================================================================================================
+pairs: 2659 | share of orders won, GPU against table, same 32 orders: identical on 100.00% of pairs, mean absolute difference 0.0000 | largest log-likelihood difference 1.642 nats (median 0.000; BF16, two batchings)
+32 sampled orders against all n! orders (table): mean share won 84.6% against 84.6% | correlation 0.986
+pairs on which all orders agree: all 32 sampled 50.8% | all n! 22.6% (the 32-order figure is an upper bound)
+
+====================================================================================================
+2. Order sensitivity by length group (32 sampled orders, equal-length pairs)
+====================================================================================================
+group                                           short     long
+pairs                                         2659.00  3215.00
+mean share of orders won %                      84.63    74.51
+all 32 orders agree %                           50.85    27.81
+all 32 right %                                  49.79    26.75
+all 32 wrong %                                   1.05     1.06
+most orders right %                             87.03    78.66
+orders split 25-75% %                           15.76    32.50
+mean over orders (ELBO estimate), accuracy %    87.10    79.84
+
+distribution of the share of orders won (% of pairs):
+group       short  long
+orders_won             
+0             1.1   1.1
+(0, .25]      5.9   8.2
+(.25, .5]     6.0  12.1
+(.5, .75]     9.0  19.1
+(.75, 1)     28.2  32.8
+1            49.8  26.7
+
+====================================================================================================
+3. Long minus short with the paradigm mix fixed (paradigms with >= 10 short and >= 10 long pairs)
+====================================================================================================
+                  metric  raw difference  paradigms  mix fixed        95% CI
+mean share of orders won           -10.1         33       -1.8  [-4.0, +0.4]
+     all 32 orders agree           -23.0         33       -7.7 [-12.1, -3.6]
+     orders split 25-75%            16.7         33        3.9  [+0.6, +7.5]
+
+====================================================================================================
+4. Agreement (%) of each fixed score with the majority of the sampled orders (pairs with a strict majority)
+====================================================================================================
+            short  long
+pll          93.1  86.2
+elbo_mc512   97.2  93.7
+duel_l2r     90.2  83.5
+duel_conf    91.2  82.9
+llada exit 0
+model: dream | subset: test | equal-length pairs: 5804 (short 2506, long 3298) | sampled orders per sentence: 32
+
+====================================================================================================
+1. Validation on short pairs: the same orders from the conditional tables
+====================================================================================================
+pairs: 2506 | share of orders won, GPU against table, same 32 orders: identical on 99.28% of pairs, mean absolute difference 0.0005 | largest log-likelihood difference 3.124 nats (median 0.000; BF16, two batchings)
+32 sampled orders against all n! orders (table): mean share won 79.9% against 80.0% | correlation 0.980
+pairs on which all orders agree: all 32 sampled 33.8% | all n! 11.5% (the 32-order figure is an upper bound)
+
+====================================================================================================
+2. Order sensitivity by length group (32 sampled orders, equal-length pairs)
+====================================================================================================
+group                                           short     long
+pairs                                         2506.00  3298.00
+mean share of orders won %                      79.95    72.94
+all 32 orders agree %                           33.76    21.41
+all 32 right %                                  32.48    20.13
+all 32 wrong %                                   1.28     1.27
+most orders right %                             82.92    78.38
+orders split 25-75% %                           22.35    34.93
+mean over orders (ELBO estimate), accuracy %    84.16    79.14
+
+distribution of the share of orders won (% of pairs):
+group       short  long
+orders_won             
+0             1.3   1.3
+(0, .25]      6.6   8.3
+(.25, .5]     9.2  12.0
+(.5, .75]    12.1  21.6
+(.75, 1)     38.4  36.7
+1            32.5  20.1
+
+====================================================================================================
+3. Long minus short with the paradigm mix fixed (paradigms with >= 10 short and >= 10 long pairs)
+====================================================================================================
+                  metric  raw difference  paradigms  mix fixed       95% CI
+mean share of orders won            -7.0         34       -1.3 [-3.6, +0.9]
+     all 32 orders agree           -12.4         34       -4.7 [-8.3, -1.1]
+     orders split 25-75%            12.6         34       -0.2 [-4.0, +3.9]
+
+====================================================================================================
+4. Agreement (%) of each fixed score with the majority of the sampled orders (pairs with a strict majority)
+====================================================================================================
+            short  long
+pll          91.4  86.1
+elbo_mc512   96.2  94.0
+duel_l2r     88.8  85.0
+duel_conf    89.8  82.7
+dream exit 0

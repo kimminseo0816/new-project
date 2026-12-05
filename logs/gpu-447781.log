@@ -1,0 +1,109 @@
+host: A100-Zebra  start: Sat Dec  5 03:08:45 AM UTC 2026
+NVIDIA A100 80GB PCIe, 81920 MiB, 0 MiB
+##### scripts/score_direct.py llada --subset test --per-paradigm 100 --start eos --end eos --scores orders --orders 32 --batch-size 1024 --run-name direct_llada_test_orders  (env: llada)
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:38<03:14, 38.83s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [01:21<02:44, 41.06s/it]Loading checkpoint shards:  50%|█████     | 3/6 [02:37<02:50, 56.84s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [03:45<02:02, 61.22s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [04:39<00:58, 58.77s/it]Loading checkpoint shards: 100%|██████████| 6/6 [05:15<00:00, 51.19s/it]Loading checkpoint shards: 100%|██████████| 6/6 [05:15<00:00, 52.65s/it]
+loaded llada in 330 s on NVIDIA A100 80GB PCIe
+
+##### run: direct_llada_test_orders__start-eos__end-eos
+{"repo": "GSAI-ML/LLaDA-8B-Base", "dtype": "bf16", "batch_size": 1024, "gpu": "NVIDIA A100 80GB PCIe", "git": {"commit": "a5c9288a8e16b0ef8e6fb8fa50f85062605e6e6e", "uncommitted_changes": true}, "prefix_ids": [126081], "suffix_ids": [126081], "prefix_text": "<|endoftext|>", "suffix_text": "<|endoftext|>", "mask_token_id": 126336, "pairs": 6700, "scores": ["orders"]}
+  good n=3: 21 sentences done (9 s)
+  good n=4: 157 sentences done (21 s)
+  good n=5: 367 sentences done (58 s)
+  good n=6: 700 sentences done (157 s)
+  good n=7: 976 sentences done (342 s)
+  good n=8: 923 sentences done (559 s)
+  good n=9: 890 sentences done (823 s)
+  good n=10: 704 sentences done (1071 s)
+  good n=11: 494 sentences done (1279 s)
+  good n=12: 322 sentences done (1437 s)
+  good n=13: 276 sentences done (1595 s)
+  good n=14: 204 sentences done (1727 s)
+  good n=15: 182 sentences done (1861 s)
+  good n=16: 129 sentences done (1969 s)
+  good n=17: 118 sentences done (2081 s)
+  good n=18: 91 sentences done (2176 s)
+  good n=19: 51 sentences done (2235 s)
+  good n=20: 47 sentences done (2295 s)
+  good n=21: 20 sentences done (2323 s)
+  good n=22: 13 sentences done (2343 s)
+  good n=23: 7 sentences done (2355 s)
+  good n=24: 3 sentences done (2361 s)
+  good n=25: 1 sentences done (2363 s)
+  good n=26: 3 sentences done (2370 s)
+  good n=30: 1 sentences done (2374 s)
+  bad n=3: 10 sentences done (2374 s)
+  bad n=4: 148 sentences done (2385 s)
+  bad n=5: 366 sentences done (2424 s)
+  bad n=6: 692 sentences done (2522 s)
+  bad n=7: 975 sentences done (2706 s)
+  bad n=8: 920 sentences done (2922 s)
+  bad n=9: 914 sentences done (3194 s)
+  bad n=10: 694 sentences done (3439 s)
+  bad n=11: 503 sentences done (3650 s)
+  bad n=12: 324 sentences done (3809 s)
+  bad n=13: 272 sentences done (3964 s)
+  bad n=14: 205 sentences done (4098 s)
+  bad n=15: 193 sentences done (4239 s)
+  bad n=16: 123 sentences done (4342 s)
+  bad n=17: 121 sentences done (4457 s)
+  bad n=18: 92 sentences done (4553 s)
+  bad n=19: 54 sentences done (4615 s)
+  bad n=20: 49 sentences done (4678 s)
+  bad n=21: 18 sentences done (4703 s)
+  bad n=22: 13 sentences done (4723 s)
+  bad n=23: 7 sentences done (4734 s)
+  bad n=24: 2 sentences done (4738 s)
+  bad n=25: 3 sentences done (4744 s)
+  bad n=26: 1 sentences done (4746 s)
+  bad n=29: 1 sentences done (4749 s)
+{
+  "pairs": 6700,
+  "model_calls": 4048640,
+  "seconds": 4749,
+  "by_length_group": {
+    "all": {
+      "pairs": 6700,
+      "accuracy": {
+        "order_mean": 82.58
+      },
+      "ties": {
+        "order_mean": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "equal, <= 8 tokens": {
+      "pairs": 2659,
+      "accuracy": {
+        "order_mean": 87.1
+      },
+      "ties": {
+        "order_mean": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "equal, > 8 tokens": {
+      "pairs": 3215,
+      "accuracy": {
+        "order_mean": 79.84
+      },
+      "ties": {
+        "order_mean": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "unequal length": {
+      "pairs": 826,
+      "accuracy": {
+        "order_mean": 78.69
+      },
+      "ties": {
+        "order_mean": 0
+      },
+      "flip_rate_between_scores": {}
+    }
+  }
+}
+saved: /mnt/home/minseo/new-project/results/runs/direct_llada_test_orders__start-eos__end-eos
+peak GPU memory: 54.8 GB
+##### exit code: 0   done: Sat Dec  5 04:33:52 AM UTC 2026

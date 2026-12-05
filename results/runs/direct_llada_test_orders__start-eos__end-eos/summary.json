@@ -1,0 +1,47 @@
+{
+  "pairs": 6700,
+  "model_calls": 4048640,
+  "seconds": 4749,
+  "by_length_group": {
+    "all": {
+      "pairs": 6700,
+      "accuracy": {
+        "order_mean": 82.58
+      },
+      "ties": {
+        "order_mean": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "equal, <= 8 tokens": {
+      "pairs": 2659,
+      "accuracy": {
+        "order_mean": 87.1
+      },
+      "ties": {
+        "order_mean": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "equal, > 8 tokens": {
+      "pairs": 3215,
+      "accuracy": {
+        "order_mean": 79.84
+      },
+      "ties": {
+        "order_mean": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "unequal length": {
+      "pairs": 826,
+      "accuracy": {
+        "order_mean": 78.69
+      },
+      "ties": {
+        "order_mean": 0
+      },
+      "flip_rate_between_scores": {}
+    }
+  }
+}

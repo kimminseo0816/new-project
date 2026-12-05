@@ -874,7 +874,22 @@ Jobs 447070 (LLaDA) and 447071 (Dream): `score_direct.py --subset test --per-par
 - Reading: PLL wins because a minimal pair puts the signal at one token and the model judges that token best with the whole sentence visible. Correlational; one-token pairs only.
 
 ### Sampled orders on long sentences
-`score_direct.py --scores orders --orders 32` (new score, unit-tested against the table), 6,700 held-out pairs (100 per paradigm), jobs 447781 and 447782 (A100). Results below.
+`score_direct.py --scores orders --orders 32` (new score, unit-tested against the table), 6,700 held-out pairs (100 per paradigm), jobs 447781 and 447782 (1 A100 each, 1 h 25 min and 1 h 19 min). Analysis: `scripts/analyze_orders.py`, CPU job 447853. Serves H4 beyond 8 tokens.
+
+- Validation on the short pairs of the sample: the same 32 orders read from the table give the same share of orders won on 100.00% (LLaDA) and 99.28% (Dream) of pairs; the mean share matches all n! orders (84.6 vs 84.6, 79.9 vs 80.0; per-pair correlation 0.986, 0.980). "All 32 agree" overstates "all n! agree" (50.8 vs 22.6, 33.8 vs 11.5): an upper bound.
+
+| Equal-length pairs | LLaDA short | LLaDA long | Dream short | Dream long |
+| --- | --- | --- | --- | --- |
+| pairs | 2,659 | 3,215 | 2,506 | 3,298 |
+| mean share of orders won | 84.6 | 74.5 | 80.0 | 72.9 |
+| all 32 orders agree (upper bound) | 50.8 | 27.8 | 33.8 | 21.4 |
+| split 25–75% of orders | 15.8 | 32.5 | 22.4 | 34.9 |
+| majority of orders right | 87.0 | 78.7 | 82.9 | 78.4 |
+| accuracy of the mean over orders | 87.1 | 79.8 | 84.2 | 79.1 |
+
+- Long minus short within paradigms (33 / 34 paradigms, bootstrap): mean share −1.8 [−4.0, +0.4] / −1.3 [−3.6, +0.9]; all 32 agree −7.7 [−12.1, −3.6] / −4.7 [−8.3, −1.1]; split 25–75% +3.9 [+0.6, +7.5] / −0.2 [−4.0, +3.9]. The drop in the mean is paradigm mix (as in H7); within paradigms the orders scatter more.
+- Agreement with the majority of orders (short / long): ELBO-512 97.2 / 93.7 and 96.2 / 94.0, PLL 93.1 / 86.2 and 91.4 / 86.1, left-to-right 90.2 / 83.5 and 88.8 / 85.0, confidence-first 91.2 / 82.9 and 89.8 / 82.7.
+- FINDING: H4 holds beyond 8 tokens. No change to the three conclusions or the recommendation. Experiments are now frozen.
 
 ### Decisions
 - DECIDED (user, 2026-12-05): no more scattered experiments. Experiments are frozen after the two order jobs; what remains is writing (conclusions first), figures and references. The user asked for a clear conclusion and research direction.

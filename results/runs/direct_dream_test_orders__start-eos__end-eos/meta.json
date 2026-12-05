@@ -1,0 +1,45 @@
+{
+  "run": "direct_dream_test_orders__start-eos__end-eos",
+  "method": "direct",
+  "model": "dream",
+  "repo": "Dream-org/Dream-v0-Base-7B",
+  "dtype": "bf16",
+  "batch_size": 1024,
+  "seed": 0,
+  "args": {
+    "model": "dream",
+    "scores": "orders",
+    "orders": 32,
+    "subset": "test",
+    "per_paradigm": 100,
+    "start": "eos",
+    "end": "eos",
+    "mc_k": 512,
+    "dtype": null,
+    "batch_size": 1024,
+    "seed": 0,
+    "run_name": "direct_dream_test_orders",
+    "method": "direct"
+  },
+  "git": {
+    "commit": "a5c9288a8e16b0ef8e6fb8fa50f85062605e6e6e",
+    "uncommitted_changes": true
+  },
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.2",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "started": "2026-12-05 03:14:57 UTC",
+  "prefix_ids": [
+    151643
+  ],
+  "suffix_ids": [
+    151643
+  ],
+  "prefix_text": "<|endoftext|>",
+  "suffix_text": "<|endoftext|>",
+  "mask_token_id": 151666,
+  "pairs": 6700,
+  "scores": [
+    "orders"
+  ]
+}

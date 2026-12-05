@@ -1,0 +1,3 @@
+group,pairs,mean share of orders won %,all 32 orders agree %,all 32 right %,all 32 wrong %,most orders right %,orders split 25-75% %,"mean over orders (ELBO estimate), accuracy %"
+short,2659,84.63,50.85,49.79,1.05,87.03,15.76,87.1
+long,3215,74.51,27.81,26.75,1.06,78.66,32.5,79.84
