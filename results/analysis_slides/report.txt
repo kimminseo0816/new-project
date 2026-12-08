@@ -1,0 +1,102 @@
+held-out pairs equal-length under both tokenizers: 51474 (short 23186, long 28288; length group differs between tokenizers on 2.4%)
+
+======================================================================================================================
+S1. Judgment disagreement (%) between every (model, score) combination
+======================================================================================================================
+            llada PLL  llada ELBO  llada L2R  llada Conf  dream PLL  dream ELBO  dream L2R  dream Conf
+llada PLL         0.0        11.1       16.3        16.9       12.9        15.4       19.9        21.0
+llada ELBO       11.1         0.0       13.3        13.6       13.8         8.6       16.0        17.1
+llada L2R        16.3        13.3        0.0        17.2       18.3        15.7       18.5        20.0
+llada Conf       16.9        13.6       17.2         0.0       18.6        15.7       20.2        20.6
+dream PLL        12.9        13.8       18.3        18.6        0.0        12.2       17.7        18.6
+dream ELBO       15.4         8.6       15.7        15.7       12.2         0.0       14.0        15.1
+dream L2R        19.9        16.0       18.5        20.2       17.7        14.0        0.0        16.8
+dream Conf       21.0        17.1       20.0        20.6       18.6        15.1       16.8         0.0
+
+                              comparison disagreement %
+same model, different score (mean of 12)           15.2
+ same score, different model (mean of 4)           15.2
+   same model, PLL vs L2R (LLaDA, Dream)     16.3, 17.7
+          same score PLL, LLaDA vs Dream           12.9
+
+======================================================================================================================
+S2. The two models on the same pairs (%)
+======================================================================================================================
+       both right  only LLaDA right  only Dream right  both wrong  LLaDA accuracy  Dream accuracy
+score                                                                                            
+PLL          78.2               7.5               5.4         8.8            85.7            83.7
+ELBO         77.7               5.4               3.2        13.7            83.1            80.8
+L2R          69.1               9.9               8.7        12.4            78.9            77.8
+Conf         67.0              11.7               8.9        12.4            78.6            75.9
+
+wrong under all 8 (model, score) combinations: 3.7% of pairs (1902)
+by phenomenon:
+phenomenon
+quantifiers                  8.4
+filler_gap_dependency        8.4
+control_raising              4.7
+npi_licensing                4.5
+argument_structure           4.3
+binding                      3.9
+island_effects               2.5
+ellipsis                     1.6
+subject_verb_agreement       0.9
+irregular_forms              0.4
+determiner_noun_agreement    0.3
+anaphor_agreement            0.0
+
+======================================================================================================================
+S3. Accuracy by margin size |good - bad| (nats)
+======================================================================================================================
+           share of pairs %                   accuracy %                  
+model                 llada       dream            llada       dream      
+score                   PLL   L2R   PLL   L2R        PLL   L2R   PLL   L2R
+margin bin                                                                
+[0, 0.5)                3.8   8.3   4.0   8.5       50.6  54.5  54.5  53.5
+[0.5, 1)                3.8   8.2   4.0   8.6       54.4  59.5  56.1  59.5
+[1, 2)                  7.8  15.5   8.2  16.3       63.0  68.4  62.2  68.7
+[2, 4)                 15.9  27.8  16.4  29.5       75.5  80.2  73.0  80.1
+[4, 8)                 30.3  30.8  32.0  29.6       89.6  89.7  87.1  88.6
+[8, inf)               38.4   9.5  35.5   7.5       98.1  95.5  96.9  94.0
+
+======================================================================================================================
+S4. Examples: PLL right and left-to-right wrong in both models
+======================================================================================================================
+pairs: 1802 (3.5%); the reverse (L2R right, PLL wrong in both): 620
+                      phenomenon                                         UID                                                                     sentence_good                                                                       sentence_bad  pll margin (LLaDA)  l2r margin (LLaDA)
+pair                                                                                                                                                                                                                                                                                     
+2479           anaphor_agreement                    anaphor_number_agreement                                               Some committee should annoy itself.                                            Some committee should annoy themselves.                2.62               -0.74
+1465           anaphor_agreement                    anaphor_gender_agreement                                                              April fires herself.                                                               April fires himself.                0.35               -1.43
+4272          argument_structure                       animate_subject_trans                                   Carla wasn't arriving at many college campuses.                             A restaurant wasn't arriving at many college campuses.               13.44               -4.19
+5858          argument_structure                                   causative                                          Sabrina wasn't spinning around this man.                                               Sabrina wasn't speaking up this man.               11.63               -2.70
+5060          argument_structure                                   causative                                           A lot of patients loosen these jackets.                                          A lot of patients appeared these jackets.               11.48               -0.33
+44806                    binding                          principle_A_case_2               Carmen should think about herself messing up a lot of high schools.                 Carmen should think about herself messed up a lot of high schools.               11.98               -0.11
+46084                    binding                        principle_A_domain_2                                         The students explain Beth healed herself.                                       The students explain Beth healed themselves.               11.83               -0.30
+47231                    binding                        principle_A_domain_3                                               Phillip explains Eva loves herself.                                                Eva explains Phillip loves herself.               10.73               -2.22
+25358            control_raising           existential_there_subject_raising                                         There aren't apt to be rugs wasting away.                                      There aren't willing to be rugs wasting away.               14.47               -1.46
+57506            control_raising                          tough_vs_raising_2                                  Brad isn't certain to go to many grocery stores.                                 Brad isn't difficult to go to many grocery stores.               13.58               -1.53
+57429            control_raising                          tough_vs_raising_2             Mark is soon to wonder who were predicting a lot of cucumbers to rot.              Mark is hard to wonder who were predicting a lot of cucumbers to rot.               12.66               -0.75
+13734  determiner_noun_agreement        determiner_noun_agreement_with_adj_2                                            Doctors flee from those exposed banks.                                              Doctors flee from that exposed banks.               18.48               -0.43
+13389  determiner_noun_agreement        determiner_noun_agreement_with_adj_2                                                 Roger sounds like those ill boys.                                                   Roger sounds like that ill boys.                9.31               -0.24
+16037  determiner_noun_agreement  determiner_noun_agreement_with_adjective_1                                        Tonya helps these out in the open doctors.                                          Tonya helps these out in the open doctor.                9.21               -1.31
+21099                   ellipsis                            ellipsis_n_bar_2  Some senator hides one boyfriend and Tamara hides few out in the open boyfriend.        Some senator hides one long boyfriend and Tamara hides few out in the open.               20.06               -1.38
+20854                   ellipsis                            ellipsis_n_bar_1                         Sally cleaned few rough snakes and Victoria cleaned many.                          Sally cleaned few snakes and Victoria cleaned many rough.               17.98               -2.08
+20443                   ellipsis                            ellipsis_n_bar_1                       That car shocks one bad waitress and the steak shocks some.                        That car shocks one waitress and the steak shocks some bad.               16.73               -3.34
+61076      filler_gap_dependency                    wh_questions_subject_gap                                Amanda investigates most banks that fired Theresa.                                  Amanda investigates who most banks fired Theresa.               17.47               -0.04
+66846      filler_gap_dependency           wh_vs_that_with_gap_long_distance  Colleen investigates who that woman that wasn't kissing Teresa hasn't talked to.  Colleen investigates that that woman that wasn't kissing Teresa hasn't talked to.               15.45               -0.57
+60232      filler_gap_dependency                     wh_questions_object_gap                Jerry thought about those tomatoes that those guests might admire.                 Jerry thought about what those guests might admire those tomatoes.               13.17               -1.07
+29092            irregular_forms        irregular_past_participle_adjectives                                                The known drivers weren't popular.                                                  The knew drivers weren't popular.               10.49               -2.03
+29911            irregular_forms        irregular_past_participle_adjectives                                                  The forgotten theses are orange.                                                      The forgot theses are orange.                9.30               -0.64
+29680            irregular_forms        irregular_past_participle_adjectives                                                  The forgotten women aren't nice.                                                      The forgot women aren't nice.                8.81               -0.96
+33378             island_effects            left_branch_island_echo_question                                            Veronica would research whose stories?                                             Whose would Veronica research stories?               20.80               -0.56
+33109             island_effects            left_branch_island_echo_question                                           Carl might hide what newspaper article?                                            What might Carl hide newspaper article?               20.66               -5.08
+33534             island_effects            left_branch_island_echo_question                                            The teenager should ascend what slope?                                             What should the teenager ascend slope?               18.58               -0.61
+39814              npi_licensing                              only_npi_scope         Only Ann's hairdressers who the Impressionists complain about ever smile.          Ann's hairdressers who only the Impressionists complain about ever smile.               18.95               -2.09
+35351              npi_licensing        matrix_question_npi_licensor_present                                                 Have some icicles ever vaporized?                                                  Some icicles have ever vaporized.               11.39               -1.65
+39712              npi_licensing                              only_npi_scope            Only Gary's handyman that a lot of screens aggravated ever gets a job.             Gary's handyman that only a lot of screens aggravated ever gets a job.               11.31               -1.48
+24601                quantifiers             existential_there_quantifiers_2                                      Each cousin of Dennis isn't there murmuring.                                       There isn't each cousin of Dennis murmuring.               12.08               -3.66
+55722                quantifiers                   superlative_quantifiers_2                           That person did complain about at least seven teachers.                              No person did complain about at least seven teachers.               12.03               -0.55
+54929                quantifiers                   superlative_quantifiers_1                                       No school was firing more than four people.                                         No school was firing at least four people.               10.73               -4.57
+17528     subject_verb_agreement        distractor_agreement_relational_noun                                        The friends of Ruth weren't hugging Scott.                                          The friends of Ruth wasn't hugging Scott.               17.06               -0.33
+17654     subject_verb_agreement        distractor_agreement_relational_noun                           The documentaries about politics are irritating Deanna.                             The documentaries about politics is irritating Deanna.               11.15               -0.47
+31633     subject_verb_agreement   irregular_plural_subject_verb_agreement_1                                                All stimuli were impressing Maria.                                                   All stimuli is impressing Maria.                9.68               -0.89

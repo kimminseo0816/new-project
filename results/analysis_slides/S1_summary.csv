@@ -1,0 +1,5 @@
+comparison,disagreement %
+"same model, different score (mean of 12)",15.2
+"same score, different model (mean of 4)",15.2
+"same model, PLL vs L2R (LLaDA, Dream)","16.3, 17.7"
+"same score PLL, LLaDA vs Dream",12.9
