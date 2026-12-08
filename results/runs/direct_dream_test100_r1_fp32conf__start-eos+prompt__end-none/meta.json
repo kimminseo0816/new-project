@@ -1,0 +1,48 @@
+{
+  "run": "direct_dream_test100_r1_fp32conf__start-eos+prompt__end-none",
+  "method": "direct",
+  "model": "dream",
+  "repo": "Dream-org/Dream-v0-Base-7B",
+  "dtype": "fp32",
+  "batch_size": 512,
+  "seed": 0,
+  "args": {
+    "model": "dream",
+    "scores": "conf",
+    "orders": 32,
+    "subset": "test",
+    "per_paradigm": 100,
+    "start": "eos+prompt",
+    "end": "none",
+    "mc_k": 512,
+    "dtype": "fp32",
+    "batch_size": 512,
+    "seed": 0,
+    "run_name": "direct_dream_test100_r1_fp32conf",
+    "method": "direct"
+  },
+  "git": {
+    "commit": "41c90da04fb7a61b656480f9323f57dd14d909e9",
+    "uncommitted_changes": false
+  },
+  "torch": "2.5.1+cu124",
+  "transformers": "4.46.2",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "started": "2026-12-08 06:04:59 UTC",
+  "prefix_ids": [
+    151643,
+    8420,
+    374,
+    264,
+    11652,
+    510
+  ],
+  "suffix_ids": [],
+  "prefix_text": "<|endoftext|>Here is a sentence:\n",
+  "suffix_text": "",
+  "mask_token_id": 151666,
+  "pairs": 6700,
+  "scores": [
+    "conf"
+  ]
+}

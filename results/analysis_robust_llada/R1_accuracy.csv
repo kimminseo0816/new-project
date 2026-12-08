@@ -1,0 +1,4 @@
+setting,pairs,paradigms,PLL,PLL short,PLL long,ELBO (K=512),ELBO (K=512) short,ELBO (K=512) long,left-to-right,left-to-right short,left-to-right long,confidence-first,confidence-first short,confidence-first long
+"eos / eos (primary), same pairs",5874,64,86.12,90.0,82.52,83.14,87.1,79.5,78.14,83.38,73.78,78.83,83.83,74.43
+bos+prompt / none,5874,64,85.38,88.72,82.12,82.91,86.95,79.28,77.78,82.4,73.78,78.28,83.04,74.09
+prompt / none,5874,64,86.04,89.51,82.67,83.2,86.84,79.69,78.71,83.19,74.53,78.48,83.0,74.21

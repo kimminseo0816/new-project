@@ -1,0 +1,95 @@
+{
+  "pairs": 6700,
+  "model_calls": 7118234,
+  "seconds": 3550,
+  "by_length_group": {
+    "all": {
+      "pairs": 6700,
+      "accuracy": {
+        "pll": 84.82,
+        "duel_l2r": 79.46,
+        "elbo_mc512": 82.75
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "elbo_mc512": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 18.4,
+        "pll vs elbo_mc512": 14.79,
+        "duel_l2r vs elbo_mc512": 12.3
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 16.93,
+        "K=128": 9.74
+      }
+    },
+    "equal, <= 8 tokens": {
+      "pairs": 2506,
+      "accuracy": {
+        "pll": 89.86,
+        "duel_l2r": 83.48,
+        "elbo_mc512": 87.03
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "elbo_mc512": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 11.49,
+        "pll vs elbo_mc512": 7.14,
+        "duel_l2r vs elbo_mc512": 9.94
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 9.27,
+        "K=128": 4.43
+      }
+    },
+    "equal, > 8 tokens": {
+      "pairs": 3298,
+      "accuracy": {
+        "pll": 84.2,
+        "duel_l2r": 77.14,
+        "elbo_mc512": 80.87
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "elbo_mc512": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 18.83,
+        "pll vs elbo_mc512": 14.37,
+        "duel_l2r vs elbo_mc512": 13.19
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 18.78,
+        "K=128": 10.78
+      }
+    },
+    "unequal length": {
+      "pairs": 896,
+      "accuracy": {
+        "pll": 72.99,
+        "duel_l2r": 76.79,
+        "elbo_mc512": 77.68
+      },
+      "ties": {
+        "pll": 0,
+        "duel_l2r": 0,
+        "elbo_mc512": 0
+      },
+      "flip_rate_between_scores": {
+        "pll vs duel_l2r": 36.16,
+        "pll vs elbo_mc512": 37.72,
+        "duel_l2r vs elbo_mc512": 15.62
+      },
+      "seed_flip_rate_mc_elbo": {
+        "K=32": 31.52,
+        "K=128": 20.76
+      }
+    }
+  }
+}

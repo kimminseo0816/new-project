@@ -1,4 +1,34 @@
-model: llada | held-out pairs: 60300 | confidence-first in float32 | parts: r2,r3,r4
+model: llada | held-out pairs: 60300 | confidence-first in float32 | parts: r1,r2,r3,r4
+
+======================================================================================================================
+R1. Context setting: the two worst-case settings for PLL, 100 held-out pairs per paradigm
+======================================================================================================================
+bos+prompt / none: PLL judgments that differ from the primary setting on the same pairs: 8.1%
+bos+prompt / none: ELBO (K=512) judgments that differ from the primary setting on the same pairs: 5.8%
+prompt / none: PLL judgments that differ from the primary setting on the same pairs: 8.7%
+prompt / none: ELBO (K=512) judgments that differ from the primary setting on the same pairs: 5.8%
+
+Accuracy (%), equal-length pairs. Score columns: paradigm mean (paradigms with at least 50 pairs); 'short' / 'long': all pairs of the group.
+                                 pairs  paradigms    PLL  PLL short  PLL long  ELBO (K=512)  ELBO (K=512) short  ELBO (K=512) long  left-to-right  left-to-right short  left-to-right long  confidence-first  confidence-first short  confidence-first long
+setting                                                                                                                                                                                                                                                    
+eos / eos (primary), same pairs   5874         64  86.12      90.00     82.52         83.14               87.10              79.50          78.14                83.38               73.78             78.83                   83.83                  74.43
+bos+prompt / none                 5874         64  85.38      88.72     82.12         82.91               86.95              79.28          77.78                82.40               73.78             78.28                   83.04                  74.09
+prompt / none                     5874         64  86.04      89.51     82.67         83.20               86.84              79.69          78.71                83.19               74.53             78.48                   83.00                  74.21
+
+PLL minus each score, paradigm mean, paired bootstrap within paradigms:
+                                                  diff (points)        95% CI  PLL ahead
+setting                         PLL minus                                               
+eos / eos (primary), same pairs ELBO (K=512)               2.98  [+2.1, +3.8]       True
+                                left-to-right              7.98  [+7.0, +9.1]       True
+                                confidence-first           7.29  [+6.2, +8.4]       True
+bos+prompt / none               ELBO (K=512)               2.47  [+1.6, +3.3]       True
+                                left-to-right              7.59  [+6.6, +8.6]       True
+                                confidence-first           7.10  [+6.1, +8.1]       True
+prompt / none                   ELBO (K=512)               2.84  [+2.0, +3.7]       True
+                                left-to-right              7.33  [+6.3, +8.3]       True
+                                confidence-first           7.56  [+6.5, +8.5]       True
+pass mark for bos+prompt / none: PASS
+pass mark for prompt / none: PASS
 
 ======================================================================================================================
 R2. Unequal-length pairs included (primary setting, all held-out pairs)
@@ -11,8 +41,8 @@ ELBO (K=512)                         82.23               82.94                  
 left-to-right                         78.3               78.71                      75.4
 confidence-first                     77.85               78.51                     73.22
 PLL - ELBO (K=512)      +1.78 [+1.5, +2.1]  +2.75 [+2.5, +3.0]        -5.03 [-6.4, -3.8]
-PLL - left-to-right     +5.72 [+5.4, +6.1]  +6.99 [+6.7, +7.3]        -3.18 [-4.5, -2.0]
-PLL - confidence-first  +6.17 [+5.8, +6.5]  +7.19 [+6.8, +7.5]        -0.99 [-2.3, +0.4]
+PLL - left-to-right     +5.72 [+5.4, +6.1]  +6.99 [+6.7, +7.3]        -3.18 [-4.4, -2.0]
+PLL - confidence-first  +6.17 [+5.8, +6.5]  +7.19 [+6.9, +7.5]        -0.99 [-2.4, +0.3]
 
 ======================================================================================================================
 R3. Critical span: equal-length pairs by number of differing positions k (primary setting)
@@ -35,6 +65,13 @@ kk
 2    1232                            58.4            39.9             52.5             40.0
 3+   3516                            48.5            28.0             22.8             19.9
 
+exact ties (preference 0, counted as wrong above), % of pairs:
+    full  left  right  none
+kk                         
+1    0.2   0.5    1.6   1.7
+2    0.7   0.2    0.5   0.9
+3+   0.2   0.1    0.3   0.8
+
 ======================================================================================================================
 R4. Label noise: remove paradigms with low human agreement (BLiMP human validation)
 ======================================================================================================================
@@ -43,10 +80,10 @@ pairs wrong under all four scores (this model): 6.7%. They add the same zero to 
 PLL minus each score, paradigm mean, equal-length pairs (points, 95% interval):
                          paradigms  pairs  PLL - ELBO (K=512) PLL - left-to-right PLL - confidence-first
 paradigms kept                                                                                          
-all                             67  52762  +2.83 [+2.6, +3.1]  +7.06 [+6.7, +7.4]     +7.22 [+6.9, +7.6]
-human agreement >= 0.80         57  44312  +1.68 [+1.4, +2.0]  +7.21 [+6.9, +7.6]     +6.61 [+6.3, +7.0]
-human agreement >= 0.85         49  38041  +1.32 [+1.0, +1.6]  +6.59 [+6.2, +7.0]     +5.98 [+5.6, +6.4]
-human agreement >= 0.90         36  28943  +1.81 [+1.5, +2.1]  +7.67 [+7.3, +8.1]     +6.22 [+5.9, +6.6]
+all                             67  52762  +2.83 [+2.5, +3.1]  +7.06 [+6.7, +7.4]     +7.22 [+6.9, +7.6]
+human agreement >= 0.80         57  44312  +1.68 [+1.4, +2.0]  +7.21 [+6.8, +7.6]     +6.61 [+6.2, +7.0]
+human agreement >= 0.85         49  38041  +1.32 [+1.0, +1.6]  +6.59 [+6.2, +7.0]     +5.98 [+5.6, +6.3]
+human agreement >= 0.90         36  28943  +1.81 [+1.5, +2.1]  +7.67 [+7.3, +8.1]     +6.22 [+5.8, +6.6]
 correlation over paradigms between human agreement and the PLL - ELBO gap: Spearman -0.26
 
 the eight paradigms with the lowest human agreement:

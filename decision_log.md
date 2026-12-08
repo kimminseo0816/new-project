@@ -914,3 +914,32 @@ The user asked to close the weak points found in a critique of the conclusions (
 **R3. Critical span beyond one-position pairs (no GPU).** The critical-token analysis covered the 69% of equal-length pairs that differ at one position, which are the pairs that flip least. Extension to pairs that differ at two or more positions, with D the set of differing positions: (a) direct runs, every length: margin = terms at D + terms elsewhere, accuracy of each part and how often the judgment follows the D part; (b) tables, at most 8 tokens: with all of D masked the two sentences are the same input, so the sum over D of log p(good token) − log p(bad token) is the model's preference in that context; same contexts as before (whole sentence = only D masked, left only, right only, nothing).
 
 **R4. Label noise (no GPU).** Recompute the PLL − ELBO gap after removing the paradigms with the lowest human agreement in BLiMP's human validation, if the per-paradigm numbers can be obtained; otherwise report that the pairs wrong under all eight model-score combinations contribute nothing to any gap between scores.
+
+### R1: the recommendation does not depend on the context setting (FINDING)
+Jobs 452711–452718 (8 jobs, 1 GPU each, 7.4 GPU-hours; LLaDA `bos+prompt` ran on an A100, the rest on H100). Analysis `scripts/analyze_robust.py`, CPU job 453143. 100 held-out pairs per paradigm; equal-length pairs: 5,874 (LLaDA), 5,804 (Dream). Paradigm-mean accuracy, PLL / ELBO-512 / left-to-right / confidence-first (float32), and PLL − ELBO with 95% paired-bootstrap interval:
+
+| Model | Setting | PLL | ELBO | L2R | Conf | PLL − ELBO | Pass |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| LLaDA | primary, same pairs | 86.1 | 83.1 | 78.1 | 78.8 | +3.0 [+2.1, +3.8] | |
+| LLaDA | `bos+prompt` / none | 85.4 | 82.9 | 77.8 | 78.3 | +2.5 [+1.6, +3.3] | PASS |
+| LLaDA | `prompt` / none | 86.0 | 83.2 | 78.7 | 78.5 | +2.8 [+2.0, +3.7] | PASS |
+| Dream | primary, same pairs | 84.5 | 81.9 | 78.4 | 76.6 | +2.6 [+1.7, +3.4] | |
+| Dream | `eos+prompt` / none | 87.0 | 84.0 | 80.3 | 80.3 | +3.0 [+2.2, +3.8] | PASS |
+| Dream | `bos+prompt` / none | 87.1 | 84.6 | 80.8 | 80.5 | +2.5 [+1.7, +3.3] | PASS |
+
+- PLL minus the two DUEL scores: 6.3–7.6 points, every interval above zero. Long pairs alone: PLL − ELBO 2.3–3.3 points.
+- Against the primary setting on the same pairs, PLL judgments change on 8.1–10.0% of pairs, ELBO on 5.8–6.5%.
+- The development gaps of 1.0–2.3 points (short pairs, picked as the smallest of 18) did not hold on held-out data: regression to the mean.
+- Dream scores about 2–4 points higher on every score with the prompt; order unchanged.
+- Correction to earlier wording: across the 18 development settings the order that holds is PLL > ELBO > the two DUEL scores; the two DUEL scores swap. Flips between two settings range 1–18%, not 1–16%.
+
+### R2–R4 (FINDING)
+- R2: all 60,300 held-out pairs, PLL − ELBO +1.8 [+1.5, +2.1] (LLaDA), +2.2 [+1.9, +2.5] (Dream). Unequal-length pairs alone: −5.0 [−6.4, −3.8] and −2.0 [−3.3, −0.6]; PLL also trails left-to-right there. The restriction to equal-length pairs is a limit on the recommendation, not what makes PLL win.
+- R3: equal-length pairs differing at k positions (LLaDA short: k=1 80%, k=2 5%, k≥3 15%; long: 59 / 6 / 36%). PLL's judgment has the sign of the terms at the differing positions on 84–88% of pairs with k ≥ 3, 70–85% with k = 2. PLL is the most accurate score in every cell except long pairs with k = 2 (5% of long pairs), where the ELBO leads: 77.0 vs 75.1 (LLaDA), 78.0 vs 68.3 (Dream). With every differing position masked at once (identical inputs, tables, <= 8 tokens), the preference for the grammatical tokens is right on only 48–58% of pairs even with the rest of the sentence visible (ties under 1%): with several differing tokens, the signal needs the differing tokens to see each other. The identical-input argument of the critical-token analysis holds for k = 1 only (69% of equal-length pairs).
+- R4: BLiMP human validation per paradigm (`data/blimp_human/`). PLL − ELBO after removing paradigms below 85% human agreement: +1.3 [+1.0, +1.6] (LLaDA), +1.5 [+1.2, +1.9] (Dream); below 90%: +1.8, +2.1. The gap halves but stays above zero. Spearman correlation between human agreement and the gap: −0.26, −0.28. Part of PLL's lead comes from paradigms with doubtful labels (e.g. `wh_vs_that_with_gap`, where the ELBO scores 14–29%).
+- C1 reading: `paper_draft.md` stated "ranks first … in at least 9 of 12 phenomenon groups" in commit `da69aee` (2026-12-01 04:29 UTC), seven minutes after the rule was fixed and a day before the held-out jobs finished.
+
+### Effect on the conclusions
+- Conclusion 2 (PLL for equal-length pairs) holds under every check. New caveats: the lead halves without low-agreement paradigms; on long pairs differing at exactly two positions the ELBO is ahead.
+- Conclusion 3 (critical token) is narrowed to one-position pairs; for multi-position pairs the claim is that the differing positions decide the judgment and need to see each other.
+- Summary for the user: `1208_허점보완.md`. Experiments are frozen again.

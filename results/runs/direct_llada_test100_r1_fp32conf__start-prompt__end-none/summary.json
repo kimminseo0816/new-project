@@ -1,0 +1,48 @@
+{
+  "pairs": 6700,
+  "model_calls": 126520,
+  "seconds": 678,
+  "by_length_group": {
+    "all": {
+      "pairs": 6700,
+      "accuracy": {
+        "duel_conf": 78.0
+      },
+      "ties": {
+        "duel_conf": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "equal, <= 8 tokens": {
+      "pairs": 2659,
+      "accuracy": {
+        "duel_conf": 83.0
+      },
+      "ties": {
+        "duel_conf": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "equal, > 8 tokens": {
+      "pairs": 3215,
+      "accuracy": {
+        "duel_conf": 74.21
+      },
+      "ties": {
+        "duel_conf": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "unequal length": {
+      "pairs": 826,
+      "accuracy": {
+        "duel_conf": 76.63
+      },
+      "ties": {
+        "duel_conf": 0
+      },
+      "flip_rate_between_scores": {}
+    }
+  },
+  "confidence_first_is_left_to_right": 0.1676
+}

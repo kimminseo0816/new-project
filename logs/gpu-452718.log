@@ -1,0 +1,109 @@
+host: DGX-H100-12  start: Tue Dec  8 03:03:55 PM KST 2026
+NVIDIA H100 80GB HBM3, 81559 MiB, 0 MiB
+##### scripts/score_direct.py dream --subset test --per-paradigm 100 --start bos+prompt --end none --scores conf --dtype fp32 --run-name direct_dream_test100_r1_fp32conf  (env: dream)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:13<00:41, 13.89s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:27<00:27, 13.64s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:38<00:12, 12.46s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:40<00:00,  8.46s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:40<00:00, 10.18s/it]
+loaded dream in 50 s on NVIDIA H100 80GB HBM3
+
+##### run: direct_dream_test100_r1_fp32conf__start-bos+prompt__end-none
+{"repo": "Dream-org/Dream-v0-Base-7B", "dtype": "fp32", "batch_size": 512, "gpu": "NVIDIA H100 80GB HBM3", "git": {"commit": "41c90da04fb7a61b656480f9323f57dd14d909e9", "uncommitted_changes": false}, "prefix_ids": [151665, 8420, 374, 264, 11652, 510], "suffix_ids": [], "prefix_text": "<|beginoftext|>Here is a sentence:\n", "suffix_text": "", "mask_token_id": 151666, "pairs": 6700, "scores": ["conf"]}
+  good n=3: 14 sentences done (1 s)
+  good n=4: 129 sentences done (2 s)
+  good n=5: 334 sentences done (8 s)
+  good n=6: 653 sentences done (22 s)
+  good n=7: 959 sentences done (48 s)
+  good n=8: 917 sentences done (77 s)
+  good n=9: 894 sentences done (112 s)
+  good n=10: 733 sentences done (146 s)
+  good n=11: 533 sentences done (175 s)
+  good n=12: 349 sentences done (198 s)
+  good n=13: 266 sentences done (217 s)
+  good n=14: 201 sentences done (234 s)
+  good n=15: 198 sentences done (253 s)
+  good n=16: 137 sentences done (267 s)
+  good n=17: 119 sentences done (282 s)
+  good n=18: 98 sentences done (295 s)
+  good n=19: 58 sentences done (304 s)
+  good n=20: 41 sentences done (311 s)
+  good n=21: 23 sentences done (315 s)
+  good n=22: 21 sentences done (319 s)
+  good n=23: 14 sentences done (323 s)
+  good n=24: 3 sentences done (324 s)
+  good n=25: 1 sentences done (324 s)
+  good n=26: 4 sentences done (326 s)
+  good n=30: 1 sentences done (327 s)
+  bad n=3: 9 sentences done (327 s)
+  bad n=4: 123 sentences done (328 s)
+  bad n=5: 322 sentences done (333 s)
+  bad n=6: 663 sentences done (348 s)
+  bad n=7: 944 sentences done (373 s)
+  bad n=8: 911 sentences done (402 s)
+  bad n=9: 911 sentences done (437 s)
+  bad n=10: 736 sentences done (471 s)
+  bad n=11: 537 sentences done (500 s)
+  bad n=12: 348 sentences done (522 s)
+  bad n=13: 262 sentences done (541 s)
+  bad n=14: 205 sentences done (559 s)
+  bad n=15: 209 sentences done (578 s)
+  bad n=16: 133 sentences done (593 s)
+  bad n=17: 119 sentences done (608 s)
+  bad n=18: 102 sentences done (622 s)
+  bad n=19: 56 sentences done (631 s)
+  bad n=20: 44 sentences done (638 s)
+  bad n=21: 26 sentences done (643 s)
+  bad n=22: 21 sentences done (647 s)
+  bad n=23: 10 sentences done (650 s)
+  bad n=24: 2 sentences done (651 s)
+  bad n=25: 4 sentences done (652 s)
+  bad n=26: 2 sentences done (653 s)
+  bad n=29: 1 sentences done (654 s)
+{
+  "pairs": 6700,
+  "model_calls": 128717,
+  "seconds": 654,
+  "by_length_group": {
+    "all": {
+      "pairs": 6700,
+      "accuracy": {
+        "duel_conf": 79.49
+      },
+      "ties": {
+        "duel_conf": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "equal, <= 8 tokens": {
+      "pairs": 2506,
+      "accuracy": {
+        "duel_conf": 84.28
+      },
+      "ties": {
+        "duel_conf": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "equal, > 8 tokens": {
+      "pairs": 3298,
+      "accuracy": {
+        "duel_conf": 77.02
+      },
+      "ties": {
+        "duel_conf": 0
+      },
+      "flip_rate_between_scores": {}
+    },
+    "unequal length": {
+      "pairs": 896,
+      "accuracy": {
+        "duel_conf": 75.22
+      },
+      "ties": {
+        "duel_conf": 0
+      },
+      "flip_rate_between_scores": {}
+    }
+  },
+  "confidence_first_is_left_to_right": 0.206
+}
+saved: /mnt/home/minseo/new-project/results/runs/direct_dream_test100_r1_fp32conf__start-bos+prompt__end-none
+peak GPU memory: 45.4 GB
+##### exit code: 0   done: Tue Dec  8 03:15:53 PM KST 2026

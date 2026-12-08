@@ -1,0 +1,10 @@
+setting,PLL minus,diff (points),95% CI,PLL ahead
+"eos / eos (primary), same pairs",ELBO (K=512),2.98,"[+2.1, +3.8]",True
+"eos / eos (primary), same pairs",left-to-right,7.98,"[+7.0, +9.1]",True
+"eos / eos (primary), same pairs",confidence-first,7.29,"[+6.2, +8.4]",True
+bos+prompt / none,ELBO (K=512),2.47,"[+1.6, +3.3]",True
+bos+prompt / none,left-to-right,7.59,"[+6.6, +8.6]",True
+bos+prompt / none,confidence-first,7.1,"[+6.1, +8.1]",True
+prompt / none,ELBO (K=512),2.84,"[+2.0, +3.7]",True
+prompt / none,left-to-right,7.33,"[+6.3, +8.3]",True
+prompt / none,confidence-first,7.56,"[+6.5, +8.5]",True

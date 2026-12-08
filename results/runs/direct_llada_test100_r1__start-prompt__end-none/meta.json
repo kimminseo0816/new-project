@@ -1,0 +1,50 @@
+{
+  "run": "direct_llada_test100_r1__start-prompt__end-none",
+  "method": "direct",
+  "model": "llada",
+  "repo": "GSAI-ML/LLaDA-8B-Base",
+  "dtype": "bf16",
+  "batch_size": 512,
+  "seed": 0,
+  "args": {
+    "model": "llada",
+    "scores": "pll,l2r,mc",
+    "orders": 32,
+    "subset": "test",
+    "per_paradigm": 100,
+    "start": "prompt",
+    "end": "none",
+    "mc_k": 512,
+    "dtype": null,
+    "batch_size": 512,
+    "seed": 0,
+    "run_name": "direct_llada_test100_r1",
+    "method": "direct"
+  },
+  "git": {
+    "commit": "41c90da04fb7a61b656480f9323f57dd14d909e9",
+    "uncommitted_changes": false
+  },
+  "torch": "2.5.1+cu124",
+  "transformers": "4.38.2",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "started": "2026-12-08 06:05:03 UTC",
+  "prefix_ids": [
+    6952,
+    341,
+    259,
+    9606,
+    25,
+    198
+  ],
+  "suffix_ids": [],
+  "prefix_text": "Here is a sentence:\n",
+  "suffix_text": "",
+  "mask_token_id": 126336,
+  "pairs": 6700,
+  "scores": [
+    "pll",
+    "l2r",
+    "mc"
+  ]
+}
