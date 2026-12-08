@@ -895,3 +895,22 @@ Jobs 447070 (LLaDA) and 447071 (Dream): `score_direct.py --subset test --per-par
 - DECIDED (user, 2026-12-05): no more scattered experiments. Experiments are frozen after the two order jobs; what remains is writing (conclusions first), figures and references. The user asked for a clear conclusion and research direction.
 - New summary `1205_종합정리.md` replaces `1204_종합정리.md`, organised around three conclusions: (1) the score changes judgments beyond noise, (2) PLL for equal-length pairs by the fixed rule, (3) why: the critical token is judged best in full context.
 - PENDING (user): the reading of C1.
+
+## 2026-12-08 · Session 8: Closing the weak points a reviewer would attack
+
+The user asked to close the weak points found in a critique of the conclusions (C1 reading, context setting, unequal-length pairs, label noise, scope of the critical-token analysis), and lifted the 2026-12-05 experiment freeze for this purpose. Everything below was written down and committed **before** any of the new jobs ran.
+
+### Plan, fixed before the runs (PLAN)
+**R1. Is the PLL recommendation robust to the context setting?** The development check (Sessions 2 and 4) covered sentences of at most 8 tokens only, and in LLaDA's prompt settings the PLL − exact ELBO gap shrank to 1.0–2.0 points. The held-out results used the primary setting only.
+- Settings: the two with the smallest development PLL − exact ELBO gap per model, that is, the worst cases for PLL. LLaDA: `bos+prompt` / none (gap 1.0) and `prompt` / none (1.2). Dream: `eos+prompt` / none (1.9) and `bos+prompt` / none (2.3). Prompt text as before (`Here is a sentence:` and a newline).
+- Data: held-out, 100 pairs per paradigm, seed 0: the same 6,700 pairs as the sampled-order runs. Held-out, not development, because the settings were picked on development data.
+- Scores: PLL, left-to-right and Monte Carlo ELBO (K = 512) in BF16; confidence-first in float32, in a separate job, as in the primary runs.
+- Pass mark, per model and setting, on the equal-length pairs of the sample: PLL has the highest paradigm-mean accuracy of the four scores, and the 95% paired-bootstrap interval (within paradigms, 2,000 resamples) of PLL minus every other score excludes zero. The primary setting is reported on the same pairs for comparison, and short and long pairs separately.
+- Reading: if all four settings pass, the recommendation does not depend on the context setting. If any fails, the recommendation is stated for the primary setting only, and the failing setting is named.
+- Cost: 8 jobs, 1 GPU each. Estimate 4–5 GPU-hours on H100, up to about 12 on A100.
+
+**R2. Unequal-length pairs included (no GPU).** Paired-bootstrap interval of PLL minus each other score on all 60,300 held-out pairs and on the unequal-length pairs alone, primary setting.
+
+**R3. Critical span beyond one-position pairs (no GPU).** The critical-token analysis covered the 69% of equal-length pairs that differ at one position, which are the pairs that flip least. Extension to pairs that differ at two or more positions, with D the set of differing positions: (a) direct runs, every length: margin = terms at D + terms elsewhere, accuracy of each part and how often the judgment follows the D part; (b) tables, at most 8 tokens: with all of D masked the two sentences are the same input, so the sum over D of log p(good token) − log p(bad token) is the model's preference in that context; same contexts as before (whole sentence = only D masked, left only, right only, nothing).
+
+**R4. Label noise (no GPU).** Recompute the PLL − ELBO gap after removing the paradigms with the lowest human agreement in BLiMP's human validation, if the per-paradigm numbers can be obtained; otherwise report that the pairs wrong under all eight model-score combinations contribute nothing to any gap between scores.
