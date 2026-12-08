@@ -30,6 +30,7 @@ WHAT = {
     "np-llada-test-ord": "LLaDA 무작위 순서 32개 (보류 집합 6,700쌍)", "np-dream-test-ord": "Dream 무작위 순서 32개 (보류 집합 6,700쌍)",
     "np-critical-test": "핵심 토큰 분석, 보류 집합 (GPU 없음)", "np-orders-test": "순서 표본 분석 (GPU 없음)",
     "np-position-test":"위치 효과 점검, 보류 집합 (GPU 없음)", "np-recommend-test": "권고 규칙 재분석, 보류 집합 (GPU 없음)",
+    "np-analyze-slides": "발표용 분석: 점수 vs 모델, 점수 차, 예시 (GPU 없음)",
 }
 STATE = {"COMPLETED": "완료", "RUNNING": "실행 중", "PENDING": "대기", "FAILED": "실패", "TIMEOUT": "시간 초과"}
 
