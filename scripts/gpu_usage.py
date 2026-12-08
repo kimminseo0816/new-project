@@ -31,6 +31,11 @@ WHAT = {
     "np-critical-test": "핵심 토큰 분석, 보류 집합 (GPU 없음)", "np-orders-test": "순서 표본 분석 (GPU 없음)",
     "np-position-test":"위치 효과 점검, 보류 집합 (GPU 없음)", "np-recommend-test": "권고 규칙 재분석, 보류 집합 (GPU 없음)",
     "np-analyze-slides": "발표용 분석: 점수 vs 모델, 점수 차, 예시 (GPU 없음)",
+    "np-llada-r1-bp": "LLaDA 설정 강건성: bos+프롬프트 (보류 집합 6,700쌍)", "np-llada-r1-p": "LLaDA 설정 강건성: 프롬프트 (보류 집합 6,700쌍)",
+    "np-dream-r1-ep": "Dream 설정 강건성: eos+프롬프트 (보류 집합 6,700쌍)", "np-dream-r1-bp": "Dream 설정 강건성: bos+프롬프트 (보류 집합 6,700쌍)",
+    "np-llada-r1-bp-c32": "LLaDA 설정 강건성: bos+프롬프트, 자신 있는 것부터 float32", "np-llada-r1-p-c32": "LLaDA 설정 강건성: 프롬프트, 자신 있는 것부터 float32",
+    "np-dream-r1-ep-c32": "Dream 설정 강건성: eos+프롬프트, 자신 있는 것부터 float32", "np-dream-r1-bp-c32": "Dream 설정 강건성: bos+프롬프트, 자신 있는 것부터 float32",
+    "np-robust-cpu": "강건성 분석: 전체 쌍, 여러 위치 쌍, 라벨 (GPU 없음)",
 }
 STATE = {"COMPLETED": "완료", "RUNNING": "실행 중", "PENDING": "대기", "FAILED": "실패", "TIMEOUT": "시간 초과"}
 
